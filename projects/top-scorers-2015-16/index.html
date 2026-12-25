@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1E17">
+<title>Same Golden Boot, different routes? | Rafiz Rayhan</title>
+<meta name="claude:search" content="A football analytics portfolio: projects grouped by section, each written up as a short illustrated story with charts. Bottle green and red design with condensed headlines. Personal portfolio website.">
+<meta name="description" content="The top scorers in Europe&#x27;s big four leagues in 2015/16 got their goals in very different ways. Luis Suárez got the best chances, Harry Kane shot the most from distance, and three of the four had finishing seasons almost nobody else matched.">
+<meta property="og:title" content="Same Golden Boot, different routes? | Rafiz Rayhan">
+<meta property="og:description" content="The top scorers in Europe&#x27;s big four leagues in 2015/16 got their goals in very different ways. Luis Suárez got the best chances, Harry Kane shot the most from distance, and three of the four had finishing seasons almost nobody else matched.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafizrayhan.github.io/projects/top-scorers-2015-16/">
+<meta property="og:image" content="https://rafizrayhan.github.io/assets/img/top-scorers/shot_maps.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006A4E'/%3E%3Ccircle cx='15' cy='16' r='9' fill='%23E23B46'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><i aria-hidden="true"></i>Rafiz Rayhan</a>
+<nav aria-label="Main"><a href="../../projects/index.html" aria-current="page">Projects</a><a href="../../writing/index.html">Writing</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main id="main">
+<header class="art-head"><div class="wrap">
+<p class="crumb"><a href="../index.html#stories">Football stories</a></p>
+<h1>Same Golden Boot, different routes?</h1>
+<p class="standfirst">The top scorers in Europe&#x27;s big four leagues in 2015/16 got their goals in very different ways. Luis Suárez got the best chances, Harry Kane shot the most from distance, and three of the four had finishing seasons almost nobody else matched.</p>
+<dl class="facts"><dt>Data</dt><dd>StatsBomb open data: every league match of 2015/16 in the Premier League, La Liga, Serie A and Ligue 1</dd><dt>Built with</dt><dd>Python</dd></dl>
+<div class="actions"><a class="btn" href="https://github.com/rafizrayhan/statsbomb-top-scorers-2015-16">Code on GitHub</a></div>
+</div></header>
+<article class="body">
+<p>In 2015/16, four strikers finished top of the scoring charts in Europe's four biggest leagues. Each had a season to remember.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>League</th>
+<th>Top scorer</th>
+<th>League goals</th>
+<th>Penalties</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Premier League</td>
+<td>Harry Kane (Tottenham)</td>
+<td>25</td>
+<td>5</td>
+</tr>
+<tr>
+<td>La Liga</td>
+<td>Luis Suárez (Barcelona)</td>
+<td>40</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Serie A</td>
+<td>Gonzalo Higuaín (Napoli)</td>
+<td>36</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Ligue 1</td>
+<td>Zlatan Ibrahimović (PSG)</td>
+<td>36</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Goals as recorded in the StatsBomb data. Ibrahimović's official total was higher, because the data is missing one PSG match.</em></p>
+<p><strong>Harry Kane</strong> won his first Golden Boot at 22, in the season Tottenham pushed Leicester for the title. <strong>Luis Suárez</strong> ended Messi and Ronaldo's long grip on La Liga's top-scorer award with 40 goals. <strong>Gonzalo Higuaín</strong> broke Serie A's single-season scoring record, which had stood since 1950, and was sold to Juventus that summer for €90m. <strong>Zlatan Ibrahimović</strong> signed off his time in Paris with a goal almost every game.</p>
+<p>Same prize, four leagues. <strong>But did they score the same way?</strong> To find out, I used StatsBomb's free shot-by-shot data for all four leagues and compared where each striker shot from, and how his goals compared with the quality of his chances.</p>
+<h2>Leaving penalties out</h2>
+<p>For the comparison, I left penalties out. A penalty is a very high-quality chance that has nothing to do with a striker's movement or finishing in open play, and taking penalties depends on who your team's designated taker is. Including them would blur the picture.</p>
+<p>The tool for measuring chance quality is <strong>expected goals (xG)</strong>. Every shot gets a value between 0 and 1 for how likely it was to be scored, based on where it was taken from, the angle, the type of shot and the situation. Add up a striker's xG and you get the number of goals an average finisher would have scored from his chances. Compare that with his actual goals and you get a measure of his finishing.</p>
+<h2>Four very different shot maps</h2>
+<figure><img src="../../assets/img/top-scorers/shot_maps.png" alt="Every non-penalty shot by the four top scorers. Bigger circles are better chances; filled circles are goals." width="1600" height="1396" loading="lazy"><figcaption>Every non-penalty shot by the four top scorers. Bigger circles are better chances; filled circles are goals.</figcaption></figure>
+<p>The shot maps show four strikers who went about the job in completely different ways.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Non-penalty</th>
+<th>Kane</th>
+<th>Suárez</th>
+<th>Higuaín</th>
+<th>Ibrahimović</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goals</td>
+<td>20</td>
+<td>37</td>
+<td>33</td>
+<td>31</td>
+</tr>
+<tr>
+<td>Expected goals</td>
+<td>17.7</td>
+<td>23.7</td>
+<td>22.7</td>
+<td>18.0</td>
+</tr>
+<tr>
+<td>Goals above xG</td>
+<td>+2.3</td>
+<td>+13.3</td>
+<td>+10.3</td>
+<td>+13.0</td>
+</tr>
+<tr>
+<td>Shots</td>
+<td>153</td>
+<td>134</td>
+<td>179</td>
+<td>142</td>
+</tr>
+<tr>
+<td>Conversion rate</td>
+<td>13%</td>
+<td>28%</td>
+<td>18%</td>
+<td>22%</td>
+</tr>
+<tr>
+<td>Average chance (xG per shot)</td>
+<td>0.12</td>
+<td>0.18</td>
+<td>0.13</td>
+<td>0.13</td>
+</tr>
+<tr>
+<td>Average shot distance</td>
+<td>17.3 m</td>
+<td>13.5 m</td>
+<td>15.5 m</td>
+<td>17.4 m</td>
+</tr>
+<tr>
+<td>Shots inside the box</td>
+<td>65%</td>
+<td>88%</td>
+<td>72%</td>
+<td>65%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Suárez got the best chances.</strong> 88% of his shots came from inside the box, his average shot was the closest to goal of the four, and his average chance was the best (0.18 xG). He took the fewest shots of the four, but he didn't waste many. Playing alongside Messi and Neymar helped: he spent the season on the end of chances created by two of the best creators in the world. But he also converted <strong>28% of his shots</strong>, more than double Kane's rate.</p>
+<p><strong>Kane was a volume shooter.</strong> He took the second-most shots, and about a third of them came from outside the box. His average chance was the weakest of the four. He shot from everywhere, often from distance, and scored at a normal rate. That's a legitimate way to score lots of goals, and it's typical of a striker who is his team's main source of attacking threat.</p>
+<p><strong>Higuaín took the most shots of all: 179.</strong> Napoli's attack ran through him, and he had the second-best chances of the four. His conversion rate was good, though not as extreme as Suárez's.</p>
+<p><strong>Ibrahimović</strong> was the most surprising. His average shot was taken from as far out as Kane's, and he took about the same share from outside the box. Yet he <strong>scored 31 non-penalty goals from chances worth just 18.0, about 70% more than expected</strong>. Ibrahimović's long-range technique was famous, and this season it showed.</p>
+<h2>How unusual were these seasons?</h2>
+<figure><img src="../../assets/img/top-scorers/baseline.png" alt="Goals against expected goals for every player with 40 or more shots in the four leagues." width="1600" height="1440" loading="lazy"><figcaption>Goals against expected goals for every player with 40 or more shots in the four leagues.</figcaption></figure>
+<p>Beating xG by 13 goals sounds impressive. But how impressive? To find out, I compared the four with <strong>every player in the four leagues who took at least 40 non-penalty shots: 284 players</strong>.</p>
+<p>Most players scored close to their xG. The middle half of those 284 players scored somewhere between about 1 goal below and 2 goals above what their chances deserved. That's what you'd expect: over a season, finishing mostly evens out.</p>
+<p>Against that background, three of the four top scorers were extraordinary. <strong>Only four players in all four leagues scored 10 or more goals above their chances:</strong></p>
+<ol>
+<li><strong>Luis Suárez</strong>, +13.3</li>
+<li><strong>Zlatan Ibrahimović</strong>, +13.0</li>
+<li><strong>Gonzalo Higuaín</strong>, +10.3</li>
+<li><strong>Gareth Bale</strong>, +10.0</li>
+</ol>
+<p><strong>Kane ranked 64th</strong>, at +2.3: above average, but well within the normal range.</p>
+<h2>Two kinds of Golden Boot</h2>
+<p>So there were really two kinds of top-scoring season in 2015/16.</p>
+<p><strong>Kane won the Golden Boot on volume.</strong> He took lots of shots, many of them from distance, and finished them at a normal rate. That kind of season is built on getting the ball and shooting a lot, which a striker can repeat as long as he stays fit and his team keeps feeding him. Kane went on to win the Golden Boot again the following season, and many more scoring titles after that.</p>
+<p><strong>Suárez, Ibrahimović and Higuaín had seasons where they turned chances into goals far more often than almost anyone.</strong> Those are the seasons fans remember. They're also the hardest to repeat, because finishing far above xG rarely lasts. <a href="../metric-reliability/index.html">My research on how long stats take to settle</a> found that finishing is the least reliable attacking stat of all.</p>
+<h2>What it means</h2>
+<p>The Golden Boot is a great prize, but it hides very different stories. One striker scored lots because he shot a lot. Three scored lots because, for one season, almost everything went in. Looking at shots and chance quality, not just goals, tells you which is which, and which is more likely to happen again.</p>
+<h2>Limits</h2>
+<ul>
+<li><strong>Penalties are left out</strong> of the comparisons, because they inflate both goals and xG.</li>
+<li><strong>One season.</strong> A single great finishing season doesn't prove lasting finishing skill.</li>
+<li><strong>Missing matches.</strong> The Ligue 1 data is missing three matches, including one PSG game, so Ibrahimović's totals are slightly lower than his official ones.</li>
+<li><strong>One xG model</strong>, StatsBomb's. And xG can't see everything a striker does before he shoots, such as how he gets into position.</li>
+</ul>
+</article>
+<nav class="next" aria-label="Next project"><div class="wrap"><span>Next project</span><a href="../creators-2015-16/index.html">Who created the most in 2015/16?</a></div></nav>
+</main>
+<footer><div class="wrap">
+<span>Rafiz Rayhan · football analytics</span>
+<span><a href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a> &nbsp; <a href="https://github.com/rafizrayhan">GitHub</a> &nbsp; <a href="https://medium.com/@rafiz.hridoy">Medium</a> &nbsp; <a href="mailto:rafiz.hridoy@gmail.com">Email</a></span>
+</div></footer>
+<script src="../../assets/js/zoom.js" defer></script>
+</body>
+</html>

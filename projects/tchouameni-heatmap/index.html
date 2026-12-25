@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1E17">
+<title>Where did Aurélien Tchouaméni play at Euro 2024? | Rafiz Rayhan</title>
+<meta name="claude:search" content="A football analytics portfolio: projects grouped by section, each written up as a short illustrated story with charts. Bottle green and red design with condensed headlines. Personal portfolio website.">
+<meta name="description" content="A heatmap of every action Aurélien Tchouaméni made for France at Euro 2024. He covered a lot of ground, mostly just right of centre in midfield, protecting the defence and helping build play.">
+<meta property="og:title" content="Where did Aurélien Tchouaméni play at Euro 2024? | Rafiz Rayhan">
+<meta property="og:description" content="A heatmap of every action Aurélien Tchouaméni made for France at Euro 2024. He covered a lot of ground, mostly just right of centre in midfield, protecting the defence and helping build play.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafizrayhan.github.io/projects/tchouameni-heatmap/">
+<meta property="og:image" content="https://rafizrayhan.github.io/assets/img/tchouameni/heatmap.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006A4E'/%3E%3Ccircle cx='15' cy='16' r='9' fill='%23E23B46'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><i aria-hidden="true"></i>Rafiz Rayhan</a>
+<nav aria-label="Main"><a href="../../projects/index.html" aria-current="page">Projects</a><a href="../../writing/index.html">Writing</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main id="main">
+<header class="art-head"><div class="wrap">
+<p class="crumb"><a href="../index.html#archive">Early projects</a></p>
+<h1>Where did Aurélien Tchouaméni play at Euro 2024?</h1>
+<p class="standfirst">A heatmap of every action Aurélien Tchouaméni made for France at Euro 2024. He covered a lot of ground, mostly just right of centre in midfield, protecting the defence and helping build play.</p>
+<dl class="facts"><dt>Data</dt><dd>StatsBomb open data: Euro 2024, all of France&#x27;s matches</dd><dt>Built with</dt><dd>Python, mplsoccer, StatsBomb open data</dd></dl>
+<div class="actions"><a class="btn" href="https://github.com/rafizrayhan/Tchouameni-Heatmap-Euro2024">Code on GitHub</a></div>
+</div></header>
+<article class="body">
+<p>Aurélien Tchouaméni is one of the most highly rated defensive midfielders in the world. Real Madrid paid a reported €80m to sign him from Monaco in 2022, he's a regular for France, and he has won the Champions League. In 2026 he was linked with Manchester United, a club that has spent much of the last decade looking for a midfielder who can protect the back four and keep the team balanced.</p>
+<p>Transfer rumours tend to come with highlight reels: a crunching tackle, a long-range goal, a pass that splits a defence. But highlights don't tell you what a player does for the other 89 minutes. For a defensive midfielder especially, the most important part of the job is often invisible: being in the right place, covering for teammates, and keeping the ball moving.</p>
+<p><strong>So where does Tchouaméni actually play, and does that fit what United need?</strong> A heatmap is one of the simplest ways to answer it.</p>
+<h2>The data</h2>
+<p>StatsBomb, a football data company, has released free event data for every match at Euro 2024. It records every action on the pitch (every pass, carry, tackle, pressure and shot) with the exact location where it happened.</p>
+<p>I took all six of France's matches at the tournament. France reached the semi-finals, where they lost 2-1 to Spain, the eventual winners. Across those six matches, <strong>Tchouaméni was involved in 1,200 recorded actions</strong>:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Passes</td>
+<td>381</td>
+</tr>
+<tr>
+<td>Receiving the ball</td>
+<td>359</td>
+</tr>
+<tr>
+<td>Carries (running with the ball)</td>
+<td>328</td>
+</tr>
+<tr>
+<td>Pressing an opponent</td>
+<td>60</td>
+</tr>
+<tr>
+<td>Shots</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Ball recoveries</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Duels</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Clearances</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Fouls committed</td>
+<td>8</td>
+</tr>
+</tbody>
+</table></div>
+<p>Those numbers alone tell you something. Most of his actions were on the ball: receiving it, passing it and carrying it. He wasn't just a destroyer who broke up play and gave the ball to someone else. He was a key part of how France built their attacks.</p>
+<h2>How a heatmap works</h2>
+<p>A heatmap takes the location of every action and turns them into a picture. Where a player was involved often, the colour is bright. Where he was rarely involved, it fades away. It doesn't show how well he played, just where he played.</p>
+<p>In the chart below, France are attacking from left to right. The bright areas show where Tchouaméni did most of his work, and each small dot is a single action.</p>
+<figure><img src="../../assets/img/tchouameni/heatmap.jpg" alt="Every action by Tchouaméni at Euro 2024. The brighter the area, the more often he was involved there." width="1567" height="1182" loading="lazy"><figcaption>Every action by Tchouaméni at Euro 2024. The brighter the area, the more often he was involved there.</figcaption></figure>
+<h2>What the heatmap shows</h2>
+<p>The brightest area is <strong>just right of centre, in France's own half and the middle third of the pitch</strong>. That's the classic zone for a defensive midfielder: in front of the centre-backs, slightly to one side, ready to receive the ball from the defence or step in to stop an opposition attack.</p>
+<p>But the picture doesn't stop there. <strong>His actions spread across both halves of the pitch</strong> and across most of its width. He was involved deep in his own half, helping the defence, and in the opponent's half too, supporting attacks.</p>
+<p>That's the footprint of a <strong>high-coverage defensive midfielder</strong>: a player who protects the back line but also covers a lot of ground and contributes to the team's build-up through the centre.</p>
+<h2>Why it matters for United</h2>
+<p>For several seasons, United's problem in midfield has been balance. Their midfielders have often been either attackers who don't defend enough, or defenders who don't contribute much on the ball. When the midfield is stretched, opponents find space in front of the defence, and United concede chances from exactly the areas Tchouaméni tends to cover.</p>
+<p>On this evidence, Tchouaméni's positioning matches what a team in that situation needs: a midfielder who sits in front of the defence but doesn't hide from the ball, who can be the first pass out of defence and the first line of protection when the ball is lost.</p>
+<h2>What it means</h2>
+<p>The heatmap supports the case for him, but only part of it. It shows that he plays in the right areas and covers a lot of ground. It doesn't show whether he wins his duels, how accurate his passes are, or how he copes with a high-pressing Premier League opponent. Those are questions for more detailed data, and for video.</p>
+<p>This was one of my first projects with event data, and it taught me something important: a good chart can show you where to look, but it rarely gives you the whole answer by itself.</p>
+<h2>Limits</h2>
+<ul>
+<li><strong>Position isn't quality.</strong> A heatmap shows where a player was involved, not how well he played.</li>
+<li><strong>One tournament, six matches</strong>, for France, in France's system. His role at Real Madrid may be different.</li>
+<li><strong>Event data only.</strong> It records actions on the ball and pressures, not where he stood when the ball was elsewhere, which is a big part of a defensive midfielder's job.</li>
+</ul>
+</article>
+<nav class="next" aria-label="Next project"><div class="wrap"><span>Next project</span><a href="../title-race-2024-25/index.html">When did Liverpool win the 2024/25 title race?</a></div></nav>
+</main>
+<footer><div class="wrap">
+<span>Rafiz Rayhan · football analytics</span>
+<span><a href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a> &nbsp; <a href="https://github.com/rafizrayhan">GitHub</a> &nbsp; <a href="https://medium.com/@rafiz.hridoy">Medium</a> &nbsp; <a href="mailto:rafiz.hridoy@gmail.com">Email</a></span>
+</div></footer>
+<script src="../../assets/js/zoom.js" defer></script>
+</body>
+</html>

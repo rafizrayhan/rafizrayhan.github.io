@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1E17">
+<title>Santos and Tielemans: complements or overlap? | Rafiz Rayhan</title>
+<meta name="claude:search" content="A football analytics portfolio: projects grouped by section, each written up as a short illustrated story with charts. Bottle green and red design with condensed headlines. Personal portfolio website.">
+<meta name="description" content="Andrey Santos and Youri Tielemans have almost mirror-image profiles. Santos wins the ball and scores; Tielemans builds play and creates. Manchester United signed both in July 2026, and on paper they cover each other&#x27;s gaps.">
+<meta property="og:title" content="Santos and Tielemans: complements or overlap? | Rafiz Rayhan">
+<meta property="og:description" content="Andrey Santos and Youri Tielemans have almost mirror-image profiles. Santos wins the ball and scores; Tielemans builds play and creates. Manchester United signed both in July 2026, and on paper they cover each other&#x27;s gaps.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafizrayhan.github.io/projects/santos-tielemans/">
+<meta property="og:image" content="https://rafizrayhan.github.io/assets/img/santos-tielemans/radar.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006A4E'/%3E%3Ccircle cx='15' cy='16' r='9' fill='%23E23B46'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><i aria-hidden="true"></i>Rafiz Rayhan</a>
+<nav aria-label="Main"><a href="../../projects/index.html" aria-current="page">Projects</a><a href="../../writing/index.html">Writing</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main id="main">
+<header class="art-head"><div class="wrap">
+<p class="crumb"><a href="../index.html#archive">Early projects</a></p>
+<h1>Santos and Tielemans: complements or overlap?</h1>
+<p class="standfirst">Andrey Santos and Youri Tielemans have almost mirror-image profiles. Santos wins the ball and scores; Tielemans builds play and creates. Manchester United signed both in July 2026, and on paper they cover each other&#x27;s gaps.</p>
+<dl class="facts"><dt>Data</dt><dd>FBref 2024/25 player statistics (via Kaggle): 117 midfielders in Ligue 1 and the Premier League with 900+ minutes</dd><dt>Built with</dt><dd>Python, mplsoccer</dd></dl>
+<div class="actions"><a class="btn" href="https://github.com/rafizrayhan/Santos-Tielemans-Radar-Comparison">Code on GitHub</a></div>
+</div></header>
+<article class="body">
+<p>In July 2026, Manchester United signed two midfielders in the same week: <strong>Andrey Santos</strong> and <strong>Youri Tielemans</strong>. On the surface, they're very different signings. Santos is a 22-year-old Brazilian, signed after an outstanding loan season at Strasbourg, with his best years ahead of him. Tielemans is an experienced Belgian international in his late twenties, best known in England for the stunning long-range winner in Leicester's 2021 FA Cup final and for his seasons at Aston Villa.</p>
+<p>When a club buys two players for the same area, the question is whether they fit together or get in each other's way. Two midfielders who both like to sit deep and pass sideways can make a team slow and predictable. Two who both bomb forward can leave the defence exposed. The best partnerships are built from players who do different things well.</p>
+<p><strong>So do Santos and Tielemans complement each other, or do they do the same job?</strong></p>
+<h2>How the radar works</h2>
+<p>I compared both players with <strong>117 midfielders</strong>: everyone listed purely as a midfielder in Ligue 1 and the Premier League with 900+ minutes in 2024/25. Santos's numbers come from his season at Strasbourg (32 league appearances, 2,855 minutes). Tielemans's come from Aston Villa (36 appearances, 3,026 minutes).</p>
+<p>I measured six things, all per 90 minutes: tackles, interceptions, tackles and interceptions combined, goals, progressive passes and key passes. Each one is shown as a <strong>percentile</strong>, a score out of 100 against the other 116 midfielders. A percentile of 90 means better than 90% of them.</p>
+<p>A <strong>radar chart</strong> puts those six percentiles on spokes around a circle. The further out each point, the better the player at that skill. Overlaying two players on one radar shows at a glance where they overlap and where they differ.</p>
+<figure class="narrow square"><img src="../../assets/img/santos-tielemans/radar.png" alt="Santos and Tielemans on one radar. Each spoke is a percentile against the 117 midfielders." width="1000" height="1092" loading="lazy"><figcaption>Santos and Tielemans on one radar. Each spoke is a percentile against the 117 midfielders.</figcaption></figure>
+<h2>Mirror images</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Measure (per 90)</th>
+<th>Santos</th>
+<th>Tielemans</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tackles</td>
+<td>93rd</td>
+<td>56th</td>
+</tr>
+<tr>
+<td>Interceptions</td>
+<td>50th</td>
+<td>20th</td>
+</tr>
+<tr>
+<td>Tackles and interceptions</td>
+<td>86th</td>
+<td>40th</td>
+</tr>
+<tr>
+<td>Goals</td>
+<td>94th</td>
+<td>62nd</td>
+</tr>
+<tr>
+<td>Progressive passes</td>
+<td>54th</td>
+<td>92nd</td>
+</tr>
+<tr>
+<td>Key passes</td>
+<td>54th</td>
+<td>89th</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two shapes on the radar are almost opposites.</p>
+<p><strong>Santos is strong where Tielemans is weaker.</strong> He made about 3.5 tackles per 90 minutes, against a typical midfielder's 2.3, and scored 10 league goals, about 0.32 per 90, more than four times the typical midfielder's rate. He wins the ball and he finishes moves.</p>
+<p><strong>Tielemans is strong where Santos is average.</strong> He made about 7 progressive passes per 90 minutes, against a typical 4.7, and about 1.8 key passes per 90, more than twice the typical rate of 0.8. He moves the ball forward and creates chances for others.</p>
+<p>Neither is a complete midfielder on his own. Tielemans was in the bottom fifth for interceptions, and below average for tackles and interceptions combined. Santos was only average at passing forward and at creating chances. But together, <strong>they cover every part of central midfield on this chart</strong>.</p>
+<h2>How they might work together</h2>
+<p>On paper, the partnership almost designs itself. Santos plays the more physical role: pressing, winning the ball back and making late runs into the box, where his goal threat is most useful. Tielemans plays the deeper, more controlled role: receiving the ball from the defence, turning, and finding passes into the forwards.</p>
+<p>That's a classic pairing in modern football: a "destroyer" with energy and a "creator" with vision. United have had versions of it before, and so have many title-winning sides.</p>
+<h2>What it means</h2>
+<p>On paper, United's two signings are a good fit. Their strengths cover each other's weaknesses, and there's very little overlap.</p>
+<p>Whether it works on the pitch depends on things a radar can't show. How well do they read each other's movement? Can Tielemans cover enough ground when Santos pushes forward? Will Santos keep scoring at this rate in the Premier League, against tougher opposition than he faced in France? Those are questions for the season, not the spreadsheet.</p>
+<h2>Limits</h2>
+<ul>
+<li><strong>Six measures only.</strong> A radar shows a few things well, but leaves out positioning, pressing, dribbling and much more.</li>
+<li><strong>Different leagues.</strong> Santos's numbers come from Ligue 1, Tielemans's from the Premier League, and the standard is different.</li>
+<li><strong>One season.</strong> Santos's goalscoring in particular may not repeat; goal rates for midfielders are noisy over a single season.</li>
+</ul>
+</article>
+<nav class="next" aria-label="Next project"><div class="wrap"><span>Next project</span><a href="../santos-radar/index.html">Is Andrey Santos elite, or just good?</a></div></nav>
+</main>
+<footer><div class="wrap">
+<span>Rafiz Rayhan · football analytics</span>
+<span><a href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a> &nbsp; <a href="https://github.com/rafizrayhan">GitHub</a> &nbsp; <a href="https://medium.com/@rafiz.hridoy">Medium</a> &nbsp; <a href="mailto:rafiz.hridoy@gmail.com">Email</a></span>
+</div></footer>
+<script src="../../assets/js/zoom.js" defer></script>
+</body>
+</html>

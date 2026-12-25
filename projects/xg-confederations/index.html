@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1E17">
+<title>Does expected goals work outside Europe? | Rafiz Rayhan</title>
+<meta name="claude:search" content="A football analytics portfolio: projects grouped by section, each written up as a short illustrated story with charts. Bottle green and red design with condensed headlines. Personal portfolio website.">
+<meta name="description" content="Expected goals models are mostly built on European football and then used everywhere. Tested on the Africa Cup of Nations and the Copa América, a model trained on World Cups and Euros worked well. Within the World Cups themselves, non-European teams scored 17% fewer goals than predicted.">
+<meta property="og:title" content="Does expected goals work outside Europe? | Rafiz Rayhan">
+<meta property="og:description" content="Expected goals models are mostly built on European football and then used everywhere. Tested on the Africa Cup of Nations and the Copa América, a model trained on World Cups and Euros worked well. Within the World Cups themselves, non-European teams scored 17% fewer goals than predicted.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafizrayhan.github.io/projects/xg-confederations/">
+<meta property="og:image" content="https://rafizrayhan.github.io/assets/img/xg-conf/goals.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006A4E'/%3E%3Ccircle cx='15' cy='16' r='9' fill='%23E23B46'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><i aria-hidden="true"></i>Rafiz Rayhan</a>
+<nav aria-label="Main"><a href="../../projects/index.html" aria-current="page">Projects</a><a href="../../writing/index.html">Writing</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main id="main">
+<header class="art-head"><div class="wrap">
+<p class="crumb"><a href="../index.html#research">Research</a></p>
+<h1>Does expected goals work outside Europe?</h1>
+<p class="standfirst">Expected goals models are mostly built on European football and then used everywhere. Tested on the Africa Cup of Nations and the Copa América, a model trained on World Cups and Euros worked well. Within the World Cups themselves, non-European teams scored 17% fewer goals than predicted.</p>
+<dl class="facts"><dt>Data</dt><dd>StatsBomb open data: 7,509 non-penalty shots from six men&#x27;s tournaments (World Cups 2018 and 2022, Euros 2020 and 2024, AFCON 2023, Copa América 2024)</dd><dt>Built with</dt><dd>Python, logistic regression, random forest, XGBoost</dd></dl>
+<div class="actions"><a class="btn" href="https://github.com/rafizrayhan/xg-confederation-transfer">Code on GitHub</a></div>
+</div></header>
+<article class="body">
+<p>Expected goals (xG) has become one of the most used numbers in football. TV broadcasts show it at half-time. Clubs use it to judge strikers and scout transfers. Analysts use it to argue about which team deserved to win. It gives every shot a chance of going in, based on where and how it was taken: a tap-in from two yards might be worth 0.8, a shot from 30 yards 0.03.</p>
+<p>But there's a question that rarely gets asked. <strong>Where do those chances come from?</strong> An xG model learns from past shots: thousands of them, each recorded with its position, type and whether it went in. And almost all of the shots used to build xG models come from European football: the big leagues, the Champions League, the European Championship.</p>
+<p>Then those models are applied everywhere. To the Africa Cup of Nations. To the Copa América. To the Asian Cup. And increasingly, to federations in Asia and Africa that are starting to use data but have very little of their own to build models from.</p>
+<p>That raises a real risk. What if football in other parts of the world produces different kinds of chances? Different defending, different pitches, different styles of play could all change how often a shot from a given spot goes in. If they do, a European-built model could be quietly wrong for half the world's football.</p>
+<p>So this research paper asks: <strong>does an xG model built on European-style data still work on football played elsewhere?</strong></p>
+<p>This is a research paper I wrote as sole author. It matters to me personally: if federations like Bangladesh's are going to use data, they need to know whether the tools built elsewhere can be trusted on their football.</p>
+<h2>The data</h2>
+<p>I used StatsBomb's free event data from <strong>six men's international tournaments</strong>: the 2018 and 2022 World Cups, Euro 2020 and Euro 2024, the 2023 Africa Cup of Nations (AFCON) and the 2024 Copa América. Together they contain <strong>7,509 non-penalty shots</strong>.</p>
+<p>Using international tournaments is a deliberate choice. They're the one place where the same data company recorded matches from different continents in the same way, which makes a fair comparison possible.</p>
+<h2>How I tested it</h2>
+<p>The test works like this:</p>
+<ol>
+<li><strong>Train</strong> xG models on the 2018 and 2022 World Cups and Euro 2020.</li>
+<li><strong>Test</strong> them on AFCON 2023 and the Copa América 2024: football the models have never seen, from Africa and South America.</li>
+<li><strong>Check the calibration.</strong> A well-calibrated model's predicted goals should match the real goals, not just in total but across every kind of chance. If it says a group of shots should produce 20 goals, they should produce about 20.</li>
+</ol>
+<p>I built three different kinds of model, from simple to complex:</p>
+<ul>
+<li><strong>Logistic regression:</strong> a simple, well-understood statistical model.</li>
+<li><strong>Random forest:</strong> a machine-learning method that combines many decision trees.</li>
+<li><strong>XGBoost:</strong> a more powerful machine-learning method, widely used in sports analytics.</li>
+</ul>
+<p>Using three models matters. If they all agree, the result is about the football, not about a quirk of one method.</p>
+<h2>A problem in the data</h2>
+<p>Along the way, I found something that could have ruined the whole study.</p>
+<p>StatsBomb's data tags each shot with whether the shooter was <strong>under pressure</strong> from a defender. That's an important piece of information for an xG model, because shots under pressure go in less often. But the share of shots tagged as under pressure <strong>rose from about 17% at the 2022 World Cup to about 30% at the most recent tournaments</strong>, whatever the continent.</p>
+<p>Football didn't suddenly become nearly twice as high-pressure in two years. That jump looks like a change in how the data was collected, not a change in the football. And it was dangerous for this study, because the test tournaments (AFCON 2023 and the Copa América 2024) were recorded after the change. Any difference the models found might have been caused by the new way of recording pressure, not by anything about African or South American football.</p>
+<p>So I added a control: <strong>Euro 2024</strong>, a European tournament from the same period as the two test tournaments, recorded the same new way. If the models struggled on AFCON and the Copa América because of how the data was recorded, they'd struggle on Euro 2024 too. If they only struggled on the non-European tournaments, that would point to something about the football.</p>
+<h2>Main result: the models work</h2>
+<p>On AFCON and the Copa América, <strong>all the models were well calibrated</strong>.</p>
+<p>The simplest model, the logistic regression, <strong>predicted 169 goals against 161 actually scored</strong>: close enough to be explained by ordinary chance. The more complex models, the random forest and XGBoost, did no better.</p>
+<p>Just as importantly, the things that make a chance good mattered in the same way in every tournament. <strong>Distance from goal, the angle, the type of shot</strong>: their effect on scoring was the same in Africa, South America and Europe. A shot from the edge of the box is about as likely to go in at the Copa América as at the Euros.</p>
+<p>The test was strong enough to spot a model that was off by <strong>about 20% in total goals</strong>. It found nothing that large.</p>
+<figure><img src="../../assets/img/xg-conf/goals.png" alt="Predicted and actual goals in the main test and the within-World-Cup test." width="1600" height="896" loading="lazy"><figcaption>Predicted and actual goals in the main test and the within-World-Cup test.</figcaption></figure>
+<h2>A second test: within the World Cups</h2>
+<p>There was one more thing to check. The main test compared different tournaments, which still differ in many ways. To remove those differences, I ran a second test <strong>inside the 2018 and 2022 World Cups themselves</strong>: same tournaments, same data collection, same everything. I trained models on European teams' shots only and tested them on everyone else's.</p>
+<p>Here there was a gap. <strong>Non-European teams scored 17% fewer goals than the model predicted: 124 against 148.5.</strong></p>
+<p>The shortfall was concentrated in low-quality chances. <strong>From shots rated under 0.1 xG</strong> (speculative efforts, long shots, tight angles), non-European teams <strong>scored 31 goals against 53 expected</strong>. From good chances, they scored about as expected.</p>
+<p>Why? The data can't say for certain. One possible explanation is that at World Cups, non-European teams often face stronger European opponents, with better goalkeepers and better organised defences, which make low-quality chances even harder to score. That would fit the numbers. But the data can't prove it, and I've been careful not to claim more than it shows.</p>
+<h2>What it means</h2>
+<p>For a federation like Bangladesh's, this is good news. An xG model built on European data can be trusted on football in its own continental competitions. The basic shape of a good chance is the same everywhere: get closer, get central, get a clean shot away. Federations don't need to wait until they have decades of their own data before they start using xG.</p>
+<p>The World Cup gap is a useful reminder, though. Context, such as the strength of the opposition, may still matter, especially for long shots and half-chances. When a team from outside Europe plays against European opposition, the numbers may need a little more caution.</p>
+<p>And the pressure-tagging problem is a lesson in itself. Data changes over time, and a study that ignored that could have found a difference between continents that was really a difference between data collection methods. Checking the data is as important as building the model.</p>
+<h2>Limits</h2>
+<ul>
+<li><strong>International football only.</strong> Club football in each confederation may behave differently.</li>
+<li><strong>A detection limit.</strong> Differences smaller than about 20% of total goals can't be ruled out.</li>
+<li><strong>Data collection changed over time</strong>, which is why the design needed a same-era control.</li>
+<li><strong>One data provider.</strong> All six tournaments were recorded by StatsBomb.</li>
+</ul>
+</article>
+<nav class="next" aria-label="Next project"><div class="wrap"><span>Next project</span><a href="../brighton-attacking/index.html">Who scored Brighton&#x27;s goals in 2024/25?</a></div></nav>
+</main>
+<footer><div class="wrap">
+<span>Rafiz Rayhan · football analytics</span>
+<span><a href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a> &nbsp; <a href="https://github.com/rafizrayhan">GitHub</a> &nbsp; <a href="https://medium.com/@rafiz.hridoy">Medium</a> &nbsp; <a href="mailto:rafiz.hridoy@gmail.com">Email</a></span>
+</div></footer>
+<script src="../../assets/js/zoom.js" defer></script>
+</body>
+</html>

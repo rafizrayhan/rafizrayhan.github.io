@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1E17">
+<title>Can a simple model predict Premier League results? | Rafiz Rayhan</title>
+<meta name="claude:search" content="A football analytics portfolio: projects grouped by section, each written up as a short illustrated story with charts. Bottle green and red design with condensed headlines. Personal portfolio website.">
+<meta name="description" content="A live predictor that gives win, draw and loss chances for every Premier League match, updates every day, and keeps a public record of how it did. It beats simple averages comfortably. It doesn&#x27;t beat the bookmakers.">
+<meta property="og:title" content="Can a simple model predict Premier League results? | Rafiz Rayhan">
+<meta property="og:description" content="A live predictor that gives win, draw and loss chances for every Premier League match, updates every day, and keeps a public record of how it did. It beats simple averages comfortably. It doesn&#x27;t beat the bookmakers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafizrayhan.github.io/projects/epl-predictor/">
+
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006A4E'/%3E%3Ccircle cx='15' cy='16' r='9' fill='%23E23B46'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><i aria-hidden="true"></i>Rafiz Rayhan</a>
+<nav aria-label="Main"><a href="../../projects/index.html" aria-current="page">Projects</a><a href="../../writing/index.html">Writing</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main id="main">
+<header class="art-head"><div class="wrap">
+<p class="crumb"><a href="../index.html#models">Models and predictions</a></p>
+<h1>Can a simple model predict Premier League results?</h1>
+<p class="standfirst">A live predictor that gives win, draw and loss chances for every Premier League match, updates every day, and keeps a public record of how it did. It beats simple averages comfortably. It doesn&#x27;t beat the bookmakers.</p>
+<dl class="facts"><dt>Data</dt><dd>football-data.co.uk results, shots and bookmaker odds; openfootball fixture list</dd><dt>Built with</dt><dd>Python, GitHub Actions, HTML, CSS, JavaScript</dd></dl>
+<div class="actions"><a class="btn" href="https://rafizrayhan.github.io/epl-predictor">Open the predictor</a><a class="btn ghost" href="https://github.com/rafizrayhan/epl-predictor">Code on GitHub</a></div>
+</div></header>
+<article class="body">
+<p>Every weekend, dozens of websites, newspapers and social media accounts publish predictions for Premier League matches. Some come from pundits, some from computer models, some from people selling betting tips. Almost none of them tell you how often they were wrong.</p>
+<p>That bothered me. A prediction without a track record is just an opinion. So I set out to build something different: <strong>a predictor for every Premier League match, updated every day, with its whole track record out in the open</strong>, including the parts that don't flatter it.</p>
+<h2>Why football is hard to predict</h2>
+<p>Before getting into the model, it's worth saying why this is difficult.</p>
+<p>Football is a low-scoring sport. Most matches are decided by one goal or less, and a single deflection, penalty or goalkeeping error can change the result. Draws happen in roughly a quarter of matches. And the better team often doesn't win: a side can dominate for 90 minutes and lose to one counter-attack.</p>
+<p>So any honest predictor will be wrong a lot. The question isn't whether it gets every match right. It's whether its probabilities are sensible: when it says a team has a 70% chance of winning, do teams in that position actually win about 70% of the time?</p>
+<h2>How it works</h2>
+<p>The model is based on a well-known approach from football statistics, first published by two statisticians, Mark Dixon and Stuart Coles, in the 1990s. It works in three steps.</p>
+<p><strong>1. Rate every team.</strong> Each team gets an attack rating (how many goals it tends to score) and a defence rating (how many it tends to concede), worked out from its past results. A home team also gets a small boost.</p>
+<p><strong>2. Predict the score.</strong> For any match, the two teams' ratings give an expected number of goals for each side. From that, the model works out the chance of every possible score: 0-0, 1-0, 1-1, 2-1, and so on. It also makes a small correction for low scores like 0-0 and 1-1, which happen a bit more often than simple maths predicts.</p>
+<p><strong>3. Add them up.</strong> Add together all the scores where the home team wins, and you get the chance of a home win. Do the same for draws and away wins.</p>
+<p>A few details make it fairer:</p>
+<ul>
+<li><strong>It looks at shots as well as goals.</strong> Goals are rare and noisy. A team can play well and not score, or play badly and win. Shots on target are much more common, so they show a team's level faster. The ratings use <strong>70% goals and 30% shots on target</strong>.</li>
+<li><strong>Recent matches count more.</strong> A match loses half its weight after a year, so the ratings follow a team's current level rather than its reputation.</li>
+<li><strong>It updates every day by itself.</strong> An automatic job downloads the latest results, refits the model and rebuilds the website, with no one touching it.</li>
+</ul>
+<h2>Predictions you can't change</h2>
+<p>This is the part I care about most. It's easy for a predictor to look good if it can quietly change its predictions after the match.</p>
+<p>So every day, the model saves a prediction for every remaining match. <strong>The one saved before match day is the one that gets scored.</strong> Every saved prediction goes into a public history that shows exactly when it was made, and an automatic test checks that no prediction can change after match day. Nothing can be edited afterwards.</p>
+<h2>The rest of the season</h2>
+<p>The site also predicts the final table. It simulates every remaining match of the season <strong>10,000 times</strong>, using the model's probabilities and allowing for uncertainty in each team's rating. Count up where each team finishes across those 10,000 seasons, and you get each team's chances of winning the title, finishing in the top four or being relegated.</p>
+<h2>How good is it?</h2>
+<p>To test the model fairly, I ran it on five past seasons, predicting each match using only the matches played before it, exactly as it would have worked live. I compared it with two benchmarks:</p>
+<ul>
+<li><strong>Bookmakers:</strong> the average betting odds, with the bookmakers' profit margin removed. This is the toughest benchmark there is, because the betting market includes huge amounts of money and information.</li>
+<li><strong>Average rates:</strong> the simplest possible prediction, using how often home wins, draws and away wins happened in general.</li>
+</ul>
+<p>The first measure is <strong>accuracy</strong>: how often the model's most likely result was the actual result.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Season</th>
+<th>Model</th>
+<th>Bookmakers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2021/22</td>
+<td>55.0%</td>
+<td>57.9%</td>
+</tr>
+<tr>
+<td>2022/23</td>
+<td>53.2%</td>
+<td>56.1%</td>
+</tr>
+<tr>
+<td>2023/24</td>
+<td>58.7%</td>
+<td>58.9%</td>
+</tr>
+<tr>
+<td>2024/25</td>
+<td>52.4%</td>
+<td>54.2%</td>
+</tr>
+<tr>
+<td>2025/26</td>
+<td>48.7%</td>
+<td>49.5%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The second is the <strong>Brier score</strong>, which measures how good the probabilities are, not just the pick. It punishes a model for being confidently wrong. Lower is better.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Season</th>
+<th>Model</th>
+<th>Bookmakers</th>
+<th>Average rates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2021/22</td>
+<td>0.564</td>
+<td>0.554</td>
+<td>0.648</td>
+</tr>
+<tr>
+<td>2022/23</td>
+<td>0.596</td>
+<td>0.574</td>
+<td>0.639</td>
+</tr>
+<tr>
+<td>2023/24</td>
+<td>0.544</td>
+<td>0.533</td>
+<td>0.638</td>
+</tr>
+<tr>
+<td>2024/25</td>
+<td>0.590</td>
+<td>0.579</td>
+<td>0.657</td>
+</tr>
+<tr>
+<td>2025/26</td>
+<td>0.614</td>
+<td>0.610</td>
+<td>0.656</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The bookmakers were better in all five seasons</strong>, on both measures. That's the honest result.</p>
+<p>But look at the gaps. The model is a long way ahead of simple averages, and close to the bookmakers. In 2023/24 its accuracy was within 0.2 percentage points of the market. In 2025/26 it was within 0.8.</p>
+<h2>Why the bookmakers win</h2>
+<p>The bookmakers have information the model doesn't. They know about injuries and suspensions. They see team news an hour before kick-off. They know when a manager is about to be sacked, when a team is resting players for a cup match, or when a club has nothing left to play for. The model knows none of that. It sees only results and shots.</p>
+<p>So the gap between the model and the bookmakers is, roughly, <strong>what team news and inside information are worth</strong>. And the fact that the gap is small says something interesting: most of what decides a football match is already in the results and shots.</p>
+<h2>Why it almost never picks a draw</h2>
+<p>One quirk worth explaining: the model almost never predicts a draw. That isn't a bug. In most matches, a draw is about a 25% chance, while one of the two teams usually has a better chance of winning. So a draw is rarely the single most likely result, even though draws happen a lot. Bookmakers have exactly the same issue.</p>
+<h2>What it means</h2>
+<p>Getting about half of football results right sounds poor, but football is hard to predict: draws are common, and one goal changes everything. A model built only from results and shots gets close to the bookmakers. The gap that's left is what team news is worth.</p>
+<p>The bigger point is about trust. Any predictor can claim to be good. This one shows every prediction it made, when it made it, and how it did. That's the standard I think all football predictions should meet.</p>
+<h2>Limits</h2>
+<ul>
+<li><strong>No team news.</strong> It doesn't know about injuries, suspensions, transfers, new managers or line-ups.</li>
+<li><strong>It almost never picks a draw</strong>, because a draw is rarely the single most likely result.</li>
+<li><strong>The test isn't fully untouched.</strong> The settings were chosen on earlier seasons, and one tweak, a lower starting rating for promoted teams, was dropped after it didn't help on the test seasons.</li>
+<li><strong>It's not betting advice.</strong></li>
+</ul>
+</article>
+<nav class="next" aria-label="Next project"><div class="wrap"><span>Next project</span><a href="../next-season-goals/index.html">Goals or xG: which one predicts next season?</a></div></nav>
+</main>
+<footer><div class="wrap">
+<span>Rafiz Rayhan · football analytics</span>
+<span><a href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a> &nbsp; <a href="https://github.com/rafizrayhan">GitHub</a> &nbsp; <a href="https://medium.com/@rafiz.hridoy">Medium</a> &nbsp; <a href="mailto:rafiz.hridoy@gmail.com">Email</a></span>
+</div></footer>
+<script src="../../assets/js/zoom.js" defer></script>
+</body>
+</html>

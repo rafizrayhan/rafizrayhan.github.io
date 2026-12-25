@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1E17">
+<title>Why was Man United&#x27;s season going wrong? | Rafiz Rayhan</title>
+<meta name="claude:search" content="A football analytics portfolio: projects grouped by section, each written up as a short illustrated story with charts. Bottle green and red design with condensed headlines. Personal portfolio website.">
+<meta name="description" content="After 10 games of 2026/27, United were 18th with 8 points. They were unlucky, but not only unlucky. Too many long shots, big chances conceded, set pieces lost at both ends and leads thrown away all played a part.">
+<meta property="og:title" content="Why was Man United&#x27;s season going wrong? | Rafiz Rayhan">
+<meta property="og:description" content="After 10 games of 2026/27, United were 18th with 8 points. They were unlucky, but not only unlucky. Too many long shots, big chances conceded, set pieces lost at both ends and leads thrown away all played a part.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafizrayhan.github.io/projects/man-utd-2026-27/">
+<meta property="og:image" content="https://rafizrayhan.github.io/assets/img/man-utd/page_2.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006A4E'/%3E%3Ccircle cx='15' cy='16' r='9' fill='%23E23B46'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><i aria-hidden="true"></i>Rafiz Rayhan</a>
+<nav aria-label="Main"><a href="../../projects/index.html" aria-current="page">Projects</a><a href="../../writing/index.html">Writing</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main id="main">
+<header class="art-head"><div class="wrap">
+<p class="crumb"><a href="../index.html#analysis">Opposition and performance analysis</a></p>
+<h1>Why was Man United&#x27;s season going wrong?</h1>
+<p class="standfirst">After 10 games of 2026/27, United were 18th with 8 points. They were unlucky, but not only unlucky. Too many long shots, big chances conceded, set pieces lost at both ends and leads thrown away all played a part.</p>
+<dl class="facts"><dt>Data</dt><dd>FotMob match data with Opta xG: every shot, lineup, goal and substitution from the first 100 Premier League matches of 2026/27</dd><dt>Built with</dt><dd>Python, match simulation</dd></dl>
+<div class="actions"><a class="btn" href="https://github.com/rafizrayhan/man-utd-2026-27-review">Code on GitHub</a></div>
+</div></header>
+<article class="body">
+<p>Ten games into the 2026/27 Premier League season, Manchester United were 18th, in the relegation zone, with 8 points and one win. They had lost on the opening day away at newly promoted Hull City. They had thrown away leads at Everton, at home to Tottenham and away at Leeds. And they had been beaten at home by Bournemouth, 3-0.</p>
+<p>Michael Carrick was sacked on 12 November, and Mauricio Pochettino took over on 18 November. Every fan had a theory about what had gone wrong. The players weren't good enough. The manager didn't know how to manage a lead. The substitutions were too negative. United had just been unlucky.</p>
+<p>I wanted to answer one question with the data: <strong>was it bad luck, bad football, or both?</strong> To find out, I used every shot, lineup, goal and substitution from the first 100 Premier League matches of the season, and compared United with the rest of the league.</p>
+<h2>The first ten games</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>Opponent</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Hull City (away)</td>
+<td>Lost 2-0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Ipswich Town (home)</td>
+<td>Won 5-2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Everton (away)</td>
+<td>Drew 2-2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Manchester City (home)</td>
+<td>Lost 1-0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Fulham (away)</td>
+<td>Drew 1-1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Tottenham (home)</td>
+<td>Drew 1-1</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Leeds United (away)</td>
+<td>Drew 1-1</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Bournemouth (home)</td>
+<td>Lost 3-0</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Chelsea (away)</td>
+<td>Lost 2-0</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Aston Villa (home)</td>
+<td>Drew 4-4</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Unlucky, but not good enough either</h2>
+<p>The first question is whether United's results matched their performances. For that I used <strong>expected goals (xG)</strong>. Every shot gets a value between 0 and 1 for how likely it was to be scored, based on where it was taken from and the type of chance. Add up a team's shots and you get a fair measure of the chances they created.</p>
+<p>I then replayed every match 10,000 times from its shots. In each replay, each shot goes in with a probability equal to its xG, and the result gives each team points. Average those replays and you get the points each team's performances deserved, called <strong>expected points</strong>.</p>
+<figure class="narrow portrait"><img src="../../assets/img/man-utd/page_2.jpg" alt="United&#x27;s actual points against the points their chances deserved." width="1000" height="1250" loading="lazy"><figcaption>United&#x27;s actual points against the points their chances deserved.</figcaption></figure>
+<p>On the chances both teams created, United deserved <strong>12.9 points, 12th in the league, not 18th</strong>. Only two teams had a bigger gap between the points their chances deserved and the points they actually got. The opening-day defeat at Hull is a good example: United had 72% of the ball and 21 shots, and lost 2-0.</p>
+<p>So there was some bad luck. But here's the uncomfortable part: 12th isn't good enough either. United created 18.0 xG and allowed exactly 18.0. That's the profile of a mid-table team, not a top-six side that's been unlucky.</p>
+<p>So what was wrong with the football?</p>
+<h2>Too many long shots</h2>
+<figure class="narrow portrait"><img src="../../assets/img/man-utd/page_3.jpg" alt="United&#x27;s shots, and where they came from." width="1000" height="1250" loading="lazy"><figcaption>United&#x27;s shots, and where they came from.</figcaption></figure>
+<p>The first problem was shot selection. <strong>46% of United's shots came from outside the box, the most in the league.</strong> The league average was 35%.</p>
+<p>Shots from outside the box are rarely scored. Even good strikers convert only a small share of them. So a team that takes a lot of them can look busy, with plenty of attempts on goal, without creating much real danger. United's average chance was worth just <strong>0.09 xG, 18th of 20 teams</strong>. Put simply, they took lots of shots, but most of them were poor ones.</p>
+<p>Two players were behind much of this. <strong>Bruno Fernandes and Matheus Cunha took 29 of their 50 shots from distance.</strong> Fernandes alone took 18 of his 29 shots from outside the box.</p>
+<p>There was a contrast in the squad. Bryan Mbeumo, who scored 4 goals in the 10 games, took most of his shots from inside the box, and his average chance was worth almost twice as much as Fernandes's. The chances were there for players who got into the right positions. Too often, United shot before getting there.</p>
+<h2>Few shots allowed, but big ones</h2>
+<figure class="narrow portrait"><img src="../../assets/img/man-utd/page_4.jpg" alt="The shots United allowed, and how good those chances were." width="1000" height="1250" loading="lazy"><figcaption>The shots United allowed, and how good those chances were.</figcaption></figure>
+<p>At the other end, the problem was the opposite. United didn't let opponents shoot often: <strong>77 open-play shots against, the 6th fewest in the league</strong>. On that number alone, you'd think they were defending well.</p>
+<p>But <strong>the average chance they allowed was worth 0.14 xG, the worst in the league</strong>. When opponents did get through, they got very close to goal, into the positions where shots are most likely to go in.</p>
+<p>A common explanation would be counter-attacks: a team caught upfield, with the opponent running at an exposed back line. But the data doesn't support that. United were only <strong>13th for chances conceded on the break</strong>. The big chances came from opponents working the ball through United's defence in normal play.</p>
+<h2>Losing at both ends of set pieces</h2>
+<figure class="narrow portrait"><img src="../../assets/img/man-utd/page_5.jpg" alt="United&#x27;s set pieces in attack and defence." width="1000" height="1250" loading="lazy"><figcaption>United&#x27;s set pieces in attack and defence.</figcaption></figure>
+<p>Set pieces are one of the easiest places for a coaching staff to make a quick difference, which makes United's numbers here especially painful.</p>
+<p>In attack, United took <strong>48 shots from set pieces and scored once</strong>. They were 17th in the league for the quality of their set-piece chances.</p>
+<p>In defence, <strong>6 of the 19 goals they conceded came from set pieces, 4 of them from inside the six-yard box</strong>, right in front of the goalkeeper. That's a third of all the goals conceded, from situations a team can rehearse on the training ground.</p>
+<h2>Can't hold a lead</h2>
+<figure class="narrow portrait"><img src="../../assets/img/man-utd/page_6.jpg" alt="What happened in the games where United took the lead." width="1000" height="1250" loading="lazy"><figcaption>What happened in the games where United took the lead.</figcaption></figure>
+<p>This was the problem fans talked about most, and the data backs them up.</p>
+<p>United took the lead in four games and won only one, the 5-2 against Ipswich. In the other three, they drew:</p>
+<ul>
+<li><strong>At Everton</strong>, they led 2-1 with two minutes left and conceded in the sixth minute of stoppage time.</li>
+<li><strong>At home to Tottenham</strong>, they led 1-0 from the 73rd minute and conceded in stoppage time.</li>
+<li><strong>At Leeds</strong>, they led 1-0 at half-time and were pegged back six minutes into the second half.</li>
+</ul>
+<p>In those three draws, while they were ahead, United took <strong>7 shots and allowed 20</strong>. Once in front, they stopped attacking and let the opponent come at them. Holding on in those three games would have meant <strong>14 points and 9th place</strong>, instead of 8 points and 18th.</p>
+<h2>It wasn't the substitutions</h2>
+<p>The most common explanation from fans was that the manager made defensive changes when ahead, inviting pressure. I checked every substitution made while United were leading in those three games.</p>
+<p><strong>All four were like-for-like</strong>: a defender for a defender, a midfielder for a midfielder, a forward for a forward. At Everton, at 1-0, two forwards were brought on. Whatever went wrong when United were ahead, it wasn't that the manager took off attackers to protect the lead. The problem was in how the team played, not in who was on the pitch.</p>
+<h2>What it means</h2>
+<p>The league table made United's start look worse than it was. On their chances, they deserved to be around 12th, not in the relegation zone. Some of the gap was bad luck, and some of it would probably correct itself.</p>
+<p>But the problems were real, and none of them were about luck:</p>
+<ol>
+<li><strong>Shot selection:</strong> too many long shots, not enough patience to work better chances.</li>
+<li><strong>Defending in the box:</strong> few shots allowed, but the ones that came were big chances.</li>
+<li><strong>Set pieces:</strong> almost no threat in attack, and a third of goals conceded at the other end.</li>
+<li><strong>Game management:</strong> a team that stopped attacking once it went ahead, and paid for it in stoppage time.</li>
+</ol>
+<p>That was the to-do list waiting for Pochettino. The good news for United fans was that most of these are coachable. The bad news was that there was a lot on the list.</p>
+<h2>Limits</h2>
+<ul>
+<li><strong>Only 10 games.</strong> Early-season numbers move a lot. This was a snapshot, written when Pochettino was appointed.</li>
+<li><strong>Expected points ignore the score.</strong> Teams that are winning tend to sit back, which this method doesn't allow for.</li>
+<li><strong>No passing data.</strong> The free data includes every shot but not every pass, so the report can show that opponents got clear chances, not exactly how each move broke through.</li>
+<li><strong>The substitution check covers 3 games and 4 changes.</strong> It supports the point; it doesn't prove it.</li>
+<li><strong>One xG model.</strong> The numbers come from Opta's model through FotMob.</li>
+</ul>
+</article>
+<nav class="next" aria-label="Next project"><div class="wrap"><span>Next project</span><a href="../mufc-defensive-recruitment/index.html">Who could fix Man United&#x27;s defence without breaking the bank?</a></div></nav>
+</main>
+<footer><div class="wrap">
+<span>Rafiz Rayhan · football analytics</span>
+<span><a href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a> &nbsp; <a href="https://github.com/rafizrayhan">GitHub</a> &nbsp; <a href="https://medium.com/@rafiz.hridoy">Medium</a> &nbsp; <a href="mailto:rafiz.hridoy@gmail.com">Email</a></span>
+</div></footer>
+<script src="../../assets/js/zoom.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1E17">
+<title>Bad shooting, or great goalkeeping? | Rafiz Rayhan</title>
+<meta name="claude:search" content="A football analytics portfolio: projects grouped by section, each written up as a short illustrated story with charts. Bottle green and red design with condensed headlines. Personal portfolio website.">
+<meta name="description" content="When a team scores fewer goals than its chances deserve, it&#x27;s either poor shooting or good goalkeeping by the opposition. Splitting the two shows Nottingham Forest&#x27;s problem is their shooting, while Bournemouth have mostly been unlucky.">
+<meta property="og:title" content="Bad shooting, or great goalkeeping? | Rafiz Rayhan">
+<meta property="og:description" content="When a team scores fewer goals than its chances deserve, it&#x27;s either poor shooting or good goalkeeping by the opposition. Splitting the two shows Nottingham Forest&#x27;s problem is their shooting, while Bournemouth have mostly been unlucky.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafizrayhan.github.io/projects/epl-finishing-2026-27/">
+<meta property="og:image" content="https://rafizrayhan.github.io/assets/img/finishing/teams.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006A4E'/%3E%3Ccircle cx='15' cy='16' r='9' fill='%23E23B46'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><i aria-hidden="true"></i>Rafiz Rayhan</a>
+<nav aria-label="Main"><a href="../../projects/index.html" aria-current="page">Projects</a><a href="../../writing/index.html">Writing</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main id="main">
+<header class="art-head"><div class="wrap">
+<p class="crumb"><a href="../index.html#models">Models and predictions</a></p>
+<h1>Bad shooting, or great goalkeeping?</h1>
+<p class="standfirst">When a team scores fewer goals than its chances deserve, it&#x27;s either poor shooting or good goalkeeping by the opposition. Splitting the two shows Nottingham Forest&#x27;s problem is their shooting, while Bournemouth have mostly been unlucky.</p>
+<dl class="facts"><dt>Data</dt><dd>FotMob shot maps with Opta xG and xGOT: the first 100 matches of 2026/27, 2,733 shots, 854 on target</dd><dt>Built with</dt><dd>Python</dd></dl>
+<div class="actions"><a class="btn" href="https://github.com/rafizrayhan/epl-finishing-2026-27">Code on GitHub</a></div>
+</div></header>
+<article class="body">
+<p><a href="../xpts-2026-27/index.html">My expected points project</a> showed which teams have fewer points than their chances deserve ten games into the 2026/27 Premier League season. Nottingham Forest, Sunderland and Bournemouth were creating enough to be well up the table, and weren't getting the results.</p>
+<p>This project asks the obvious next question: why? <strong>When a team scores fewer goals than its chances are worth, is it bad shooting, great goalkeeping by the other side, or both?</strong></p>
+<p>It matters, because the answer tells you whether things are likely to change. If a team keeps getting into good positions and then smashing the ball at the goalkeeper, that's a problem the coaching staff need to fix. If a team keeps hitting the corners and opposing keepers keep pulling off brilliant saves, that's much more likely to be bad luck that will turn.</p>
+<h2>Three numbers behind every goal</h2>
+<p>To separate the two, you need three numbers for every shot.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Number</th>
+<th>What it measures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Expected goals (xG)</strong></td>
+<td><strong>The chance.</strong> How often an average player scores from that spot and in that situation, before the shot is struck.</td>
+</tr>
+<tr>
+<td><strong>Expected goals on target (xGOT)</strong></td>
+<td><strong>The shot.</strong> Re-rates the attempt after it's struck, based on where it ends up in the goal. A shot into the top corner is worth more than one straight at the keeper. Shots that miss the target or are blocked are worth zero.</td>
+</tr>
+<tr>
+<td><strong>Goal</strong></td>
+<td><strong>The outcome.</strong> Did it go in?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Here's an example. A striker gets a chance from 12 yards, central, with only the goalkeeper to beat. That's worth perhaps 0.35 xG. If he places it low into the corner, the xGOT might rise to 0.7: a very hard shot to save. If he hits it straight at the keeper, the xGOT might drop to 0.1. And if he misses the target altogether, it's zero.</p>
+<p>With those three numbers, a team's finishing splits neatly in two:</p>
+<ul>
+<li><strong>Shooting</strong> = xGOT minus xG. Did their shots end up better or worse placed than their chances deserved?</li>
+<li><strong>Against keepers</strong> = goals minus xGOT. Did those shots go in as often as their placement deserved, or did goalkeepers make big saves?</li>
+</ul>
+<p>Add the two together and you get the team's overall finishing: goals minus xG.</p>
+<h2>The data</h2>
+<p>I used every shot from the first ten matchdays of the season: <strong>2,733 shots in 100 matches</strong>, of which 854 were on target and 260 went in. The xG and xGOT values come from Opta, through the football app FotMob, along with the goalkeeper who faced each shot.</p>
+<h2>The teams</h2>
+<figure class="narrow square"><img src="../../assets/img/finishing/teams.png" alt="Each team&#x27;s goals against xG after 10 games, split into shooting and the goalkeepers they faced." width="1000" height="1100" loading="lazy"><figcaption>Each team&#x27;s goals against xG after 10 games, split into shooting and the goalkeepers they faced.</figcaption></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Team</th>
+<th>Goals</th>
+<th>xG</th>
+<th>Overall finishing</th>
+<th>Shooting</th>
+<th>Against keepers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chelsea</td>
+<td>19</td>
+<td>14.1</td>
+<td>+4.9</td>
+<td>+0.4</td>
+<td>+4.5</td>
+</tr>
+<tr>
+<td>Brighton</td>
+<td>23</td>
+<td>19.8</td>
+<td>+3.2</td>
+<td>+1.2</td>
+<td>+2.0</td>
+</tr>
+<tr>
+<td>Bournemouth</td>
+<td>14</td>
+<td>18.2</td>
+<td>−4.2</td>
+<td>+1.7</td>
+<td>−5.9</td>
+</tr>
+<tr>
+<td>Manchester United</td>
+<td>13</td>
+<td>18.0</td>
+<td>−5.0</td>
+<td>−3.7</td>
+<td>−1.2</td>
+</tr>
+<tr>
+<td>Nottingham Forest</td>
+<td>9</td>
+<td>15.4</td>
+<td>−6.4</td>
+<td>−6.3</td>
+<td>−0.1</td>
+</tr>
+<tr>
+<td>Fulham</td>
+<td>8</td>
+<td>14.6</td>
+<td>−6.6</td>
+<td>−4.3</td>
+<td>−2.3</td>
+</tr>
+<tr>
+<td>Sunderland</td>
+<td>8</td>
+<td>15.6</td>
+<td>−7.6</td>
+<td>−5.1</td>
+<td>−2.5</td>
+</tr>
+</tbody>
+</table></div>
+<p>One thing to keep in mind: <strong>shots have been poorly placed across the whole league this season</strong>, about 1.3 goals per team below what the chances deserved. So a team's shooting number is best compared with −1.3, not with zero.</p>
+<h3>Forest's problem is their shooting</h3>
+<p><strong>Of Forest's 6.4 goals below their xG, 6.3 is shot placement.</strong> Goalkeepers have done nothing unusual against them. Forest are getting into good positions and then not hitting the target well enough. And it's not one player: the weakness is spread across the squad, including Morgan Gibbs-White, Murillo, James McAtee and Liam Delap. That's a coaching problem, and it's less likely to fix itself.</p>
+<h3>Bournemouth have been unlucky</h3>
+<p>Bournemouth are the opposite. <strong>Their shots are well placed</strong>, better than the league average. But <strong>goalkeepers have saved about 6 more goals than expected against them</strong>. On top of that, their own goalkeeper has conceded about 2.8 more than expected at the other end.</p>
+<p>That's the strongest case in the league for results to turn. Bournemouth are doing the right things in attack, and the ball just isn't going in.</p>
+<h3>Sunderland and Fulham have both problems</h3>
+<p>Sunderland and Fulham have the worst of both worlds: poorly placed shots, and good goalkeeping against them. At Fulham, the placement problem is mostly one player: <strong>Gonzalo García has scored once from chances worth 4.1 goals, with only 4 of his 24 shots on target.</strong></p>
+<h3>Chelsea are riding their luck</h3>
+<p><strong>Chelsea have scored 4.9 more goals than their chances were worth</strong>, more than any other team. But almost none of that comes from better shooting. Their shots are placed about as well as you'd expect; they're just going in more often than their placement deserves. That's the part of finishing least likely to last. It fits with <a href="../xpts-2026-27/index.html">the expected points table</a>, where Chelsea were 5th in the real table but 13th on chances.</p>
+<h2>The goalkeepers</h2>
+<p>The same numbers can rate goalkeepers. For a keeper, the xGOT of the shots he faced is the number of goals an average keeper would have conceded. Compare that with how many he actually let in, and you get <strong>goals prevented</strong>.</p>
+<figure class="narrow square"><img src="../../assets/img/finishing/keepers.png" alt="Goalkeepers ranked by goals prevented: the shots they faced, minus the goals they let in." width="1000" height="1050" loading="lazy"><figcaption>Goalkeepers ranked by goals prevented: the shots they faced, minus the goals they let in.</figcaption></figure>
+<ul>
+<li><strong>Bart Verbruggen at Brighton, James Trafford at Leeds and Lukáš Horníček at Newcastle have each prevented about 4.4 goals.</strong> Verbruggen's saves explain a large part of Brighton's strong start, 2nd in the table but 4th on chances.</li>
+<li><strong>Carl Rushworth at Coventry has let in about 5.2 more than expected</strong>, the biggest gap in the other direction.</li>
+</ul>
+<p>These numbers come with a warning. After ten games, luck alone moves a regular starter's goals prevented by about 2 either way, and by more for keepers who face a lot of shots. Measured against their own range, only Verbruggen and Rushworth stand clearly outside it, and with 22 goalkeepers tested, one or two that far out is roughly what chance alone would produce. xGOT also can't see deflections, shots through crowded penalty areas or where the keeper was standing, so a low number isn't proof of poor goalkeeping.</p>
+<h2>The players</h2>
+<figure class="narrow square"><img src="../../assets/img/finishing/players.png" alt="Players with 15 or more shots: non-penalty goals against expected goals. Above the line means scoring more than their chances were worth." width="1600" height="1600" loading="lazy"><figcaption>Players with 15 or more shots: non-penalty goals against expected goals. Above the line means scoring more than their chances were worth.</figcaption></figure>
+<p>The chart shows every player with at least 15 shots, comparing non-penalty goals with xG. Players above the line are scoring more than their chances were worth.</p>
+<ul>
+<li><strong>Erling Haaland leads the league for chances</strong>, and is scoring slightly above them. That's what elite strikers tend to do: get into the best positions most often, then finish at or a bit above the average rate.</li>
+<li><strong>Rayan Cherki</strong> is scoring furthest above his chances, about 3 goals more than expected.</li>
+<li>At the other end, <strong>Morgan Gibbs-White has scored from none of his chances</strong>, which were worth about 1.8 goals.</li>
+</ul>
+<p>As with goalkeepers, most individual numbers after ten games are within the range luck can explain.</p>
+<h2>What it means</h2>
+<p>Not all missed chances are the same.</p>
+<p>A team whose shots are well placed but keep getting saved, like Bournemouth, is likely to see its luck turn. The manager's message should be: keep doing what you're doing.</p>
+<p>A team that keeps shooting poorly, like Forest, has a real problem to fix, and it's one that will keep costing points until someone fixes it.</p>
+<p>And a team whose shots are going in more often than their placement deserves, like Chelsea, should enjoy it while it lasts.</p>
+<h2>Limits</h2>
+<ul>
+<li><strong>Only 10 games.</strong> Shooting and goalkeeping numbers swing a lot over small samples. The team-level splits are on firmer ground than individual players or keepers.</li>
+<li><strong>League-wide shift.</strong> Shots have been poorly placed across the whole league this season, so each team is best compared with the league average, not with zero.</li>
+<li><strong>Goalkeeping and luck mix together.</strong> A team's "against keepers" number can't separate brilliant saves from bad luck.</li>
+<li><strong>One model.</strong> xG and xGOT both come from Opta through FotMob.</li>
+</ul>
+</article>
+<nav class="next" aria-label="Next project"><div class="wrap"><span>Next project</span><a href="../card-strictness/index.html">How strict will the referee be?</a></div></nav>
+</main>
+<footer><div class="wrap">
+<span>Rafiz Rayhan · football analytics</span>
+<span><a href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a> &nbsp; <a href="https://github.com/rafizrayhan">GitHub</a> &nbsp; <a href="https://medium.com/@rafiz.hridoy">Medium</a> &nbsp; <a href="mailto:rafiz.hridoy@gmail.com">Email</a></span>
+</div></footer>
+<script src="../../assets/js/zoom.js" defer></script>
+</body>
+</html>

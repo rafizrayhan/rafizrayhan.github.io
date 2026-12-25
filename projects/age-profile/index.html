@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1E17">
+<title>Does age matter in football? | Rafiz Rayhan</title>
+<meta name="claude:search" content="A football analytics portfolio: projects grouped by section, each written up as a short illustrated story with charts. Bottle green and red design with condensed headlines. Personal portfolio website.">
+<meta name="description" content="In Europe&#x27;s top five leagues in 2025/26, most minutes went to players aged 23 to 29, and goalkeepers peaked eight years later than everyone else. But attackers who got to play scored at much the same rate at every age.">
+<meta property="og:title" content="Does age matter in football? | Rafiz Rayhan">
+<meta property="og:description" content="In Europe&#x27;s top five leagues in 2025/26, most minutes went to players aged 23 to 29, and goalkeepers peaked eight years later than everyone else. But attackers who got to play scored at much the same rate at every age.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafizrayhan.github.io/projects/age-profile/">
+<meta property="og:image" content="https://rafizrayhan.github.io/assets/img/age/part1.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006A4E'/%3E%3Ccircle cx='15' cy='16' r='9' fill='%23E23B46'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><i aria-hidden="true"></i>Rafiz Rayhan</a>
+<nav aria-label="Main"><a href="../../projects/index.html" aria-current="page">Projects</a><a href="../../writing/index.html">Writing</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main id="main">
+<header class="art-head"><div class="wrap">
+<p class="crumb"><a href="../index.html#stories">Football stories</a></p>
+<h1>Does age matter in football?</h1>
+<p class="standfirst">In Europe&#x27;s top five leagues in 2025/26, most minutes went to players aged 23 to 29, and goalkeepers peaked eight years later than everyone else. But attackers who got to play scored at much the same rate at every age.</p>
+<dl class="facts"><dt>Data</dt><dd>FBref 2025/26 season data for the Premier League, La Liga, Serie A, Bundesliga and Ligue 1 (via Kaggle): every league minute played</dd><dt>Built with</dt><dd>Python</dd></dl>
+<div class="actions"><a class="btn" href="https://github.com/rafizrayhan/football-age-profile-2025-26">Code on GitHub</a></div>
+</div></header>
+<article class="body">
+<p>Football has strong ideas about age. Strikers peak at 27. Teenagers aren't ready for the first team. Players over 30 are past it. Goalkeepers get better with age. Clubs build transfer policies around these beliefs: some won't offer long contracts to anyone over 30, others pay huge fees for teenagers in the hope that they'll grow into stars.</p>
+<p>But how much of that is true? I took <strong>every league minute played in Europe's top five leagues in 2025/26</strong> (the Premier League, La Liga, Serie A, the Bundesliga and Ligue 1) by <strong>2,688 players at 96 clubs</strong>, and asked three questions:</p>
+<ol>
+<li><strong>Who gets the minutes</strong> at each age?</li>
+<li><strong>Do attackers score more</strong> at a certain age?</li>
+<li><strong>Who are the teenagers and veterans</strong> who broke through?</li>
+</ol>
+<h2>Who gets the minutes</h2>
+<figure><img src="../../assets/img/age/part1.png" alt="Share of all league minutes played at each age, by position." width="1600" height="853" loading="lazy"><figcaption>Share of all league minutes played at each age, by position.</figcaption></figure>
+<p>The first answer is clear. Football belongs to players in their mid-twenties.</p>
+<ul>
+<li><strong>Players aged 23 to 29 played 58% of all league minutes.</strong> Players aged 22 and under played 22%, and those 30 and over 20%.</li>
+<li><strong>The single age with the most minutes was 25</strong>, with 10% of all minutes. The average minute in Europe's top five leagues was played by a 25.9-year-old.</li>
+<li><strong>Teenagers played just 4.6% of all minutes</strong>, and players aged 33 or over 6.6%.</li>
+</ul>
+<h2>Goalkeepers peak eight years later</h2>
+<p>The biggest difference was between positions. Minutes peak at <strong>24 for midfielders and forwards</strong>, <strong>26 for defenders</strong>, and <strong>32 for goalkeepers</strong>.</p>
+<p>That's a huge gap. <strong>43% of all goalkeeping minutes went to keepers aged 30 or over</strong>, against just 16% for midfielders and forwards.</p>
+<p>It fits the old idea that goalkeepers improve with age. A goalkeeper's job relies less on speed and stamina, which decline from the late twenties, and more on positioning, decision-making and reading the game, which improve with experience. A 32-year-old midfielder might be losing a yard of pace. A 32-year-old goalkeeper is often at his best.</p>
+<h2>Different leagues, different ages</h2>
+<p>The five leagues treat age very differently.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>League</th>
+<th>Minutes to players aged 21 or under</th>
+<th>Average age</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ligue 1</td>
+<td>22%</td>
+<td>25.2</td>
+</tr>
+<tr>
+<td>La Liga</td>
+<td>11%</td>
+<td>26.6</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ligue 1 is the youngest league by a distance.</strong> It gave twice as large a share of its minutes to young players as La Liga did, and teenagers alone played 8.9% of its minutes, against just 2.5% in Serie A. That reflects how French football works: many Ligue 1 clubs develop young players and sell them to richer leagues.</p>
+<p><strong>La Liga is the oldest</strong>, giving 26% of its minutes to players aged 30 and over.</p>
+<p>At club level, <strong>Strasbourg were the youngest team in the five leagues, with an average age of just 21.0</strong>, followed by <strong>PSG at 23.1</strong>, a striking number for the reigning European champions. <strong>Rayo Vallecano were the oldest, at 28.4.</strong></p>
+<h2>Do attackers score more at a certain age?</h2>
+<figure><img src="../../assets/img/age/part2.png" alt="Non-penalty goals per 90 minutes for attackers in each age group." width="1600" height="914" loading="lazy"><figcaption>Non-penalty goals per 90 minutes for attackers in each age group.</figcaption></figure>
+<p>Next, the question that matters most to fans: do strikers really peak at 27?</p>
+<p>I took the <strong>389 attackers with 900+ league minutes</strong> and compared how often each age group scored, leaving out penalties.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Age group</th>
+<th>Non-penalty goals per 90 minutes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>19 to 22</td>
+<td>0.27</td>
+</tr>
+<tr>
+<td>23 to 26</td>
+<td>0.27</td>
+</tr>
+<tr>
+<td>27 to 30</td>
+<td>0.28</td>
+</tr>
+<tr>
+<td>31 and over</td>
+<td>0.32</td>
+</tr>
+</tbody>
+</table></div>
+<p>At first glance, the answer is no. <strong>Every age group scored at a similar rate</strong>, and the over-31s scored slightly more than anyone. The ranges overlap, so none of the groups is clearly better than the others.</p>
+<h2>Why: only the good ones play</h2>
+<p>That doesn't mean age doesn't matter. It means we're only looking at the players who made it.</p>
+<p><strong>Only 17% of attackers aged 19 or under reached 900 minutes, against 79% of 23-year-olds.</strong> At both ends of the age range, a player has to be very good to get into a top-five-league team. The teenagers and veterans who do get regular minutes are the exceptional ones, already scoring at a top-five-league rate.</p>
+<p>This is called <strong>survivor bias</strong>: we only see the survivors. The 33-year-old striker who still plays every week is still playing because he's still good. The many 33-year-olds who declined have already dropped out of the top leagues, so they never appear in the data. The same is true of the many talented teenagers who weren't quite ready.</p>
+<p>So the right conclusion isn't "age doesn't affect scoring". It's that <strong>age decides who gets the chance to play</strong>, and once a player is good enough to play, his age says little about how often he'll score.</p>
+<h2>The exceptions</h2>
+<figure><img src="../../assets/img/age/part3.png" alt="The teenagers and veterans who stood out in 2025/26." width="1600" height="853" loading="lazy"><figcaption>The teenagers and veterans who stood out in 2025/26.</figcaption></figure>
+<p>Some players broke the rules at both ends.</p>
+<p><strong>The teenagers:</strong></p>
+<ul>
+<li><strong>Lamine Yamal</strong>, at 18, led all teenagers with <strong>16 goals and 11 assists</strong>, more than a goal or assist per 90 minutes. He's not just a good young player; he's one of the most productive attackers in Europe at any age.</li>
+<li><strong>Yan Diomandé</strong> (18) had 20 goal contributions, and <strong>Said El Mala</strong> (18) 17.</li>
+</ul>
+<p><strong>The veterans:</strong></p>
+<ul>
+<li><strong>Andrej Kramarić</strong>, at 34, led the over-33s with <strong>20 goal contributions</strong> for Hoffenheim.</li>
+<li><strong>Robert Lewandowski</strong>, at 36, scored <strong>0.70 non-penalty goals per 90 minutes</strong>: more than any player aged 20 or under with 1,500+ minutes.</li>
+<li><strong>Virgil van Dijk</strong>, at 34, <strong>played every minute</strong> of Liverpool's league season.</li>
+</ul>
+<h2>What it means</h2>
+<p>Age decides who gets the chance to play far more than how well players perform once they do. Clubs trust players in their mid-twenties, and the young and old have to be exceptional to break through.</p>
+<p>For clubs, that has a practical lesson. A good 31-year-old striker isn't necessarily a declining asset. If he's still getting minutes in a top league, he's probably still scoring at the same rate as anyone else. And for young players, the barrier isn't usually their ability once they play. It's getting the minutes in the first place. The leagues that give young players those minutes, like Ligue 1, are often where the next stars first emerge.</p>
+<h2>Limits</h2>
+<ul>
+<li><strong>One season.</strong> This is a snapshot of 2025/26, not players followed over their careers. It shows who plays at each age now, not how players develop.</li>
+<li><strong>Survivor bias</strong> shapes every comparison of performance by age.</li>
+<li><strong>Basic stats only.</strong> League matches only, with no expected goals or tracking data.</li>
+<li><strong>Broad positions.</strong> Some wide attackers, like Mohamed Salah, are listed as midfielders in the data, so they aren't in the attacker group.</li>
+<li><strong>Ages are whole years</strong> at the start of the season, so a player listed as 25 played most of the season at 25 or 26.</li>
+</ul>
+</article>
+<nav class="next" aria-label="Next project"><div class="wrap"><span>Next project</span><a href="../xg-confederations/index.html">Does expected goals work outside Europe?</a></div></nav>
+</main>
+<footer><div class="wrap">
+<span>Rafiz Rayhan · football analytics</span>
+<span><a href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a> &nbsp; <a href="https://github.com/rafizrayhan">GitHub</a> &nbsp; <a href="https://medium.com/@rafiz.hridoy">Medium</a> &nbsp; <a href="mailto:rafiz.hridoy@gmail.com">Email</a></span>
+</div></footer>
+<script src="../../assets/js/zoom.js" defer></script>
+</body>
+</html>

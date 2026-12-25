@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1E17">
+<title>Premier League 2026/27: who is beating their expected points? | Rafiz Rayhan</title>
+<meta name="claude:search" content="A football analytics portfolio: projects grouped by section, each written up as a short illustrated story with charts. Bottle green and red design with condensed headlines. Personal portfolio website.">
+<meta name="description" content="The same test on the first 10 games of the current season. Arsenal deserved to be top, just not by as much. Nottingham Forest and Sunderland deserved far more than they had.">
+<meta property="og:title" content="Premier League 2026/27: who is beating their expected points? | Rafiz Rayhan">
+<meta property="og:description" content="The same test on the first 10 games of the current season. Arsenal deserved to be top, just not by as much. Nottingham Forest and Sunderland deserved far more than they had.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafizrayhan.github.io/projects/xpts-2026-27/">
+<meta property="og:image" content="https://rafizrayhan.github.io/assets/img/xpts-2627/scatter.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006A4E'/%3E%3Ccircle cx='15' cy='16' r='9' fill='%23E23B46'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><i aria-hidden="true"></i>Rafiz Rayhan</a>
+<nav aria-label="Main"><a href="../../projects/index.html" aria-current="page">Projects</a><a href="../../writing/index.html">Writing</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main id="main">
+<header class="art-head"><div class="wrap">
+<p class="crumb"><a href="../index.html#models">Models and predictions</a></p>
+<h1>Premier League 2026/27: who is beating their expected points?</h1>
+<p class="standfirst">The same test on the first 10 games of the current season. Arsenal deserved to be top, just not by as much. Nottingham Forest and Sunderland deserved far more than they had.</p>
+<dl class="facts"><dt>Data</dt><dd>FotMob shot maps with Opta xG: the first 100 matches of 2026/27 (21 August to 9 November 2026), 2,746 shots</dd><dt>Built with</dt><dd>Python, match simulation</dd></dl>
+<div class="actions"><a class="btn" href="https://github.com/rafizrayhan/epl-xpts-2026-27">Code on GitHub</a></div>
+</div></header>
+<article class="body">
+<p>Ten games into a Premier League season, the table starts to feel real. Pundits talk about title races and relegation battles. Managers come under pressure. Fans start to believe, or despair.</p>
+<p>But ten games is also when luck matters most. Over a whole season, a deflected goal here and a missed penalty there tend to even out. Over ten games, they can easily move a team six or seven places in the table. So the early table is a mix of how well teams are playing and how the bounces have gone, and it's hard to tell which is which by eye.</p>
+<p>This is a follow-up to <a href="../xpts-2024-25/index.html">my 2024/25 expected points project</a>, using the same method on the first ten matchdays of 2026/27. The question is the same: <strong>which teams have won more, or fewer, points than their chances deserve?</strong></p>
+<h2>How it works</h2>
+<p>Every shot has an <strong>expected goals (xG)</strong> value: the chance that a shot like it, from that spot and in that situation, goes in. A close-range header might be worth 0.3. A shot from the edge of the box, 0.05.</p>
+<p>I took every one of the <strong>2,746 shots</strong> in the first 100 matches of the season and replayed each match <strong>10,000 times</strong>. In each replay, every shot goes in with a probability equal to its xG, like a weighted coin flip. That tells you how often each team would have won, drawn or lost each match on the chances both sides created. Turn those into points and add them up, and you get each team's <strong>expected points</strong>: the points its performances would earn on average.</p>
+<p>Before trusting the numbers, I checked that every match's shots, plus own goals, reproduce the real score for all 100 games, and that the rebuilt table matches the real one, from Arsenal's 27 points to Crystal Palace's 7.</p>
+<p>One adjustment was needed, as in 2024/25. Goals have been scarce this season: Opta's xG for these shots added up to 295, but only 260 goals came from shots. So I scaled every shot's xG down by the same amount, so that total xG matches total goals. That treats every team the same.</p>
+<h2>The table on chances</h2>
+<figure class="narrow portrait"><img src="../../assets/img/xpts-2627/table.png" alt="The table after 10 games, next to each team&#x27;s expected points." width="1000" height="1250" loading="lazy"><figcaption>The table after 10 games, next to each team&#x27;s expected points.</figcaption></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Position</th>
+<th>Team</th>
+<th>Points</th>
+<th>Expected points</th>
+<th>Position on chances</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Arsenal</td>
+<td>27</td>
+<td>19.7</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Brighton</td>
+<td>22</td>
+<td>17.1</td>
+<td>4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Manchester City</td>
+<td>21</td>
+<td>18.6</td>
+<td>2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Liverpool</td>
+<td>18</td>
+<td>15.2</td>
+<td>6</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Chelsea</td>
+<td>16</td>
+<td>12.8</td>
+<td>13</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Everton</td>
+<td>16</td>
+<td>13.5</td>
+<td>11</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Bournemouth</td>
+<td>15</td>
+<td>17.3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Brentford</td>
+<td>14</td>
+<td>12.7</td>
+<td>14</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Leeds</td>
+<td>14</td>
+<td>14.0</td>
+<td>9</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Aston Villa</td>
+<td>13</td>
+<td>11.6</td>
+<td>15</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Tottenham</td>
+<td>12</td>
+<td>14.1</td>
+<td>8</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Newcastle United</td>
+<td>12</td>
+<td>10.0</td>
+<td>17</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Hull</td>
+<td>11</td>
+<td>9.7</td>
+<td>19</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Ipswich</td>
+<td>11</td>
+<td>10.9</td>
+<td>16</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Fulham</td>
+<td>10</td>
+<td>13.9</td>
+<td>10</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Nottingham Forest</td>
+<td>9</td>
+<td>16.1</td>
+<td>5</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Coventry</td>
+<td>9</td>
+<td>9.9</td>
+<td>18</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Manchester United</td>
+<td>8</td>
+<td>12.9</td>
+<td>12</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Sunderland</td>
+<td>8</td>
+<td>14.5</td>
+<td>7</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Crystal Palace</td>
+<td>7</td>
+<td>9.7</td>
+<td>20</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="narrow square"><img src="../../assets/img/xpts-2627/scatter.png" alt="Each team&#x27;s actual points against its expected points." width="1600" height="1600" loading="lazy"><figcaption>Each team&#x27;s actual points against its expected points.</figcaption></figure>
+<h2>Arsenal: top, deservedly, but not by this much</h2>
+<p><strong>Arsenal have won 7.3 more points than their chances suggest.</strong> They're the only team far enough from their expected points to stand out clearly from luck.</p>
+<p>That doesn't mean they're frauds. They also have the <strong>most expected points in the league (19.7)</strong>, so on their chances they'd still be top. They're the best team so far. They just shouldn't be as far clear as 27 points suggests. On chances, Manchester City (18.6) are close behind.</p>
+<h2>Forest and Sunderland deserve much more</h2>
+<p>At the other end, <strong>Nottingham Forest (7.1 short) and Sunderland (6.5 short)</strong> have been the unluckiest teams in the league.</p>
+<p>On their chances, <strong>Forest would be 5th rather than 16th</strong>, and <strong>Sunderland 7th rather than 19th</strong>. Both are creating good chances and limiting their opponents', but the results haven't followed. If their performances hold, both should climb well away from the bottom.</p>
+<p>It's an interesting reversal for Forest, who in 2024/25 won 15 more points than their chances deserved. This season, the luck is running the other way.</p>
+<h2>The surprises in the middle</h2>
+<p>A few other teams look very different on chances:</p>
+<ul>
+<li><strong>Bournemouth</strong> have the third-most expected points in the league but are only 7th.</li>
+<li><strong>Chelsea</strong> are 5th in the real table but 13th on expected points. Their results are running well ahead of their performances.</li>
+<li><strong>Newcastle</strong> are 12th but 17th on chances: closer to the bottom three than the table shows.</li>
+<li><strong>Manchester United</strong> are 18th, but 12th on chances. As <a href="../man-utd-2026-27/index.html">my review of their start</a> found, they've been unlucky, but they're a mid-table team on performances, not a top-six one.</li>
+</ul>
+<h2>How much of it is luck?</h2>
+<p>After ten games, luck alone moves a team's points by about 3 or 4 either way. That's a big range compared with the gaps in the table. With 20 teams, you'd expect about one to be far enough off to stand out by chance. After 10 games, only Arsenal is.</p>
+<p>So most of these gaps could still be noise. But they're also the best early warning available. A team whose chances are much better than its points is more likely to climb than to fall, and the reverse is true too.</p>
+<h2>Why it matters</h2>
+<p>Early in a season, results and performances often point in different directions. The teams whose chances are better than their points tend to climb. The teams riding their luck tend to fall back. Expected points show which is which, long before the table does.</p>
+<p>For a manager under pressure, that's the difference between "the team is playing badly" and "the team is playing fine and the goals will come". For a club deciding whether to sack someone ten games in, it's a question worth asking.</p>
+<p>A follow-up project, <a href="../epl-finishing-2026-27/index.html">bad shooting or great goalkeeping?</a>, digs into where these gaps come from: is it the strikers missing chances, or the goalkeepers saving them?</p>
+<h2>Limits</h2>
+<ul>
+<li><strong>Only 10 games.</strong> Gaps this early are often luck, and most of them are within the range luck can explain.</li>
+<li><strong>Goals have been scarce this season.</strong> Shots have gone in less often than xG predicts across the whole league, so xG is scaled down slightly to match.</li>
+<li><strong>The score changes how teams play</strong>, which this method doesn't allow for. Expected points measure the quality of chances, not exactly what a team deserved.</li>
+<li><strong>A different xG model from 2024/25.</strong> This season uses Opta's xG through FotMob, so the two seasons' numbers aren't directly comparable.</li>
+</ul>
+</article>
+<nav class="next" aria-label="Next project"><div class="wrap"><span>Next project</span><a href="../epl-finishing-2026-27/index.html">Bad shooting, or great goalkeeping?</a></div></nav>
+</main>
+<footer><div class="wrap">
+<span>Rafiz Rayhan · football analytics</span>
+<span><a href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a> &nbsp; <a href="https://github.com/rafizrayhan">GitHub</a> &nbsp; <a href="https://medium.com/@rafiz.hridoy">Medium</a> &nbsp; <a href="mailto:rafiz.hridoy@gmail.com">Email</a></span>
+</div></footer>
+<script src="../../assets/js/zoom.js" defer></script>
+</body>
+</html>

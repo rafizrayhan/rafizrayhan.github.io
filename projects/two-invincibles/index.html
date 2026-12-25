@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1E17">
+<title>Two Invincibles: who rode their luck more, Arsenal or Leverkusen? | Rafiz Rayhan</title>
+<meta name="claude:search" content="A football analytics portfolio: projects grouped by section, each written up as a short illustrated story with charts. Bottle green and red design with condensed headlines. Personal portfolio website.">
+<meta name="description" content="Arsenal in 2003/04 and Bayer Leverkusen in 2023/24 both went a whole league season unbeaten. Going by the chances they created and allowed, Arsenal&#x27;s season was the far less likely of the two.">
+<meta property="og:title" content="Two Invincibles: who rode their luck more, Arsenal or Leverkusen? | Rafiz Rayhan">
+<meta property="og:description" content="Arsenal in 2003/04 and Bayer Leverkusen in 2023/24 both went a whole league season unbeaten. Going by the chances they created and allowed, Arsenal&#x27;s season was the far less likely of the two.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafizrayhan.github.io/projects/two-invincibles/">
+<meta property="og:image" content="https://rafizrayhan.github.io/assets/img/thumbs/two-invincibles.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006A4E'/%3E%3Ccircle cx='15' cy='16' r='9' fill='%23E23B46'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><i aria-hidden="true"></i>Rafiz Rayhan</a>
+<nav aria-label="Main"><a href="../../projects/index.html" aria-current="page">Projects</a><a href="../../writing/index.html">Writing</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main id="main">
+<header class="art-head"><div class="wrap">
+<p class="crumb"><a href="../index.html#stories">Football stories</a></p>
+<h1>Two Invincibles: who rode their luck more, Arsenal or Leverkusen?</h1>
+<p class="standfirst">Arsenal in 2003/04 and Bayer Leverkusen in 2023/24 both went a whole league season unbeaten. Going by the chances they created and allowed, Arsenal&#x27;s season was the far less likely of the two.</p>
+<dl class="facts"><dt>Data</dt><dd>StatsBomb open data: every league match of both seasons (38 for Arsenal, 34 for Leverkusen)</dd><dt>Built with</dt><dd>Python, match simulation</dd></dl>
+<div class="actions"><a class="btn" href="https://medium.com/@rafiz.hridoy/two-invincibles-20-years-apart-ed41e27e7e0e">Read it on Medium</a><a class="btn ghost" href="https://github.com/rafizrayhan/statsbomb-two-invincibles">Code on GitHub</a></div>
+</div></header>
+<article class="body">
+<p>Only a handful of teams have ever gone through a full top-flight league season without losing a match. Two of the most famous are 20 years apart. Arsène Wenger's Arsenal did it in the 2003/04 Premier League, the side that became known simply as "the Invincibles". Xabi Alonso's Bayer Leverkusen did it in the 2023/24 Bundesliga, ending Bayern Munich's run of 11 titles in a row along the way. Both finished on 90 points.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>Arsenal 2003/04</th>
+<th>Leverkusen 2023/24</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Record</td>
+<td>Won 26, drew 12, lost 0</td>
+<td>Won 28, drew 6, lost 0</td>
+</tr>
+<tr>
+<td>Goals</td>
+<td>73 scored, 26 conceded</td>
+<td>89 scored, 24 conceded</td>
+</tr>
+<tr>
+<td>Points</td>
+<td>90 from 38 games</td>
+<td>90 from 34 games</td>
+</tr>
+</tbody>
+</table></div>
+<p>Unbeaten seasons are usually told as stories of brilliance, and both teams were brilliant. But I wanted to ask a harder question, one that the final table can't answer: <strong>if you replayed every one of their matches, how often would those performances produce an unbeaten season?</strong> And if neither "should" have done it, how did they?</p>
+<h2>How to replay a season</h2>
+<p>To answer that, I used <strong>expected goals (xG)</strong>. Every shot gets a value between 0 and 1: the chance that a shot like it, from that spot and in that situation, ends up as a goal. A tap-in from two yards might be worth 0.7. A long-range effort might be worth 0.03. Add them up and you get a fair picture of the chances a team made and gave away, whatever the final score.</p>
+<p>StatsBomb, a football data company, has released free, shot-by-shot data for every league match of both seasons, recorded from video. That let me replay every match <strong>20,000 times</strong>. In each replay, every shot either goes in or doesn't, with a probability equal to its xG. Some replays end the way the real match did. Others don't. Count up the results and you get each team's chance of winning, drawing and losing each game, based purely on the chances on the pitch.</p>
+<h2>Neither team "should" have gone unbeaten</h2>
+<figure><img src="../../assets/img/two-invincibles/part1a_expected_defeats.png" alt="Number of defeats in 20,000 replays of each season. Both teams went unbeaten, the bar on the far left." width="1600" height="689" loading="lazy"><figcaption>Number of defeats in 20,000 replays of each season. Both teams went unbeaten, the bar on the far left.</figcaption></figure>
+<p>The answer was clear. On the chances they created and allowed, Arsenal's most likely season had about <strong>7 defeats</strong>, and Leverkusen's about <strong>5</strong>. Both teams were very good. But very good teams still lose a few games a season, because football is a low-scoring sport and a single shot can decide a match.</p>
+<p><strong>Arsenal's chance of going unbeaten came out at about 1 in 16,000. Leverkusen's was about 1 in 340.</strong> Both are remarkable. But Arsenal's record was much further from what their chances predicted.</p>
+<p>I tested that result in several ways: counting rebounds as one chance rather than two, adjusting xG up and down by 10%, and adjusting it for how well each team's finishing matched its xG over the season. Arsenal's chance stayed between about 1 in 12,000 and 1 in 20,000, and Leverkusen's between 1 in 320 and 1 in 360. The conclusion doesn't depend on the details.</p>
+<h2>The matches that could have ended it</h2>
+<figure><img src="../../assets/img/two-invincibles/part1b_every_match.png" alt="Every match of both seasons: the chance of a win, draw or defeat from both teams&#x27; shots, and the real result." width="1600" height="960" loading="lazy"><figcaption>Every match of both seasons: the chance of a win, draw or defeat from both teams&#x27; shots, and the real result.</figcaption></figure>
+<p>Looking match by match shows where each run nearly ended.</p>
+<p>Arsenal's closest call came in September 2003 at Old Trafford. The match finished 0-0, but on the chances, <strong>Arsenal had a 72% chance of losing it.</strong> That was the day Ruud van Nistelrooy hit the bar with a stoppage-time penalty. A month later, a 1-1 draw away at Charlton was almost as narrow an escape: a 67% chance of defeat on the chances.</p>
+<p>Leverkusen's most dangerous afternoon was away at Stuttgart in December 2023. It finished 1-1, but they had a <strong>59% chance of losing</strong> on the chances. They also beat RB Leipzig 3-2 on the opening weekend in a game the chances said they would lose 42% of the time.</p>
+<p>Every unbeaten season needs a few of these escapes. Arsenal needed more of them, and bigger ones.</p>
+<h2>Leverkusen won late. Arsenal let points slip late.</h2>
+<p>The biggest difference between the two teams came in the final minutes of matches.</p>
+<figure><img src="../../assets/img/two-invincibles/part2_late_goals.png" alt="Goals from the 85th minute on, and the points they won or cost each team." width="1600" height="800" loading="lazy"><figcaption>Goals from the 85th minute on, and the points they won or cost each team.</figcaption></figure>
+<p>Leverkusen became famous for late goals, and the data shows why. They scored <strong>11 non-penalty goals from the 85th minute on</strong>, from chances worth only 7.2 xG. Those late goals were worth <strong>9 extra points</strong> compared with where they stood at the 85th minute. With average finishing, scoring that many late goals from those chances would happen only about 1 time in 13.</p>
+<p>Arsenal were the opposite. Their late goals matched their late chances, and late equalisers against them <strong>cost them 6 points</strong>. Where Arsenal stood out was in recovering from bad positions over the whole match. They went behind in 9 games and still took 21 of the 27 points available in them. Leverkusen went behind in 7 games and took 11 of 21.</p>
+<p>So both teams escaped, but in different ways. Leverkusen escaped at the very end. Arsenal escaped throughout.</p>
+<h2>Two very different ways to be unbeaten</h2>
+<p>The two teams didn't play the same way at all.</p>
+<figure><img src="../../assets/img/two-invincibles/part3_two_styles.png" alt="How each team played with and without the ball, and how their goals came." width="1600" height="853" loading="lazy"><figcaption>How each team played with and without the ball, and how their goals came.</figcaption></figure>
+<p><strong>Arsenal were a counter-attacking team.</strong> They moved the ball from their own half to the final third faster, played twice as many long balls, and scored <strong>20 goals, 27% of their total, within 15 seconds of winning the ball</strong>. Picture Henry, Pirès and Ljungberg breaking at speed, and that's exactly what the numbers show.</p>
+<p><strong>Leverkusen were a possession team.</strong> They averaged <strong>8.1 passes per possession against Arsenal's 4.6</strong>, and more than half of their possessions had five passes or more. They defended about 11 yards higher up the pitch, got into the opponent's box about 20 times a match against Arsenal's 13, and scored <strong>16 goals from corners and free kicks, twice as many as Arsenal</strong>.</p>
+<p>Defensively, the two were almost identical. Opponents created about 0.7 to 0.8 expected goals per match against both. Whatever else separated them, both teams were very hard to create chances against.</p>
+<h2>One superstar against a shared load</h2>
+<figure><img src="../../assets/img/two-invincibles/part4_players.png" alt="Each player&#x27;s goals and assists as a share of the team&#x27;s league goals." width="1600" height="823" loading="lazy"><figcaption>Each player&#x27;s goals and assists as a share of the team&#x27;s league goals.</figcaption></figure>
+<p>Arsenal ran through <strong>Thierry Henry</strong>. He scored 30 league goals and set up 6 more, so he was directly involved in <strong>36 of their 73 goals, 49%</strong>, and scored 41% of them himself. Robert Pirès was a strong second, with 14 goals and 6 assists. After that, the contributions drop off sharply.</p>
+<p>Leverkusen spread the load. <strong>Six players scored 5 goals or more</strong>, and no one was involved in more than 26% of the team's goals. The busiest contributors were:</p>
+<ul>
+<li><strong>Alejandro Grimaldo</strong>, a left wing-back, with 10 goals and 13 assists.</li>
+<li><strong>Victor Boniface</strong>, the top scorer, with 14 goals, only 16% of the team's total.</li>
+<li><strong>Florian Wirtz</strong>, with 11 goals and 10 assists.</li>
+<li><strong>Jeremie Frimpong</strong>, a right wing-back, with 9 goals and 7 assists.</li>
+</ul>
+<p>That two of Leverkusen's four biggest goal threats were wing-backs says a lot about how Alonso's team played: everyone attacked.</p>
+<h2>What it means</h2>
+<p>Both seasons were extraordinary, but in different ways.</p>
+<p>Leverkusen's record leaned on late goals. They kept winning, or rescuing, games in the last five minutes, more often than their chances suggested they would. You could call that luck, or you could call it a squad deep enough that the substitutes were still dangerous at the end of matches.</p>
+<p>Arsenal's record leaned on not losing games their chances said they could have lost, with a forward line built around one great player. On the numbers, they were the less likely of the two unbeaten seasons, by a long way.</p>
+<p>If you're asking who rode their luck more, the data points to Arsenal. If you're asking who found more ways to win, it points to Leverkusen. Neither answer takes anything away from what either team achieved. It just shows how thin the line is between an unbeaten season and a very good one.</p>
+<h2>Limits</h2>
+<ul>
+<li><strong>The score changes how teams play.</strong> The replays treat every shot as if the score didn't matter, but teams that are winning often sit back and allow late chances. Both teams led for about half of all minutes, so this method probably underrates them a little.</li>
+<li><strong>Two teams, not two eras.</strong> The free data only includes these two teams' matches, not the rest of either league, so every comparison is between Arsenal and Leverkusen, not between football in 2004 and 2024.</li>
+<li><strong>Different eras, different habits.</strong> I left out a common pressing measure because it counts fouls and tackles, and there were far more of both in 2003/04. Using it would partly measure refereeing, not pressing.</li>
+<li><strong>xG is one model.</strong> Both seasons were recorded later from video by StatsBomb, so small details may be logged differently from live data.</li>
+</ul>
+</article>
+<nav class="next" aria-label="Next project"><div class="wrap"><span>Next project</span><a href="../messi/index.html">Winger, false nine, playmaker: how did Messi keep reinventing himself?</a></div></nav>
+</main>
+<footer><div class="wrap">
+<span>Rafiz Rayhan · football analytics</span>
+<span><a href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a> &nbsp; <a href="https://github.com/rafizrayhan">GitHub</a> &nbsp; <a href="https://medium.com/@rafiz.hridoy">Medium</a> &nbsp; <a href="mailto:rafiz.hridoy@gmail.com">Email</a></span>
+</div></footer>
+<script src="../../assets/js/zoom.js" defer></script>
+</body>
+</html>

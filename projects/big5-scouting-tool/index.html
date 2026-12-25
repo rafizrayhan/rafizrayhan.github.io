@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1E17">
+<title>How do you find players who play like the one you want? | Rafiz Rayhan</title>
+<meta name="claude:search" content="A football analytics portfolio: projects grouped by section, each written up as a short illustrated story with charts. Bottle green and red design with condensed headlines. Personal portfolio website.">
+<meta name="description" content="A free scouting tool for the Big 5 European leagues. It groups 1,458 players by how they actually play, not by the position on the team sheet, then helps you build a shortlist and find similar players.">
+<meta property="og:title" content="How do you find players who play like the one you want? | Rafiz Rayhan">
+<meta property="og:description" content="A free scouting tool for the Big 5 European leagues. It groups 1,458 players by how they actually play, not by the position on the team sheet, then helps you build a shortlist and find similar players.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafizrayhan.github.io/projects/big5-scouting-tool/">
+<meta property="og:image" content="https://rafizrayhan.github.io/assets/img/thumbs/big5-scouting-tool.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006A4E'/%3E%3Ccircle cx='15' cy='16' r='9' fill='%23E23B46'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><i aria-hidden="true"></i>Rafiz Rayhan</a>
+<nav aria-label="Main"><a href="../../projects/index.html" aria-current="page">Projects</a><a href="../../writing/index.html">Writing</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main id="main">
+<header class="art-head"><div class="wrap">
+<p class="crumb"><a href="../index.html#recruitment">Recruitment and scouting</a></p>
+<h1>How do you find players who play like the one you want?</h1>
+<p class="standfirst">A free scouting tool for the Big 5 European leagues. It groups 1,458 players by how they actually play, not by the position on the team sheet, then helps you build a shortlist and find similar players.</p>
+<dl class="facts"><dt>Data</dt><dd>FBref season statistics for the Big 5 leagues, 2024/25 (via Kaggle): every outfield player with 900+ league minutes</dd><dt>Built with</dt><dd>Python, HTML, CSS, JavaScript</dd></dl>
+<div class="actions"><a class="btn" href="https://rafizrayhan.github.io/big5-scouting-tool/">Open the tool</a><a class="btn ghost" href="https://github.com/rafizrayhan/big5-scouting-tool">Code on GitHub</a></div>
+</div></header>
+<article class="body">
+<p>When a club loses a key player, the first question in the recruitment meeting isn't "who's the best defender available?" It's "who can do what he did?"</p>
+<p>That sounds simple, but positions hide a lot. Two players listed as defenders can have completely different jobs. One spends the game heading the ball away from his own box. The other spends it overlapping down the wing and whipping in crosses. Sign the wrong one and you've bought a good player who doesn't fit.</p>
+<p>The clubs that recruit best, the Brightons and Brentfords of this world, start from what players actually do on the pitch, and only then look at the name, the price and the video. I wanted to build a tool that works the same way, using free data, and that anyone could open in a browser.</p>
+<p>It covers <strong>every outfield player with 900+ league minutes in the Premier League, La Liga, Serie A, the Bundesliga and Ligue 1 in 2024/25: 1,458 players</strong>, from 96 clubs.</p>
+<h2>Describing a player with numbers</h2>
+<p>Each player is described by 26 measures, mostly per 90 minutes so that regular starters and rotation players can be compared fairly. They cover six areas of the game:</p>
+<ul>
+<li><strong>Shooting:</strong> how many shots, how good the chances are, how often he gets into the box.</li>
+<li><strong>Creating:</strong> passes that lead to shots, expected assists, passes and crosses into the box.</li>
+<li><strong>Moving the ball forward:</strong> progressive passes and carries, and how often he receives the ball in advanced positions.</li>
+<li><strong>Keeping the ball:</strong> pass completion, touches, dribbles won and how often he loses it.</li>
+<li><strong>Defending:</strong> tackles, interceptions, blocks, recoveries and clearances.</li>
+<li><strong>In the air:</strong> headers won and how often he wins them.</li>
+</ul>
+<p>Put those 26 numbers side by side and you have a fingerprint of how someone plays.</p>
+<h2>A map of playing styles</h2>
+<p>Fingerprints with 26 parts are hard to compare by eye, so the tool does two things. First, it boils the 26 measures down into a smaller number of underlying patterns, such as "does a lot in the opponent's box" or "does a lot of defending". Second, it groups together players whose patterns look alike. That gives each player a role, and places him on a map where players who play in a similar way sit close together.</p>
+<p>I fixed the rules for this before looking at any results, so the data, not me, decided how many roles there should be. In each of the three position groups, the answer came out the same: three roles, nine in all.</p>
+<figure><img src="../../assets/img/big5/map.jpg" alt="The role map for defenders. Each dot is a player; players close together play in a similar way." width="1440" height="1080" loading="lazy"><figcaption>The role map for defenders. Each dot is a player; players close together play in a similar way.</figcaption></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Defenders</th>
+<th>Midfielders</th>
+<th>Forwards</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Centre-back</td>
+<td>Ball-winning midfielder</td>
+<td>Central striker</td>
+</tr>
+<tr>
+<td>Full-back</td>
+<td>Attacking midfielder</td>
+<td>Hard-working wide forward</td>
+</tr>
+<tr>
+<td>Attacking full-back</td>
+<td>Playmaker</td>
+<td>Creative forward</td>
+</tr>
+</tbody>
+</table></div>
+<p>The groups make sense to anyone who watches football:</p>
+<ul>
+<li><strong>Ball-winning midfielders</strong> include Moisés Caicedo, Ryan Gravenberch and Marten de Roon.</li>
+<li><strong>Playmakers</strong> include Bruno Fernandes, Bruno Guimarães, Federico Valverde and Granit Xhaka.</li>
+<li><strong>Creative forwards</strong> include Mohamed Salah, Kylian Mbappé, Lamine Yamal and Raphinha: forwards who create as much as they finish.</li>
+<li><strong>Hard-working wide forwards</strong> include Bryan Mbeumo, Jarrod Bowen and Morgan Rogers.</li>
+<li><strong>Central strikers</strong> include Chris Wood, Romelu Lukaku and Yoane Wissa.</li>
+</ul>
+<p>Sometimes the groups say something the team sheet doesn't. Alessandro Bastoni plays centre-back in Inter's back three. But he's in the 97th percentile of defenders for crosses and the 88th for progressive carries, so the data puts him with the full-backs. Anyone who has watched Inter knows that's exactly how he plays: he steps out of the back line and joins the attack. A club that wanted "the next Bastoni" shouldn't be looking only at centre-backs.</p>
+<p>Joško Gvardiol, listed as a defender, ends up as an attacking full-back for the same reason. The data doesn't care what the team sheet says; it cares what the player does.</p>
+<h2>Build a shortlist like a recruitment brief</h2>
+<p>The shortlist page works like a brief from a head coach or sporting director. Pick a position and a role, set an age limit and a minimum number of minutes, and the tool lists everyone who is in the top half of their position for that role's strongest areas. You can also pick which leagues, clubs and nationalities to include.</p>
+<figure><img src="../../assets/img/big5/shortlist.jpg" alt="The shortlist page: young midfielders, judged on their own role&#x27;s strengths." width="1440" height="1150" loading="lazy"><figcaption>The shortlist page: young midfielders, judged on their own role&#x27;s strengths.</figcaption></figure>
+<p>Here's an example. Ask for midfielders aged 24 or under with 900+ minutes, and you get 115 players. Narrow it to playmakers and it's 27, ranked by how well they score on the things playmakers are judged on: passes into the final third, progressive passes and touches. You can add your own measures to the brief, such as "at least the 70th percentile for tackles", and the list updates straight away.</p>
+<p>The important detail is that every player is judged against his own role's brief. A ball-winning midfielder isn't marked down for not playing killer passes, and a playmaker isn't marked down for not making tackles. That's how a real recruitment department thinks.</p>
+<h2>Every player's profile</h2>
+<figure><img src="../../assets/img/big5/profile.jpg" alt="A player profile. Each bar is a percentile against all players in the same position group." width="1440" height="1150" loading="lazy"><figcaption>A player profile. Each bar is a percentile against all players in the same position group.</figcaption></figure>
+<p>Click any name and you get his profile. Every number is a percentile against players in the same position across all five leagues. A percentile of 80 means he's ahead of 80% of them. Long bars show what he's good at; short bars show what he isn't. The raw per-90 numbers sit alongside, together with his set-piece duties.</p>
+<h2>Finding similar players</h2>
+<figure><img src="../../assets/img/big5/similar.jpg" alt="The similar-player search, with filters for age, league and role." width="1440" height="1150" loading="lazy"><figcaption>The similar-player search, with filters for age, league and role.</figcaption></figure>
+<p>Pick a player and the tool lists the ten players whose numbers look most like his. You can filter the results by age, league or role, and compare any two players side by side.</p>
+<p>This is often the most useful part for a club. If you like a player but can't afford him, the next question is: is there a younger or cheaper version somewhere else? A search like this can scan five leagues in seconds and suggest names to watch.</p>
+<h2>Does it actually work?</h2>
+<p>It's easy to build a similarity search. It's harder to show it finds the right players. Players who changed club in the middle of the season gave me a fair test. I treated each spell at each club as if it were a different player, and checked whether the tool would find the same player's other spell.</p>
+<p>For 32 players and 64 searches:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>The same player's other spell ranked</th>
+<th>How often</th>
+<th>By pure chance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1st</td>
+<td>6%</td>
+<td>0.2%</td>
+</tr>
+<tr>
+<td>Top 5</td>
+<td>14%</td>
+<td>1%</td>
+</tr>
+<tr>
+<td>Top 10</td>
+<td>22%</td>
+<td>2%</td>
+</tr>
+</tbody>
+</table></div>
+<p>That's about ten times better than chance. But it also shows the limits honestly. A new club often means a new role, new teammates and a different style, and a short spell can move a player a long way. <strong>It's a tool for building a watch list, not for making the final decision.</strong></p>
+<h2>Checking the numbers</h2>
+<p>A recruitment tool is only useful if its numbers are right. Before the site went live, I checked that every club's minutes added up to the number of games they played, that the Premier League goals matched the official season total of 1,115, and that every one of the 1,458 profiles on the website matched an independent calculation. Running the whole process again from the raw data gives exactly the same result.</p>
+<h2>What it means</h2>
+<p>Data can't replace watching a player. It doesn't know if he's a good teammate, how he handles pressure or whether he'll settle in a new country. What it can do is search all five leagues in seconds and make sure the right players get watched. That's the job this tool is built for: the first filter in recruitment, not the last.</p>
+<h2>Limits</h2>
+<ul>
+<li><strong>One season and five leagues.</strong> The next version will add more leagues, more seasons and radar charts.</li>
+<li><strong>Event stats only.</strong> It can't see pressing, off-the-ball movement, injuries, wages or contracts.</li>
+<li><strong>No adjustment for team or league.</strong> A midfielder in a dominant team gets more of the ball, and five tackles per 90 count the same in every league.</li>
+<li><strong>Ages are approximate.</strong> They're worked out from birth year only, so they can be a year out.</li>
+</ul>
+</article>
+<nav class="next" aria-label="Next project"><div class="wrap"><span>Next project</span><a href="../two-invincibles/index.html">Two Invincibles: who rode their luck more, Arsenal or Leverkusen?</a></div></nav>
+</main>
+<footer><div class="wrap">
+<span>Rafiz Rayhan · football analytics</span>
+<span><a href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a> &nbsp; <a href="https://github.com/rafizrayhan">GitHub</a> &nbsp; <a href="https://medium.com/@rafiz.hridoy">Medium</a> &nbsp; <a href="mailto:rafiz.hridoy@gmail.com">Email</a></span>
+</div></footer>
+<script src="../../assets/js/zoom.js" defer></script>
+</body>
+</html>

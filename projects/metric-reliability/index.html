@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1E17">
+<title>How many minutes before a player&#x27;s stats can be trusted? | Rafiz Rayhan</title>
+<meta name="claude:search" content="A football analytics portfolio: projects grouped by section, each written up as a short illustrated story with charts. Bottle green and red design with condensed headlines. Personal portfolio website.">
+<meta name="description" content="Shots and key passes settle down within about a season&#x27;s worth of minutes, often less. Goals and assists take several seasons. Finishing, scoring more or fewer goals than your chances were worth, never settles at all in ten years of Premier League data.">
+<meta property="og:title" content="How many minutes before a player&#x27;s stats can be trusted? | Rafiz Rayhan">
+<meta property="og:description" content="Shots and key passes settle down within about a season&#x27;s worth of minutes, often less. Goals and assists take several seasons. Finishing, scoring more or fewer goals than your chances were worth, never settles at all in ten years of Premier League data.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafizrayhan.github.io/projects/metric-reliability/">
+<meta property="og:image" content="https://rafizrayhan.github.io/assets/img/thumbs/metric-reliability.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006A4E'/%3E%3Ccircle cx='15' cy='16' r='9' fill='%23E23B46'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><i aria-hidden="true"></i>Rafiz Rayhan</a>
+<nav aria-label="Main"><a href="../../projects/index.html" aria-current="page">Projects</a><a href="../../writing/index.html">Writing</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main id="main">
+<header class="art-head"><div class="wrap">
+<p class="crumb"><a href="../index.html#research">Research</a></p>
+<h1>How many minutes before a player&#x27;s stats can be trusted?</h1>
+<p class="standfirst">Shots and key passes settle down within about a season&#x27;s worth of minutes, often less. Goals and assists take several seasons. Finishing, scoring more or fewer goals than your chances were worth, never settles at all in ten years of Premier League data.</p>
+<dl class="facts"><dt>Data</dt><dd>Understat player-match data for the Premier League, 2014/15 to 2023/24: 3,800 matches, 1,505 outfield players</dd><dt>Built with</dt><dd>Python, statistics</dd></dl>
+<div class="actions"><a class="btn" href="https://github.com/rafizrayhan/attacking-metric-reliability">Code on GitHub</a></div>
+</div></header>
+<article class="body">
+<p>Every transfer window, someone gets excited about a player who has scored 8 goals in 1,000 minutes. That's 0.72 goals per 90 minutes, a rate that would put him among the best strikers in Europe. Fans demand the club sign him. Pundits call him the next big thing. Agents quietly raise the price.</p>
+<p>But is it real? Or is it a hot streak that will fade as soon as he moves?</p>
+<p>Football is a low-scoring sport. A striker might take two or three shots a game, and whether any one of them goes in depends on a deflection, a goalkeeper's fingertips or the width of a post. Over a handful of matches, luck can make an average finisher look brilliant and a brilliant one look average. The question is how much football you need to watch, or how many minutes of data you need to collect, before the luck washes out and the real player shows through.</p>
+<p>This research paper asks exactly that: <strong>how many minutes does a player need to play before an attacking stat tells you something real about him, rather than noise?</strong></p>
+<h2>The stats I tested</h2>
+<p>I looked at ten attacking stats that clubs, scouts and fans use all the time, all measured per 90 minutes:</p>
+<ul>
+<li><strong>Shots</strong> (not counting penalties)</li>
+<li><strong>Expected goals (xG):</strong> the quality of the chances a player gets. Each shot is worth between 0 and 1, depending on how often shots like it are scored.</li>
+<li><strong>xG per shot:</strong> how good his average chance is.</li>
+<li><strong>Goals</strong> (not counting penalties)</li>
+<li><strong>Finishing:</strong> goals minus expected goals. Positive means he scores more than his chances suggest.</li>
+<li><strong>Key passes:</strong> passes that lead directly to a shot.</li>
+<li><strong>Expected assists (xA):</strong> the quality of the chances his passes create.</li>
+<li><strong>Assists</strong></li>
+<li><strong>xGChain and xGBuildup:</strong> credit for being involved anywhere in a move that ends in a shot.</li>
+</ul>
+<p>And I tested them separately for five position groups: strikers, attacking midfielders and wingers, central midfielders, full-backs and centre-backs. A centre-back's shots mean something very different from a striker's.</p>
+<h2>How you test whether a stat is "real"</h2>
+<p>The test is simple to explain. Take all the matches a player played and split them into two random halves. If a stat measures a real, lasting skill, a player who does well in one half should also do well in the other. If it's mostly luck, the two halves won't agree.</p>
+<p>Repeat that for hundreds of players and you can measure how strongly the halves agree. Repeat it at different amounts of playing time, and you can see how that agreement grows as the sample gets bigger.</p>
+<p>I did this for <strong>1,505 Premier League players over ten seasons, 2014/15 to 2023/24</strong>: 3,800 matches and more than 6.8 million minutes of football. Each split was repeated 500 times so that no single lucky draw could skew the result.</p>
+<figure><img src="../../assets/img/metric-reliability/fig1_reliability_curves.png" alt="How strongly the two halves agree as playing time grows, for each stat and position." width="1600" height="960" loading="lazy"><figcaption>How strongly the two halves agree as playing time grows, for each stat and position.</figcaption></figure>
+<p>Then I worked out how many minutes each stat needs before the two halves agree strongly, using a standard threshold researchers treat as "reliable enough to trust". That's the number in the table below.</p>
+<h2>Shots settle fast. Goals don't.</h2>
+<figure><img src="../../assets/img/metric-reliability/fig2_minutes_to_07.png" alt="Minutes needed before each stat can be trusted, by position. The dashed line is one full season, 3,420 minutes." width="1600" height="640" loading="lazy"><figcaption>Minutes needed before each stat can be trusted, by position. The dashed line is one full season, 3,420 minutes.</figcaption></figure>
+<p>Here are the headline numbers. For context, a player who starts every league match and plays every minute gets <strong>3,420 minutes in a Premier League season</strong>.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Minutes needed</th>
+<th>Shots</th>
+<th>xG</th>
+<th>Goals</th>
+<th>Assists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strikers</td>
+<td>about 1,400</td>
+<td>about 1,950</td>
+<td>about 4,850</td>
+<td>about 11,300</td>
+</tr>
+<tr>
+<td>Attacking mids and wingers</td>
+<td>about 1,000</td>
+<td>about 1,150</td>
+<td>about 3,400</td>
+<td>about 6,200</td>
+</tr>
+<tr>
+<td>Central midfielders</td>
+<td>about 750</td>
+<td>about 1,250</td>
+<td>about 4,000</td>
+<td>about 3,150</td>
+</tr>
+<tr>
+<td>Full-backs</td>
+<td>about 1,000</td>
+<td>about 2,500</td>
+<td>about 13,000</td>
+<td>about 5,900</td>
+</tr>
+<tr>
+<td>Centre-backs</td>
+<td>about 2,650</td>
+<td>about 8,600</td>
+<td>not reached</td>
+<td>about 13,500</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Volume stats settle quickly.</strong> For the positions where they matter, shots, key passes and expected goals become trustworthy in about 700 to 2,000 minutes, somewhere between a third of a season and just over half. A central midfielder's key passes settle in about 700 minutes. A winger's shots settle in about 1,000.</p>
+<p><strong>Goals and assists take much longer.</strong> Goals need about 3,400 minutes for attacking midfielders and wingers, about a full season, and about 4,900 for strikers, almost a season and a half. Assists are slower still: about 3,100 minutes for central midfielders, and much more for everyone else.</p>
+<p>The difference makes sense once you think about it. A winger might take three shots a game, so you quickly build up a big sample of shots. But he might score once every three or four games, so it takes a long time to build up a big sample of goals.</p>
+<h2>Finishing never settles</h2>
+<p>"Scoring more goals than your xG" is the stat people love to quote. It's how a striker gets labelled "clinical" or "a natural finisher".</p>
+<p>In ten years of Premier League data, <strong>it never became reliable for any position</strong>. For most positions it would need more than 20,000 minutes, roughly six full seasons, and the data never got there. Over one or two seasons, a player's finishing tells you almost nothing about what his finishing will be next season.</p>
+<p>That doesn't mean finishing skill doesn't exist. Some players, like Messi, genuinely do beat their xG year after year. It means that for almost everyone, a season or two of beating xG is mostly luck, and it shouldn't be trusted when deciding who to buy.</p>
+<h2>Some stats are really about the team</h2>
+<p>Two stats, xGChain and xGBuildup, credit a player for being involved in moves that lead to shots. At first glance they looked like the most reliable stats of all, settling in about 1,000 minutes for most positions.</p>
+<p>But there's a catch. Players in good teams are involved in more good moves, simply because their team has the ball more and creates more chances. So I ran the test again, this time controlling for which team each player was in.</p>
+<p><strong>Most of that reliability disappeared.</strong> For forwards, xGChain stopped being reliable at all. For attacking midfielders and wingers, the minutes needed went from about 1,000 to more than 16,000. These stats mostly describe the team, not the player. A forward who moves from Manchester City to a relegation side will see his xGChain collapse, even if he plays exactly the same way.</p>
+<p>The same effect is smaller but still real for other stats. Even a striker's expected goals depend partly on his team: after controlling for team, the minutes needed rose from about 1,950 to about 3,200.</p>
+<h2>Using this to predict next season better</h2>
+<p>Knowing how noisy a stat is lets you do something useful with it. If a player's numbers come from a small sample, you can pull them towards the average for his position, more strongly the fewer minutes he has. A player with 8 goals in 1,000 minutes gets pulled a long way back towards the average. A player with the same rate over 6,000 minutes barely moves. Statisticians call this <strong>shrinkage</strong>.</p>
+<p>I tested whether this actually improves predictions, using nine pairs of seasons: this season's numbers to predict next season's.</p>
+<figure><img src="../../assets/img/metric-reliability/fig3_shrinkage.png" alt="How much smaller the prediction errors get after pulling small samples towards the position average." width="1600" height="613" loading="lazy"><figcaption>How much smaller the prediction errors get after pulling small samples towards the position average.</figcaption></figure>
+<p>It reduced the errors for every stat. Overall, next-season prediction errors fell by about 10% for shots and expected goals, and 15% for goals. The biggest gains came where you'd expect: <strong>for players with under 450 minutes, errors for shots, expected goals and goals fell by 36% to 46%</strong>. That's exactly the group transfer windows get most excited about.</p>
+<h2>What it means</h2>
+<p>For scouts, analysts and fans, the lessons are practical:</p>
+<ol>
+<li><strong>Judge a player on his shots and chances first.</strong> Those settle quickly, so they tell you about the player sooner.</li>
+<li><strong>Treat goal and assist totals from less than a season with caution.</strong> They need a lot of minutes before they mean much.</li>
+<li><strong>Be very sceptical of "great finishers" sold on one hot season.</strong> Beating xG over a season or two is mostly noise.</li>
+<li><strong>Check whether a stat belongs to the player or the team.</strong> Stats like xGChain can make an ordinary player in a great team look special.</li>
+<li><strong>Adjust small samples before comparing players.</strong> A simple pull towards the position average makes predictions noticeably better.</li>
+</ol>
+<p>So, back to the striker with 8 goals in 1,000 minutes. Before you get excited, look at his shots and his xG. If those are high too, you may have found something. If the goals are running far ahead of the chances, you've probably found a hot streak.</p>
+<h2>Limits</h2>
+<ul>
+<li><strong>One league.</strong> The results come from the Premier League only. Other leagues may settle at different speeds.</li>
+<li><strong>One data provider.</strong> The study uses Understat's data, including its xG model and its definitions of key passes and assists.</li>
+<li><strong>Stable isn't the same as valuable.</strong> A stat can be reliable and still matter little for winning matches. This study measures how quickly stats settle, not how important they are.</li>
+</ul>
+</article>
+<nav class="next" aria-label="Next project"><div class="wrap"><span>Next project</span><a href="../bangladesh-football/index.html">Is Bangladesh football really getting worse?</a></div></nav>
+</main>
+<footer><div class="wrap">
+<span>Rafiz Rayhan · football analytics</span>
+<span><a href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a> &nbsp; <a href="https://github.com/rafizrayhan">GitHub</a> &nbsp; <a href="https://medium.com/@rafiz.hridoy">Medium</a> &nbsp; <a href="mailto:rafiz.hridoy@gmail.com">Email</a></span>
+</div></footer>
+<script src="../../assets/js/zoom.js" defer></script>
+</body>
+</html>

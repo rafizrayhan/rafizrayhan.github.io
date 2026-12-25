@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1E17">
+<title>How strict will the referee be? | Rafiz Rayhan</title>
+<meta name="claude:search" content="A football analytics portfolio: projects grouped by section, each written up as a short illustrated story with charts. Bottle green and red design with condensed headlines. Personal portfolio website.">
+<meta name="description" content="A model that predicts whether a Premier League match will be lenient, average or strict for cards, trained on 25 seasons. Its clearest finding isn&#x27;t a prediction: Premier League matches have become much more card-heavy since 2022/23.">
+<meta property="og:title" content="How strict will the referee be? | Rafiz Rayhan">
+<meta property="og:description" content="A model that predicts whether a Premier League match will be lenient, average or strict for cards, trained on 25 seasons. Its clearest finding isn&#x27;t a prediction: Premier League matches have become much more card-heavy since 2022/23.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafizrayhan.github.io/projects/card-strictness/">
+<meta property="og:image" content="https://rafizrayhan.github.io/assets/img/cards/trend.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006A4E'/%3E%3Ccircle cx='15' cy='16' r='9' fill='%23E23B46'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><i aria-hidden="true"></i>Rafiz Rayhan</a>
+<nav aria-label="Main"><a href="../../projects/index.html" aria-current="page">Projects</a><a href="../../writing/index.html">Writing</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main id="main">
+<header class="art-head"><div class="wrap">
+<p class="crumb"><a href="../index.html#models">Models and predictions</a></p>
+<h1>How strict will the referee be?</h1>
+<p class="standfirst">A model that predicts whether a Premier League match will be lenient, average or strict for cards, trained on 25 seasons. Its clearest finding isn&#x27;t a prediction: Premier League matches have become much more card-heavy since 2022/23.</p>
+<dl class="facts"><dt>Data</dt><dd>Premier League match data from 2001/02 to 2025/26: 9,380 matches</dd><dt>Built with</dt><dd>Python, ordered logistic regression</dd></dl>
+<div class="actions"><a class="btn" href="https://github.com/rafizrayhan/EPL-Match-Card-Strictness-Predictor">Code on GitHub</a></div>
+</div></header>
+<article class="body">
+<p>Some Premier League matches pass with barely a yellow card. Others turn into a booking every ten minutes, with players surrounding the referee, managers in the technical area and a fourth official holding up a board that seems to have more names on it than the team sheet.</p>
+<p>Anyone who has watched English football for a while will have noticed that the second kind of match seems to have become more common. Players complain about it, pundits debate it and fantasy football managers curse it. I wanted to look at it properly. <strong>What makes a Premier League match a card-heavy one, can you predict it, and has the league really become stricter?</strong></p>
+<h2>Three kinds of match</h2>
+<p>I took every Premier League match from 2001/02 to 2025/26, <strong>25 seasons and more than 9,000 games</strong>, and sorted them into three groups by the total number of yellow and red cards shown:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Total cards</th>
+<th>Matches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Lenient</strong></td>
+<td>0 to 2</td>
+<td>3,265</td>
+</tr>
+<tr>
+<td><strong>Average</strong></td>
+<td>3 or 4</td>
+<td>3,493</td>
+</tr>
+<tr>
+<td><strong>Strict</strong></td>
+<td>5 or more</td>
+<td>2,622</td>
+</tr>
+</tbody>
+</table></div>
+<p>I used fixed numbers of cards for the groups, rather than, say, splitting every season into thirds. That's important. If each season were split into thirds, a third of matches would be "strict" every year by definition, and you could never see whether the league was changing. With fixed boundaries, the share of strict matches is free to rise or fall.</p>
+<h2>The game has changed</h2>
+<figure><img src="../../assets/img/cards/trend.png" alt="The share of lenient, average and strict matches in every season since 2001/02." width="1600" height="606" loading="lazy"><figcaption>The share of lenient, average and strict matches in every season since 2001/02.</figcaption></figure>
+<p>The clearest finding isn't a prediction at all. It's a trend.</p>
+<p>Through most of the 2010s, the Premier League averaged about <strong>3.0 to 3.2 yellow cards per match</strong>. Then, from 2022/23, it jumped. <strong>Yellow cards per match hit a 25-season high in 2023/24, at 4.17 a match.</strong></p>
+<p>The share of strict matches tells the same story. In the early 2010s, about a quarter of matches had 5 or more cards. <strong>In 2023/24 and 2024/25, it was over 40%.</strong> In other words, a card-heavy match went from being something that happened once every four games to something that happened almost every other game.</p>
+<figure><img src="../../assets/img/cards/line.png" alt="Yellow and red cards per match, by season." width="1600" height="609" loading="lazy"><figcaption>Yellow and red cards per match, by season.</figcaption></figure>
+<p>Red cards are much rarer and bounce around a lot from season to season, so they don't show the same clear pattern.</p>
+<p>What caused the jump? The data can't say for certain. The timing fits with new instructions to referees from 2023/24, which asked them to clamp down on dissent, time-wasting and players surrounding officials. VAR may also play a part. But this project measures what happened, not why.</p>
+<h2>What predicts a strict match?</h2>
+<p>Next, I built a model to see which features of a match push it towards more cards. Because the three groups have a natural order (lenient, then average, then strict), I used a type of model designed for ordered outcomes. It places every match on a single "strictness" scale and learns where the boundaries between the groups fall.</p>
+<p>The model used six features of each match:</p>
+<ul>
+<li><strong>Total fouls.</strong> How many fouls both teams committed.</li>
+<li><strong>One-sided fouling.</strong> Whether one team committed far more fouls than the other.</li>
+<li><strong>Half-time score.</strong> How far apart the teams were at half-time.</li>
+<li><strong>Time of season.</strong> Early (August to November), middle (December to February) or late (March to May).</li>
+<li><strong>Team history.</strong> How many yellow cards both teams averaged per game the season before.</li>
+<li><strong>Big match.</strong> Whether it was a game between two of the traditional top six.</li>
+</ul>
+<figure><img src="../../assets/img/cards/coef.png" alt="What pushes a match towards more or fewer cards, according to the model." width="1335" height="581" loading="lazy"><figcaption>What pushes a match towards more or fewer cards, according to the model.</figcaption></figure>
+<p>All six turned out to matter, and the results tell a story:</p>
+<ul>
+<li><strong>Fouls, by far.</strong> The number of fouls was about three times more important than anything else. That's not surprising: you can't get a card without fouling.</li>
+<li><strong>Big matches.</strong> Games between two top-six teams get more cards, <strong>even with the same number of fouls</strong>. The intensity of those matches seems to change how referees, and players, behave beyond what the foul count alone would predict.</li>
+<li><strong>Team history.</strong> Teams that picked up lots of cards last season tend to do it again. Discipline, or the lack of it, is a lasting characteristic of a team, not just random noise.</li>
+<li><strong>One-sided fouling.</strong> When one team commits far more fouls than the other, cards rise. Referees seem to respond to a pattern of fouling by the same side.</li>
+</ul>
+<h2>Two surprises</h2>
+<p>The two most interesting findings were the ones that pushed cards down.</p>
+<p><strong>When a match is already decided at half-time, there are fewer cards.</strong> If one team is comfortably ahead, the second half tends to be calmer, and referees seem to let more go. There's less at stake, and less reason for anyone to make cynical fouls.</p>
+<p><strong>In the final weeks of the season, there are fewer cards.</strong> That's less obvious. You might expect tension to rise as titles and relegation are decided. But many late-season matches have little riding on them, and referees appear to be a little more lenient.</p>
+<p>Both effects are small, but both are statistically solid.</p>
+<h2>How good is the model?</h2>
+<p>To test the model fairly, I trained it on the seasons up to 2022/23 and tested it on the three seasons after, so it was always predicting matches it hadn't seen.</p>
+<p>It picked the right group <strong>41.3% of the time</strong>, against <strong>35.9%</strong> for simply always guessing "average", the most common group. That's a real improvement, but a modest one. <strong>The model is more wrong than right.</strong></p>
+<p>There's an even bigger caveat. Most of the model's power comes from fouls, and you only know how many fouls there were once the match has been played. So this model is better described as explaining why a match ended up with lots of cards than as predicting it in advance. A stricter test would use only what's known before kick-off.</p>
+<p>That's an honest result. Card counts in a single match carry a lot of genuine randomness: one mistimed tackle, one moment of dissent, one referee's mood. A ceiling of around 45% to 50% accuracy is probably realistic for any model built only from match-level features.</p>
+<h2>What it means</h2>
+<p>For fans, players and fantasy managers, three things stand out:</p>
+<ol>
+<li><strong>The league really has got stricter.</strong> The jump since 2022/23 isn't your imagination. Card-heavy matches have become far more common.</li>
+<li><strong>Big games and card-prone teams are where the cards are.</strong> If two top-six sides meet and one of them was booked a lot last season, expect a busy afternoon for the referee.</li>
+<li><strong>Calm matches stay calm.</strong> When a game is decided early, or the season is winding down, expect fewer cards.</li>
+</ol>
+<h2>Limits</h2>
+<ul>
+<li><strong>Fouls do most of the work</strong>, and they happen during the match. A stricter test would use only what's known before kick-off.</li>
+<li><strong>No referee names.</strong> Some referees are much stricter than others, and the data doesn't say who refereed each match. That's probably the biggest missing piece.</li>
+<li><strong>Fixed thresholds.</strong> The groups use fixed card counts so that the share of strict matches can change over time. The downside is that, as card rates rose, a model trained on earlier seasons had to predict a league that was booking players more often than the one it learned from.</li>
+</ul>
+</article>
+<nav class="next" aria-label="Next project"><div class="wrap"><span>Next project</span><a href="../betting-odds/index.html">Do betting odds get it right?</a></div></nav>
+</main>
+<footer><div class="wrap">
+<span>Rafiz Rayhan · football analytics</span>
+<span><a href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a> &nbsp; <a href="https://github.com/rafizrayhan">GitHub</a> &nbsp; <a href="https://medium.com/@rafiz.hridoy">Medium</a> &nbsp; <a href="mailto:rafiz.hridoy@gmail.com">Email</a></span>
+</div></footer>
+<script src="../../assets/js/zoom.js" defer></script>
+</body>
+</html>

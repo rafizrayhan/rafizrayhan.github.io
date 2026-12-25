@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1E17">
+<title>Did Spain change how they play to win Euro 2024? | Rafiz Rayhan</title>
+<meta name="claude:search" content="A football analytics portfolio: projects grouped by section, each written up as a short illustrated story with charts. Bottle green and red design with condensed headlines. Personal portfolio website.">
+<meta name="description" content="Yes, but not in the way people think. Spain had less of the ball than at their previous two tournaments, their wingers became the main weapon, and they scored far more quickly after winning the ball back. They were never a counter-attacking team.">
+<meta property="og:title" content="Did Spain change how they play to win Euro 2024? | Rafiz Rayhan">
+<meta property="og:description" content="Yes, but not in the way people think. Spain had less of the ball than at their previous two tournaments, their wingers became the main weapon, and they scored far more quickly after winning the ball back. They were never a counter-attacking team.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafizrayhan.github.io/projects/spain-euro-2024/">
+<meta property="og:image" content="https://rafizrayhan.github.io/assets/img/spain-euro-2024/part2.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006A4E'/%3E%3Ccircle cx='15' cy='16' r='9' fill='%23E23B46'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><i aria-hidden="true"></i>Rafiz Rayhan</a>
+<nav aria-label="Main"><a href="../../projects/index.html" aria-current="page">Projects</a><a href="../../writing/index.html">Writing</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main id="main">
+<header class="art-head"><div class="wrap">
+<p class="crumb"><a href="../index.html#analysis">Opposition and performance analysis</a></p>
+<h1>Did Spain change how they play to win Euro 2024?</h1>
+<p class="standfirst">Yes, but not in the way people think. Spain had less of the ball than at their previous two tournaments, their wingers became the main weapon, and they scored far more quickly after winning the ball back. They were never a counter-attacking team.</p>
+<dl class="facts"><dt>Data</dt><dd>StatsBomb open data: Spain&#x27;s 17 matches at Euro 2020, World Cup 2022 and Euro 2024, plus every team at Euro 2024 for comparison</dd><dt>Built with</dt><dd>Python</dd></dl>
+<div class="actions"><a class="btn" href="https://medium.com/@rafiz.hridoy/the-passing-machine-that-learned-to-run-f37407ce1ad7">Read it on Medium</a><a class="btn ghost" href="https://github.com/rafizrayhan/statsbomb-spain-euro-2024">Code on GitHub</a></div>
+</div></header>
+<article class="body">
+<p>For more than a decade, Spain were the team that kept the ball. The style that won them Euro 2008, the 2010 World Cup and Euro 2012 became an identity: short passes, endless possession, opponents chasing shadows. Even after the trophies stopped coming, the style stayed.</p>
+<p>At Euro 2020 and the 2022 World Cup, Spain had around three quarters of possession in their matches. They passed and passed and passed. And they went out on penalties both times: to Italy in the Euro 2020 semi-final, and to Morocco in the round of 16 in Qatar, where they had more than 1,000 passes and failed to score in 120 minutes. "Tiki-taka" had started to sound like an insult.</p>
+<p>Then, under Luis de la Fuente, who took over after the 2022 World Cup, Spain went to Euro 2024 and won all seven matches and the trophy. They beat Croatia, Italy, Germany, France and England along the way.</p>
+<p>So the question is simple: <strong>did Spain change how they play, or did the same style just work this time?</strong></p>
+<p>StatsBomb, a football data company, has released free event data for every match of all three tournaments. That made it possible to compare Spain with themselves across Euro 2020, the 2022 World Cup and Euro 2024, and with every other team at each tournament.</p>
+<h2>How I kept the comparison fair</h2>
+<p>Comparing teams across tournaments is tricky, so I set a few ground rules first:</p>
+<ul>
+<li><strong>First 90 minutes only.</strong> Extra time is played at a different pace, and penalty shootouts would add extra "shots" that aren't really shots.</li>
+<li><strong>11 against 11 only.</strong> If someone was sent off, the match is cut at that moment, because a team with an extra player naturally has more of the ball.</li>
+<li><strong>Check for the score.</strong> Teams that are winning often let the opponent have the ball. So I checked every finding when the score was level too.</li>
+<li><strong>Check for the opponent.</strong> Having 60% of the ball against Germany is different from 60% against Albania. So I also compared Spain with what other teams managed against the same opponents.</li>
+</ul>
+<h2>Dominant, but not alone</h2>
+<figure><img src="../../assets/img/spain-euro-2024/part1.png" alt="Spain&#x27;s rank among the 24 teams at Euro 2024 on seven measures of dominance." width="1600" height="1193" loading="lazy"><figcaption>Spain&#x27;s rank among the 24 teams at Euro 2024 on seven measures of dominance.</figcaption></figure>
+<p>First, how dominant were Spain at Euro 2024? I ranked all 24 teams on seven measures. Spain were in the <strong>top four on all seven</strong>:</p>
+<ul>
+<li>1st for shots</li>
+<li>2nd for possession, for pressing, and for winning the ball high up the pitch</li>
+<li>3rd for territory (how much of the play was in the opponent's half) and for <strong>expected goals (xG)</strong>, the quality of the chances a team creates</li>
+<li>4th for chances conceded</li>
+</ul>
+<p>Only Portugal matched that, and they went out in the quarter-finals. Being the most dominant team doesn't guarantee a trophy. But Spain added something else: they were clinical. In the first 90 minutes of their matches, they scored <strong>13 goals from chances worth 9.9 xG</strong>, and conceded only 3 from chances worth 5.3.</p>
+<h2>Less of the ball</h2>
+<figure><img src="../../assets/img/spain-euro-2024/part2.png" alt="Spain&#x27;s style at three tournaments: possession, passes per possession, speed and long balls." width="1600" height="1157" loading="lazy"><figcaption>Spain&#x27;s style at three tournaments: possession, passes per possession, speed and long balls.</figcaption></figure>
+<p>Here's the first big change. <strong>Spain's possession fell from 73% at Euro 2020 and 74% at the 2022 World Cup to 60% at Euro 2024.</strong></p>
+<p>You might think that's just because Spain were often winning at Euro 2024 and could let the opponent have the ball. But the drop holds when the score was level: from 76% and 72% to 65%. And it holds against the same opponents: compared with what other teams managed against the teams Spain played, Spain's edge shrank from <strong>+25 and +22 percentage points to +12</strong>.</p>
+<p>They also used fewer passes in each spell on the ball: about 7 per possession at Euro 2024, down from about 9 and 11. They moved the ball forward faster.</p>
+<p>But here's what they didn't do: they didn't start hitting long balls. The share of long passes stayed almost exactly the same at all three tournaments (12%, 10%, 12%). And their build-up speed still ranked only <strong>19th of 24</strong> teams at Euro 2024. So they were quicker than their old selves, but they weren't a counter-attacking side. They were a possession team that had stopped passing for the sake of it.</p>
+<h2>Same flanks, different wingers</h2>
+<figure><img src="../../assets/img/spain-euro-2024/part3.png" alt="Where Spain&#x27;s attacks went, and what their wingers did, at each tournament." width="1600" height="901" loading="lazy"><figcaption>Where Spain&#x27;s attacks went, and what their wingers did, at each tournament.</figcaption></figure>
+<p>The second change was on the wings, and it was about people more than plans.</p>
+<p>Spain's attacks reached the final third down each side in almost exactly the same proportions at all three tournaments. Left, centre and right barely moved. What changed was what happened once the ball got out wide.</p>
+<p>At Euro 2024, Spain had <strong>Lamine Yamal</strong>, who turned 17 during the tournament, on the right, and <strong>Nico Williams</strong> on the left. Between them they played 79% of Spain's winger minutes, and they did something Spain's previous wingers hadn't: they took defenders on and drove into the box.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Per 90 minutes on the wing</th>
+<th>Euro 2020</th>
+<th>World Cup 2022</th>
+<th>Euro 2024</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dribbles completed</td>
+<td>1.0</td>
+<td>1.3</td>
+<td>2.2</td>
+</tr>
+<tr>
+<td>Carries into the box</td>
+<td>1.3</td>
+<td>1.1</td>
+<td>2.4</td>
+</tr>
+</tbody>
+</table></div>
+<p>That changed the whole team's attack. For every 100 times Spain reached the final third, they got into the penalty box <strong>28 times, up from 21 and 19</strong>. The old Spain would often work the ball wide, then pass it back and start again. The new Spain went for goal.</p>
+<h2>Quick when it mattered</h2>
+<figure><img src="../../assets/img/spain-euro-2024/part4.png" alt="How long after winning the ball Spain scored their open-play goals." width="1600" height="742" loading="lazy"><figcaption>How long after winning the ball Spain scored their open-play goals.</figcaption></figure>
+<p>The biggest change of all was in how quickly Spain scored after winning the ball.</p>
+<p>At the 2022 World Cup, <strong>none of Spain's 8 open-play goals came within 15 seconds of winning the ball</strong>. The typical goal came after 70 seconds and 24 passes. They were the slowest of all 32 teams at the tournament for quick shots. Every goal was the end of a long, patient move.</p>
+<p>At Euro 2024, <strong>6 of their 12 open-play goals came within 15 seconds of winning the ball</strong>. The typical goal took 17 seconds and 6 passes. They took more quick shots per 90 minutes than any other team.</p>
+<p>That's a huge shift, so I checked it carefully. If you leave out every move that started from a set piece, the pattern still holds: 3 of 6 goals within 15 seconds at Euro 2024, against 0 of 5 at the World Cup.</p>
+<p>But there's an important detail. Only <strong>30% of Spain's shots came that quickly</strong>, close to the tournament average. Spain led the tournament for quick shots because they had so many shots overall, not because they turned into a counter-attacking team. When a quick chance appeared, they took it. When it didn't, they still kept the ball.</p>
+<p>One more surprise: Spain's high pressing, winning the ball near the opponent's goal, created plenty of shots but <strong>no goals in any of the three tournaments</strong>. Their quick goals came from winning the ball elsewhere and attacking fast, not from forcing mistakes in the opponent's box.</p>
+<h2>What it means</h2>
+<p>Spain didn't throw away their identity. At Euro 2024 they still had more of the ball than almost anyone, still pressed hard, and still built up patiently by tournament standards.</p>
+<p>What changed was the purpose. The old Spain kept the ball to control the game. The new Spain kept the ball to hurt the opponent. With two wingers who could beat a defender, and a willingness to attack quickly when the chance was there, the same possession became much more dangerous.</p>
+<p>In that sense, the answer to the question is both. The style stayed recognisably Spanish. But it was sharper, quicker and more direct when it mattered, and that was enough to turn years of frustration into a trophy.</p>
+<h2>Limits</h2>
+<ul>
+<li><strong>Small samples.</strong> Four to seven matches per tournament, and only 8 to 12 open-play goals each, is not much. The charts show every match or goal so the spread is visible.</li>
+<li><strong>Different opponents.</strong> The opponent check relies on only a few reference matches per opponent.</li>
+<li><strong>First 90 minutes only.</strong> Extra time and shootouts are left out, and matches are cut at a red card.</li>
+<li><strong>Different players.</strong> Squads and coaches changed between 2021 and 2024. Some of the change is simply new players, such as Yamal and Williams, rather than a new plan. This shows how Spain's play changed, not why.</li>
+</ul>
+</article>
+<nav class="next" aria-label="Next project"><div class="wrap"><span>Next project</span><a href="../spain-passing-networks/index.html">Who did Spain&#x27;s passing really run through?</a></div></nav>
+</main>
+<footer><div class="wrap">
+<span>Rafiz Rayhan · football analytics</span>
+<span><a href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a> &nbsp; <a href="https://github.com/rafizrayhan">GitHub</a> &nbsp; <a href="https://medium.com/@rafiz.hridoy">Medium</a> &nbsp; <a href="mailto:rafiz.hridoy@gmail.com">Email</a></span>
+</div></footer>
+<script src="../../assets/js/zoom.js" defer></script>
+</body>
+</html>

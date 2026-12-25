@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1E17">
+<title>If you were England&#x27;s analyst before the Euro 2024 final, what would you tell the coach about Spain? | Rafiz Rayhan</title>
+<meta name="claude:search" content="A football analytics portfolio: projects grouped by section, each written up as a short illustrated story with charts. Bottle green and red design with condensed headlines. Personal portfolio website.">
+<meta name="description" content="Opposition reports for all 24 teams at Euro 2024, built like the ones a staff reads before a match. Spain&#x27;s report shows a team that pressed higher than anyone and attacked mostly down the left.">
+<meta property="og:title" content="If you were England&#x27;s analyst before the Euro 2024 final, what would you tell the coach about Spain? | Rafiz Rayhan">
+<meta property="og:description" content="Opposition reports for all 24 teams at Euro 2024, built like the ones a staff reads before a match. Spain&#x27;s report shows a team that pressed higher than anyone and attacked mostly down the left.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafizrayhan.github.io/projects/euro-2024-opposition-reports/">
+<meta property="og:image" content="https://rafizrayhan.github.io/assets/img/thumbs/euro-2024-opposition-reports.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006A4E'/%3E%3Ccircle cx='15' cy='16' r='9' fill='%23E23B46'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><i aria-hidden="true"></i>Rafiz Rayhan</a>
+<nav aria-label="Main"><a href="../../projects/index.html" aria-current="page">Projects</a><a href="../../writing/index.html">Writing</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main id="main">
+<header class="art-head"><div class="wrap">
+<p class="crumb"><a href="../index.html#analysis">Opposition and performance analysis</a></p>
+<h1>If you were England&#x27;s analyst before the Euro 2024 final, what would you tell the coach about Spain?</h1>
+<p class="standfirst">Opposition reports for all 24 teams at Euro 2024, built like the ones a staff reads before a match. Spain&#x27;s report shows a team that pressed higher than anyone and attacked mostly down the left.</p>
+<dl class="facts"><dt>Data</dt><dd>StatsBomb open data: all 51 matches of Euro 2024</dd><dt>Built with</dt><dd>Python, HTML, CSS, JavaScript (first built in Power BI)</dd></dl>
+<div class="actions"><a class="btn" href="https://rafizrayhan.github.io/euro-2024-opposition-reports/">Open the reports</a><a class="btn ghost" href="https://github.com/rafizrayhan/euro-2024-opposition-reports">Code on GitHub</a></div>
+</div></header>
+<article class="body">
+<p>It is the week of the Euro 2024 final. England have reached their second European Championship final in a row, and the opponent is Spain, the one team that has won every match at the tournament. Somewhere in England's camp, an analyst has a few days to answer the questions every coaching staff asks before a big game. How do they attack? How do they defend? Who do we have to stop? And where, if anywhere, are they vulnerable?</p>
+<p>At a tournament there is no time for a 60-page dossier. Matches come every four or five days, players need rest, and the coach wants the main points on one page. That's the problem I set out to solve. I built an opposition report for every one of the 24 teams at Euro 2024, using every one of the tournament's 51 matches, and designed it so a coach could get the key messages in a couple of minutes and the detail in ten.</p>
+<p>To show how it works, let's put ourselves in that England analyst's chair and read Spain's report.</p>
+<h2>A quick word on the numbers</h2>
+<p>Most of the report is built on <strong>expected goals (xG)</strong>. Every shot is given a value between 0 and 1 for how likely it was to become a goal, based on things like distance, angle and the type of chance. A penalty is worth about 0.78; a speculative shot from 30 yards might be worth 0.02. Add a team's shots together and you get a measure of how many good chances they created, which tells you more about how well they played than the score alone.</p>
+<p>The report also measures <strong>pressing</strong> (how quickly a team tries to win the ball back), <strong>defensive height</strong> (how far up the pitch they defend), and <strong>where attacks go</strong> (left, centre or right). Every number is shown with the team's rank out of 24 and the tournament average, so you never have to guess whether a figure is good or bad.</p>
+<h2>Start with the whole tournament</h2>
+<figure><img src="../../assets/img/euro/all-teams.jpg" alt="All 24 teams on one chart, by how they played and how good they were." width="1280" height="890" loading="lazy"><figcaption>All 24 teams on one chart, by how they played and how good they were.</figcaption></figure>
+<p>The first page puts every team on one chart. You can compare any two measures, such as possession against pressing, and sort a table of all 24 teams by anything in it.</p>
+<p>It shows at a glance where Spain sit: near the top on almost everything, but not alone. Portugal and Germany had numbers that were just as impressive on paper, and both went out in the quarter-finals. Germany were knocked out by Spain in extra time. That is a useful reminder before reading any report: good underlying numbers make winning more likely, not certain.</p>
+<h2>Spain's report: the overview</h2>
+<figure><img src="../../assets/img/euro/overview.jpg" alt="Spain&#x27;s overview: the key numbers, their road to the final, and how they played when winning, level or losing." width="1440" height="1000" loading="lazy"><figcaption>Spain&#x27;s overview: the key numbers, their road to the final, and how they played when winning, level or losing.</figcaption></figure>
+<p>Spain won all seven of their games, scoring 15 and conceding 4. (The figures in the report cover the whole tournament, final included.) The numbers say it wasn't luck:</p>
+<ul>
+<li>They created the 3rd-best chances of the 24 teams, <strong>1.51 expected goals per match</strong>, against an average of 1.06.</li>
+<li>They allowed the 3rd-fewest, <strong>0.81 per match</strong>.</li>
+<li>They had 58% of the ball, 3rd of 24. Plenty, but not the most. Portugal and Germany both had more.</li>
+<li>They took almost 18 shots a match, against a tournament average of about 12.</li>
+<li>They scored 14 goals from their shots, from chances worth 10.6 xG, the best finishing at the tournament.</li>
+</ul>
+<p>The overview also splits every match by the scoreline at the time. This is one of the most revealing parts of any report, because teams often play very differently when they are ahead. Over seven matches, <strong>Spain spent only 32 minutes behind</strong>. When the score was level, they were at their most dominant: 61% of the ball, and their opponents were held to about five shots per 90 minutes. Once ahead, they let the opponent have a little more of the ball and a few more shots, but kept control.</p>
+<p>For England, that is an important clue. Spain are hard to beat when the game is level, and they are rarely behind. If England were going to win, an early goal would change the shape of the match more than usual.</p>
+<h2>How they attack</h2>
+<figure class="narrow portrait"><img src="../../assets/img/euro/attacks-notes.jpg" alt="Where Spain&#x27;s attacks went, and the analyst&#x27;s notes the report writes from the data." width="625" height="843" loading="lazy"><figcaption>Where Spain&#x27;s attacks went, and the analyst&#x27;s notes the report writes from the data.</figcaption></figure>
+<p><strong>46% of Spain's attacks reached the final third down the left</strong>, against 35% down the right. That might surprise anyone who watched the tournament, because the most talked-about player was the 16-year-old right winger, Lamine Yamal. The explanation is that Spain's build-up leaned left, through Marc Cucurella, Fabián Ruiz and Nico Williams, and then often switched to Yamal to finish the move.</p>
+<p>When the shot came, it came from the middle: <strong>84% of their open-play shots were taken from the central strip of the pitch.</strong> Spain didn't cross aimlessly from wide areas. They used the wingers to stretch the opposition and then worked the ball back into the best shooting positions.</p>
+<p>The players page shows who made that happen:</p>
+<ul>
+<li><strong>Lamine Yamal</strong> set up 4 goals, more than anyone in the squad, and created chances worth 2.15 expected assists. He carried the ball forward 41 times, more than any other Spain player.</li>
+<li><strong>Dani Olmo</strong> scored 3 and set up 2, despite only becoming a regular starter after Pedri was injured in the quarter-final.</li>
+<li><strong>Fabián Ruiz</strong> scored 2 and set up 2 from central midfield, while also being one of Spain's busiest pressers.</li>
+<li><strong>Nico Williams</strong> scored 2 and set up 1 from the left.</li>
+</ul>
+<p>By chances created and taken per 90 minutes, Spain's biggest threats were Pedri (0.70) and Yamal (0.65). With Pedri out, England would have focused on Yamal, Williams and Olmo.</p>
+<p>The report writes these attacking notes automatically for every team, so a coach can read the main points before looking at a single chart.</p>
+<h2>How they defend</h2>
+<figure><img src="../../assets/img/euro/defending.jpg" alt="Spain&#x27;s defending page: how hard they pressed, how high they defended and where they won the ball." width="1280" height="920" loading="lazy"><figcaption>Spain&#x27;s defending page: how hard they pressed, how high they defended and where they won the ball.</figcaption></figure>
+<p>This is the page England's staff would have spent longest on. Spain <strong>defended higher up the pitch than any other team</strong>, 51 metres from their own goal on average, against a tournament average of 44. They <strong>won the ball back in the final third 18 times a match, the most at the tournament</strong> (average 12), and were the 2nd hardest-pressing team.</p>
+<p>In plain terms: Spain didn't wait for opponents to come to them. When they lost the ball, their nearest players went straight back at it, and many of their best chances came from winning it back close to the opponent's goal. A team that likes to pass out from the back, as England often did under Gareth Southgate, is walking into exactly the kind of game Spain want.</p>
+<h2>Set pieces</h2>
+<p>Spain won more than six corners a match, and 40% of them led to a shot. That is solid but not frightening. By chance quality from set pieces they ranked 9th of 24, a long way behind their ranking for open play. For an opponent who is likely to be second best in open play, dead balls are one of the few places where the gap closes.</p>
+<h2>What I'd tell the coach</h2>
+<ol>
+<li><strong>Expect to be pressed high.</strong> Building calmly from the back plays into Spain's strength. Have a plan to go past the press, not through it: a target for longer passes and runners ready to attack the space behind Spain's high line.</li>
+<li><strong>Protect your right side.</strong> Spain's attacks come down their left, so England's right-back and right-sided midfielder will be busy. But watch for the switch to Yamal on the other flank: England's left-back can't relax either.</li>
+<li><strong>Crowd the middle of the box.</strong> Spain get wide, but they shoot from central areas. Defenders who stay narrow and block the cut-back take away Spain's favourite chance.</li>
+<li><strong>Set pieces are a chance.</strong> Spain's set pieces weren't at the level of their open play. A well-worked corner could be worth more against Spain than against most teams.</li>
+<li><strong>Score first if you can.</strong> Spain were behind for only 32 minutes all tournament. Make them chase a game and they have to take more risks.</li>
+</ol>
+<h2>What actually happened</h2>
+<p>Spain won the final 2-1. The match report page shows how closely it followed the script. Spain had 65% of the ball and 16 shots to England's 9, and created chances worth 1.79 expected goals to England's 0.73. Nico Williams scored early in the second half, England equalised through Cole Palmer, and Mikel Oyarzabal won it late on. England had their moments, but on the balance of chances, Spain deserved it.</p>
+<h2>The rest of the report</h2>
+<p>Every team's report has six pages: Overview, Attacking, Defending, Set pieces, Match report and Players.</p>
+<ul>
+<li><strong>Attacking, Defending and Set pieces</strong> have a match picker, so you can switch every chart to a single game and compare it with the team's tournament average.</li>
+<li><strong>Match report</strong> shows any match in full: the score, how the chances built up minute by minute, who was on top in each 15-minute spell, both teams' passing networks and every player's numbers.</li>
+<li><strong>Players</strong> has a profile for every squad member, with percentiles against players in the same role across the tournament. A percentile of 90 means the player was better than 90% of players in his position at that measure.</li>
+</ul>
+<p>Pick any team and the whole site changes to its colours.</p>
+<h2>Why I built it as a website</h2>
+<p>I first built the reports in Power BI, the tool many clubs use. But publishing a Power BI report online needs an organisational account, which most people don't have. So I rebuilt it as a website that anyone can open on a phone or laptop, with every chart drawn from the same data.</p>
+<h2>Limits</h2>
+<ul>
+<li><strong>No adjustment for opponent strength.</strong> A team that played three weaker sides can look better than it is.</li>
+<li><strong>Small samples.</strong> Eight teams played only three matches, and the site flags them. A tournament is a handful of games, not a season.</li>
+<li><strong>Event data only.</strong> The data records what happens on the ball: passes, shots, tackles. It can't see off-the-ball movement or the shape of the team when the ball is elsewhere, which is a big part of what a real analyst would also watch on video.</li>
+</ul>
+<p>A report like this doesn't replace watching matches. What it does is tell you which matches to watch, and what to look for when you do.</p>
+</article>
+<nav class="next" aria-label="Next project"><div class="wrap"><span>Next project</span><a href="../big5-scouting-tool/index.html">How do you find players who play like the one you want?</a></div></nav>
+</main>
+<footer><div class="wrap">
+<span>Rafiz Rayhan · football analytics</span>
+<span><a href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a> &nbsp; <a href="https://github.com/rafizrayhan">GitHub</a> &nbsp; <a href="https://medium.com/@rafiz.hridoy">Medium</a> &nbsp; <a href="mailto:rafiz.hridoy@gmail.com">Email</a></span>
+</div></footer>
+<script src="../../assets/js/zoom.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1E17">
+<title>Where are the gaps in Man United&#x27;s new midfield? | Rafiz Rayhan</title>
+<meta name="claude:search" content="A football analytics portfolio: projects grouped by section, each written up as a short illustrated story with charts. Bottle green and red design with condensed headlines. Personal portfolio website.">
+<meta name="description" content="Manchester United&#x27;s midfield had elite ball-winners and elite creators. What it lacked was one player who does both. Of five reported targets, Lamine Camara and Felix Nmecha came closest.">
+<meta property="og:title" content="Where are the gaps in Man United&#x27;s new midfield? | Rafiz Rayhan">
+<meta property="og:description" content="Manchester United&#x27;s midfield had elite ball-winners and elite creators. What it lacked was one player who does both. Of five reported targets, Lamine Camara and Felix Nmecha came closest.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafizrayhan.github.io/projects/united-midfield/">
+<meta property="og:image" content="https://rafizrayhan.github.io/assets/img/united-midfield/current.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006A4E'/%3E%3Ccircle cx='15' cy='16' r='9' fill='%23E23B46'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><i aria-hidden="true"></i>Rafiz Rayhan</a>
+<nav aria-label="Main"><a href="../../projects/index.html" aria-current="page">Projects</a><a href="../../writing/index.html">Writing</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main id="main">
+<header class="art-head"><div class="wrap">
+<p class="crumb"><a href="../index.html#archive">Early projects</a></p>
+<h1>Where are the gaps in Man United&#x27;s new midfield?</h1>
+<p class="standfirst">Manchester United&#x27;s midfield had elite ball-winners and elite creators. What it lacked was one player who does both. Of five reported targets, Lamine Camara and Felix Nmecha came closest.</p>
+<dl class="facts"><dt>Data</dt><dd>FBref 2024/25 Big 5 player statistics (via Kaggle): midfielders with 900+ minutes</dd><dt>Built with</dt><dd>Python, pandas, Seaborn</dd></dl>
+<div class="actions"><a class="btn" href="https://github.com/rafizrayhan/Man-United-Midfield-Analysis">Code on GitHub</a></div>
+</div></header>
+<article class="body">
+<p>For more than a decade, Manchester United's midfield has been a problem that every manager has tried to solve, and none quite has. Since the days of Paul Scholes and Michael Carrick, United have bought big names, tried new systems and promoted academy players, and still the same complaint comes back: the midfield doesn't control games.</p>
+<p>In July 2026, United added two more midfielders in the same week: <strong>Andrey Santos</strong>, the young Brazilian who had a superb loan season at Strasbourg, and <strong>Youri Tielemans</strong> from Aston Villa. They joined a group that already included Manuel Ugarte, Bruno Fernandes and Kobbie Mainoo.</p>
+<p>That's a lot of midfielders. <strong>But does this midfield cover everything a top team needs, or are there still gaps? And which of the players United were linked with would fill them?</strong></p>
+<h2>How a heatmap of percentiles works</h2>
+<p>To compare midfielders fairly, I used FBref's 2024/25 statistics and measured each player on <strong>eight things midfielders do</strong>, all per 90 minutes so that players with different playing time could be compared:</p>
+<ul>
+<li><strong>Defending:</strong> tackles, interceptions, and the two combined.</li>
+<li><strong>Scoring and creating:</strong> goals, assists and key passes (passes that lead directly to a shot).</li>
+<li><strong>Moving the ball forward:</strong> progressive passes and progressive carries, which move the ball significantly towards the opponent's goal.</li>
+</ul>
+<p>Each number is turned into a <strong>percentile</strong>: a score out of 100 showing how a player compares with others in the same position. A percentile of 90 means he did that thing more often than 90% of the comparison group. A percentile of 15 means he was in the bottom sixth.</p>
+<p>For United's current midfield, the comparison group was <strong>every midfielder in the Premier League and Ligue 1 with 900+ minutes: 117 players</strong>. Ligue 1 is included because Santos played there.</p>
+<h2>The current midfield</h2>
+<figure><img src="../../assets/img/united-midfield/current.png" alt="United&#x27;s midfielders on eight measures, as percentiles. Green is strong, red is weak." width="1600" height="738" loading="lazy"><figcaption>United&#x27;s midfielders on eight measures, as percentiles. Green is strong, red is weak.</figcaption></figure>
+<p>Reading the heatmap row by row tells a clear story.</p>
+<p><strong>Two elite ball-winners.</strong></p>
+<ul>
+<li><strong>Andrey Santos</strong> was in the 93rd percentile for tackles and, remarkably, the <strong>94th for goals</strong>. He scored 10 league goals in 2024/25, about four times the typical midfielder's rate.</li>
+<li><strong>Manuel Ugarte</strong> was in the 96th percentile for tackles and the 97th for tackles and interceptions combined. Few midfielders in either league won the ball more.</li>
+</ul>
+<p><strong>Two elite creators.</strong></p>
+<ul>
+<li><strong>Bruno Fernandes</strong> was in the <strong>100th percentile for key passes</strong>, the best of all 117 midfielders, and the 97th for both assists and progressive passes. He also scored at the 89th percentile.</li>
+<li><strong>Youri Tielemans</strong> was in the 89th percentile for key passes and assists and the 92nd for progressive passes.</li>
+</ul>
+<p><strong>And one young player struggling.</strong></p>
+<ul>
+<li><strong>Kobbie Mainoo</strong> was close to average defensively, but well below average going forward: <strong>16th percentile for goals, 14th for assists, 22nd for progressive passes</strong>. In the 2024/25 league season he didn't score or assist in more than 1,600 minutes.</li>
+</ul>
+<h2>The gap</h2>
+<p>Look at the heatmap again and a pattern appears. Santos and Ugarte are green on the left (defending) and mixed on the right. Bruno and Tielemans are green on the right (attacking) and weak on the left. <strong>No one is green on both sides.</strong></p>
+<p>United have specialists. What's missing is a <strong>box-to-box midfielder</strong>: someone who wins the ball and also contributes going forward, so that the midfield doesn't have to pick between defending and attacking. Mainoo was expected to grow into that role, but his 2024/25 numbers suggest he isn't there yet.</p>
+<p>Ugarte also shows how narrow some of these profiles are. He's elite at winning the ball, but in the bottom sixth for progressive passes and key passes. When he has the ball, he usually plays it safe. That's fine in a team with creators around him, but it means he can't be the player who links defence and attack.</p>
+<h2>The reported targets</h2>
+<p>Next, I looked at five midfielders United were linked with in 2026. Because they play in different leagues, I compared them with <strong>every midfielder in Europe's top five leagues</strong> with 900+ minutes.</p>
+<figure><img src="../../assets/img/united-midfield/targets.png" alt="Five reported targets on the same eight measures, compared with midfielders across the Big 5 leagues." width="1600" height="628" loading="lazy"><figcaption>Five reported targets on the same eight measures, compared with midfielders across the Big 5 leagues.</figcaption></figure>
+<p><strong>Lamine Camara (Monaco)</strong> had the most complete profile of the five. He was strong defensively (87th for tackles, 89th for tackles and interceptions combined) and excellent creatively (98th for assists, 90th for key passes). He's the closest thing on the list to the player United are missing.</p>
+<p><strong>Felix Nmecha (Borussia Dortmund)</strong> scored like a forward, at the 90th percentile for goals, and was strong at interceptions (85th). He's a genuine box-to-box goal threat, though less of a creator than Camara.</p>
+<p><strong>Adam Wharton (Crystal Palace)</strong> is a different kind of player. He's an excellent passer, in the 91st percentile for progressive passes and 87th for key passes, and good at reading the game (86th for interceptions). But he rarely scores (14th percentile) and rarely carries the ball forward himself (33rd). He builds play from deep rather than arriving in the box.</p>
+<p><strong>Carlos Baleba (Brighton)</strong> was excellent defensively, in the 94th percentile for interceptions and 88th for tackles and interceptions combined, but limited creatively (34th for progressive passes, 36th for key passes). He'd be another Ugarte-type ball-winner.</p>
+<p><strong>Manu Koné (Roma)</strong> was an elite ball-carrier, in the 91st percentile for progressive carries, but weak defensively (18th for tackles). A specialist, not the answer.</p>
+<h2>What it means</h2>
+<p>United's midfield is elite in attack and elite in defence, but those qualities sit in different players. That can work, but it means the team's balance depends on picking the right combination every week, and if one specialist is missing, the midfield tips one way or the other.</p>
+<p>Of the five reported targets, <strong>Camara and Nmecha are the only ones whose profiles are balanced across both sides</strong>. Camara is the more complete; Nmecha the bigger goal threat. Everyone else on the list either defends without creating, creates without scoring, or carries the ball without defending.</p>
+<p>If United are going to add another midfielder, the data suggests it should be one who can do a bit of everything, not another specialist.</p>
+<h2>Limits</h2>
+<ul>
+<li><strong>Different leagues.</strong> Comparing players across leagues with one set of percentiles is approximate. Five tackles per 90 in Ligue 1 isn't the same as five in the Premier League.</li>
+<li><strong>Eight measures</strong> can't capture a midfielder's whole game: positioning, pressing, composure and leadership don't show up here.</li>
+<li><strong>One season.</strong> A young player like Mainoo can change a lot from one year to the next.</li>
+</ul>
+</article>
+<nav class="next" aria-label="Next project"><div class="wrap"><span>Next project</span><a href="../santos-tielemans/index.html">Santos and Tielemans: complements or overlap?</a></div></nav>
+</main>
+<footer><div class="wrap">
+<span>Rafiz Rayhan · football analytics</span>
+<span><a href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a> &nbsp; <a href="https://github.com/rafizrayhan">GitHub</a> &nbsp; <a href="https://medium.com/@rafiz.hridoy">Medium</a> &nbsp; <a href="mailto:rafiz.hridoy@gmail.com">Email</a></span>
+</div></footer>
+<script src="../../assets/js/zoom.js" defer></script>
+</body>
+</html>

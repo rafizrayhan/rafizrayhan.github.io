@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1E17">
+<title>Which Premier League forwards were clinical, and which were wasteful? | Rafiz Rayhan</title>
+<meta name="claude:search" content="A football analytics portfolio: projects grouped by section, each written up as a short illustrated story with charts. Bottle green and red design with condensed headlines. Personal portfolio website.">
+<meta name="description" content="Goals against expected goals for 77 Premier League forwards in 2024/25. Most forwards scored close to what their chances deserved. A handful, including Bryan Mbeumo, Chris Wood and Rodrigo Muniz, scored well above it.">
+<meta property="og:title" content="Which Premier League forwards were clinical, and which were wasteful? | Rafiz Rayhan">
+<meta property="og:description" content="Goals against expected goals for 77 Premier League forwards in 2024/25. Most forwards scored close to what their chances deserved. A handful, including Bryan Mbeumo, Chris Wood and Rodrigo Muniz, scored well above it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafizrayhan.github.io/projects/forwards-xg-2024-25/">
+<meta property="og:image" content="https://rafizrayhan.github.io/assets/img/forwards-xg/scatter.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006A4E'/%3E%3Ccircle cx='15' cy='16' r='9' fill='%23E23B46'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><i aria-hidden="true"></i>Rafiz Rayhan</a>
+<nav aria-label="Main"><a href="../../projects/index.html" aria-current="page">Projects</a><a href="../../writing/index.html">Writing</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main id="main">
+<header class="art-head"><div class="wrap">
+<p class="crumb"><a href="../index.html#archive">Early projects</a></p>
+<h1>Which Premier League forwards were clinical, and which were wasteful?</h1>
+<p class="standfirst">Goals against expected goals for 77 Premier League forwards in 2024/25. Most forwards scored close to what their chances deserved. A handful, including Bryan Mbeumo, Chris Wood and Rodrigo Muniz, scored well above it.</p>
+<dl class="facts"><dt>Data</dt><dd>FBref Premier League 2024/25 player statistics: 77 forwards with 900+ minutes</dd><dt>Built with</dt><dd>Python, pandas, Matplotlib</dd></dl>
+<div class="actions"><a class="btn" href="https://github.com/rafizrayhan/EPL-Forwards-xG-Scatter-2024-25">Code on GitHub</a></div>
+</div></header>
+<article class="body">
+<p>Every season, some strikers seem to score from nothing while others miss chances a child would bury. Fans call the first kind "clinical" and the second "wasteful", and those labels can make or break a reputation, and a transfer fee.</p>
+<p>But judging finishing by eye is hard. A striker who scores 15 goals might have been brilliant, or he might have been given 15 easy chances. A striker who scores 5 might have been terrible, or he might have played for a team that never got him the ball in the box. <strong>So which Premier League forwards in 2024/25 genuinely scored more than their chances deserved, and which scored fewer?</strong></p>
+<h2>Measuring finishing with expected goals</h2>
+<p>The tool for this is <strong>expected goals (xG)</strong>. Every shot is given a value between 0 and 1 for how likely it was to be scored, based on thousands of similar shots: where it was taken from, the angle, whether it was a header or a volley, and so on. A tap-in might be worth 0.8. A shot from 25 yards might be worth 0.04.</p>
+<p>Add up all of a player's shots and you get the number of goals an average finisher would have scored from his chances. Compare that with how many he actually scored, and you have a simple measure of finishing.</p>
+<p>To compare players fairly, I used <strong>goals per 90 minutes and xG per 90 minutes</strong>, so that a player who played 1,000 minutes can be compared with one who played 3,000. I included every forward with <strong>900+ minutes</strong> in the 2024/25 Premier League: <strong>77 players</strong>.</p>
+<h2>The chart</h2>
+<figure><img src="../../assets/img/forwards-xg/scatter.png" alt="Goals per 90 against xG per 90 for 77 Premier League forwards. Above the line means scoring more than expected." width="1600" height="1280" loading="lazy"><figcaption>Goals per 90 against xG per 90 for 77 Premier League forwards. Above the line means scoring more than expected.</figcaption></figure>
+<p>Each dot is a forward. Across the bottom is the quality of chances he got per game (xG per 90). Up the side is how many he actually scored per game. The dashed diagonal line is where goals exactly equal xG. <strong>Above the line means scoring more than his chances were worth; below means scoring fewer.</strong></p>
+<h2>Most forwards sit close to the line</h2>
+<p>The first thing the chart shows is that <strong>most forwards finish about as well as you'd expect</strong>. 53 of the 77 were within 0.1 goals per 90 minutes of their xG. Over a season, most strikers score roughly what their chances deserve.</p>
+<p>That includes the league's best strikers. <strong>Erling Haaland scored 22 goals from 22.0 xG</strong>, almost exactly on the line. <strong>Mohamed Salah (29 goals) and Alexander Isak (23)</strong> sat a little above it. What made them the top scorers wasn't extraordinary finishing. It was getting more high-quality chances than anyone else, then taking them at a normal or slightly better rate.</p>
+<h2>The clinical five</h2>
+<p>The five forwards furthest above the line:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Player</th>
+<th>Club</th>
+<th>Goals per 90</th>
+<th>xG per 90</th>
+<th>Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bryan Mbeumo</td>
+<td>Brentford</td>
+<td>0.53</td>
+<td>0.32</td>
+<td>+0.21</td>
+</tr>
+<tr>
+<td>Marcus Rashford</td>
+<td>Manchester United</td>
+<td>0.37</td>
+<td>0.16</td>
+<td>+0.21</td>
+</tr>
+<tr>
+<td>Rodrigo Muniz</td>
+<td>Fulham</td>
+<td>0.75</td>
+<td>0.54</td>
+<td>+0.21</td>
+</tr>
+<tr>
+<td>Chris Wood</td>
+<td>Nottingham Forest</td>
+<td>0.61</td>
+<td>0.41</td>
+<td>+0.20</td>
+</tr>
+<tr>
+<td>Cody Gakpo</td>
+<td>Liverpool</td>
+<td>0.47</td>
+<td>0.33</td>
+<td>+0.14</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bryan Mbeumo</strong> stands out most, because he did it over a full season. He played more than 3,400 minutes and scored <strong>20 goals from chances worth 12.3 xG</strong>. That's one of the best finishing seasons in the league, and it helped earn him a big move to Manchester United that summer.</p>
+<p><strong>Chris Wood</strong> did something similar over almost as many minutes: 20 goals from 13.4 xG, a big part of Nottingham Forest's surprise push for Europe.</p>
+<p><strong>Rashford and Muniz</strong> need more caution. Both played under 1,000 minutes in the league, so a couple of extra goals makes a big difference to their per-90 rates. They might be good finishers, or they might simply have had a good few months.</p>
+<h2>The wasteful five</h2>
+<p>The five forwards furthest below the line:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Player</th>
+<th>Club</th>
+<th>Goals per 90</th>
+<th>xG per 90</th>
+<th>Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cameron Archer</td>
+<td>Southampton</td>
+<td>0.12</td>
+<td>0.36</td>
+<td>−0.24</td>
+</tr>
+<tr>
+<td>Eddie Nketiah</td>
+<td>Crystal Palace</td>
+<td>0.26</td>
+<td>0.50</td>
+<td>−0.24</td>
+</tr>
+<tr>
+<td>Sávio</td>
+<td>Manchester City</td>
+<td>0.05</td>
+<td>0.26</td>
+<td>−0.21</td>
+</tr>
+<tr>
+<td>Dominic Calvert-Lewin</td>
+<td>Everton</td>
+<td>0.17</td>
+<td>0.38</td>
+<td>−0.21</td>
+</tr>
+<tr>
+<td>Christopher Nkunku</td>
+<td>Chelsea</td>
+<td>0.29</td>
+<td>0.47</td>
+<td>−0.18</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Eddie Nketiah</strong> and <strong>Cameron Archer</strong> were furthest below their chances. Nketiah's case is interesting: his xG per 90 of 0.50 was among the highest in the league, meaning he was getting into excellent positions. He just wasn't scoring from them, with only 3 goals from chances worth 5.8.</p>
+<p><strong>Sávio</strong> is a slightly different case. He's a winger more than a striker, and took fewer shots, but scored only once from chances worth 5.0. <strong>Dominic Calvert-Lewin</strong> had a similar season at Everton: 3 goals from 6.7 xG.</p>
+<h2>Does it last?</h2>
+<p>Here's the important question for any club or fantasy manager: <strong>will the clinical stay clinical, and the wasteful stay wasteful?</strong></p>
+<p>Mostly, no. My later research on <a href="../metric-reliability/index.html">how long stats take to become reliable</a> found that finishing (goals minus xG) is the least reliable attacking stat of all: it never settles, even over several seasons. And my <a href="../next-season-goals/index.html">next-season goals project</a> found that players who beat their xG one season usually come back towards it the next.</p>
+<p>So the honest reading of this chart is:</p>
+<ul>
+<li>Getting good chances (being far to the right on the chart) is a real, repeatable skill.</li>
+<li>Scoring more or fewer than those chances deserve (being far above or below the line) is mostly a one-season story.</li>
+</ul>
+<p>Nketiah, getting into great positions, is probably a better bet for next season than his goal tally suggests. Some of the clinical five may come back down to earth.</p>
+<h2>Limits</h2>
+<ul>
+<li><strong>One season</strong> is a small sample for finishing.</li>
+<li><strong>Per 90 rates</strong> can be extreme for players near the 900-minute cut-off.</li>
+<li><strong>Penalties are included</strong> in both goals and xG, which slightly favours penalty takers like Mbeumo.</li>
+<li><strong>One xG model</strong>, FBref's (from Opta).</li>
+</ul>
+</article>
+<nav class="next" aria-label="Next project"><div class="wrap"><span>Next project</span><a href="../points-regression/index.html">What really predicts a team&#x27;s points?</a></div></nav>
+</main>
+<footer><div class="wrap">
+<span>Rafiz Rayhan · football analytics</span>
+<span><a href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a> &nbsp; <a href="https://github.com/rafizrayhan">GitHub</a> &nbsp; <a href="https://medium.com/@rafiz.hridoy">Medium</a> &nbsp; <a href="mailto:rafiz.hridoy@gmail.com">Email</a></span>
+</div></footer>
+<script src="../../assets/js/zoom.js" defer></script>
+</body>
+</html>

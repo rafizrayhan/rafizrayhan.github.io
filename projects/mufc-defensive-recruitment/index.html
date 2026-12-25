@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1E17">
+<title>Who could fix Man United&#x27;s defence without breaking the bank? | Rafiz Rayhan</title>
+<meta name="claude:search" content="A football analytics portfolio: projects grouped by section, each written up as a short illustrated story with charts. Bottle green and red design with condensed headlines. Personal portfolio website.">
+<meta name="description" content="Once United&#x27;s style of play is allowed for, their real defensive gaps are full-backs who create and centre-backs who pass long and win headers. Two of the best fits play in the Eredivisie and cost around €14m each.">
+<meta property="og:title" content="Who could fix Man United&#x27;s defence without breaking the bank? | Rafiz Rayhan">
+<meta property="og:description" content="Once United&#x27;s style of play is allowed for, their real defensive gaps are full-backs who create and centre-backs who pass long and win headers. Two of the best fits play in the Eredivisie and cost around €14m each.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafizrayhan.github.io/projects/mufc-defensive-recruitment/">
+<meta property="og:image" content="https://rafizrayhan.github.io/assets/img/mufc-defence/fit_vs_value.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006A4E'/%3E%3Ccircle cx='15' cy='16' r='9' fill='%23E23B46'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><i aria-hidden="true"></i>Rafiz Rayhan</a>
+<nav aria-label="Main"><a href="../../projects/index.html" aria-current="page">Projects</a><a href="../../writing/index.html">Writing</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main id="main">
+<header class="art-head"><div class="wrap">
+<p class="crumb"><a href="../index.html#recruitment">Recruitment and scouting</a></p>
+<h1>Who could fix Man United&#x27;s defence without breaking the bank?</h1>
+<p class="standfirst">Once United&#x27;s style of play is allowed for, their real defensive gaps are full-backs who create and centre-backs who pass long and win headers. Two of the best fits play in the Eredivisie and cost around €14m each.</p>
+<dl class="facts"><dt>Data</dt><dd>Premier League 2025/26 match data (FPL-Core-Insights), Wyscout 2025/26 exports for the Eredivisie and Belgian Pro League, Transfermarkt values and reported contracts</dd><dt>Built with</dt><dd>Python</dd></dl>
+<div class="actions"><a class="btn" href="https://github.com/rafizrayhan/mufc-defensive-recruitment">Code on GitHub</a></div>
+</div></header>
+<article class="body">
+<p>Every transfer window, the same question comes up at Manchester United: who do we need in defence? And usually, the answer that dominates the conversation is a famous name. A Champions League centre-back. A full-back from a title-winning side. Someone with a big reputation and an even bigger price tag.</p>
+<p>I wanted to start from the other end. Instead of asking "who's the best defender we could buy?", I asked three questions in order:</p>
+<ol>
+<li><strong>Where is United's defence actually weakest?</strong></li>
+<li><strong>Whose contracts are running out, so the need is urgent?</strong></li>
+<li><strong>Who could fill those exact gaps, at a sensible price?</strong></li>
+</ol>
+<p>That's closer to how a modern recruitment department works. You don't shop for the best player. You shop for the player who fixes your specific problem, at a price that leaves money for the next problem.</p>
+<h2>Step one: find the real gaps</h2>
+<p>The obvious way to find a defence's weaknesses is to compare its defenders' numbers with everyone else's: tackles, interceptions, clearances, blocks. But raw defensive numbers can be very misleading.</p>
+<p>Here's why. A team that has the ball a lot spends less time defending. Its defenders make fewer tackles and clearances, not because they're worse at defending, but because they have fewer chances to do it. A centre-back at a team with 60% possession will always look less busy than one at a team with 40%.</p>
+<p>So before comparing anyone, I <strong>adjusted every defender's numbers for how much of the ball his team had</strong> in each match. This is a standard method in football analytics: it boosts the numbers of defenders in possession-heavy teams and trims those in teams that sit deep, so that everyone is compared on a level field.</p>
+<p>Then I compared United's defenders with every Premier League defender who played 900+ minutes in 2025/26: 68 centre-backs and 60 full-backs. Any area where United's defenders, weighted by their minutes, were below average counted as a gap.</p>
+<figure><img src="../../assets/img/mufc-defence/united_fb.png" alt="United&#x27;s full-backs in 2025/26, compared with every Premier League full-back." width="1600" height="1419" loading="lazy"><figcaption>United&#x27;s full-backs in 2025/26, compared with every Premier League full-back.</figcaption></figure>
+<p>The adjustment changed the story completely.</p>
+<p><strong>Before it, United's centre-backs looked weak at clearing and blocking</strong>, around the 37th and 39th percentiles. <strong>After it, they were fine</strong>, at the 54th and 55th. United had more of the ball than most teams, so their centre-backs simply faced fewer situations. Buying a big, old-fashioned blocker would have fixed a problem that didn't exist.</p>
+<p>The real gaps were elsewhere:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>United's gaps (squad percentile, where 50 is average)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Centre-backs</strong></td>
+<td>Accurate long passes (46), headers won (48)</td>
+</tr>
+<tr>
+<td><strong>Full-backs</strong></td>
+<td>Passes into the final third (38), crosses (41), dribbles (42), expected assists (43), ground duels won (44), chances created (47)</td>
+</tr>
+</tbody>
+</table></div>
+<p>At centre-back, United needed defenders who could <strong>start attacks with long passes and win more headers</strong>. At full-back, the problem was bigger: United's full-backs were below average at almost <strong>every part of attacking play</strong>. In a modern team, full-backs are often a major source of chances. United's weren't.</p>
+<h2>Step two: check the contracts</h2>
+<p>Contracts add urgency. A gap is more pressing if the players currently covering it might leave soon.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Player</th>
+<th>Position</th>
+<th>Contract ends</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Luke Shaw</td>
+<td>Left-back</td>
+<td>2027</td>
+</tr>
+<tr>
+<td>Harry Maguire</td>
+<td>Centre-back</td>
+<td>2027 (with a one-year option)</td>
+</tr>
+<tr>
+<td>Lisandro Martínez</td>
+<td>Centre-back</td>
+<td>2027 (with a one-year option)</td>
+</tr>
+<tr>
+<td>Harry Amass</td>
+<td>Left-back</td>
+<td>2027</td>
+</tr>
+<tr>
+<td>Diogo Dalot</td>
+<td>Right-back</td>
+<td>2028 (with a one-year option)</td>
+</tr>
+<tr>
+<td>Noussair Mazraoui</td>
+<td>Right-back</td>
+<td>2028 (with a one-year option)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both senior left-backs and two of the three main centre-backs are on deals ending in 2027. That makes <strong>left-back and centre-back the priorities for summer 2027</strong>.</p>
+<h2>Step three: scout three leagues</h2>
+<p>Next, I looked at every defender with 900+ minutes in the <strong>Premier League, the Dutch Eredivisie and the Belgian Pro League</strong>. The two smaller leagues alone added 342 defenders. I kept those who would be 28 or under by August 2027, so that any signing would have years of value left.</p>
+<p>Comparing players across leagues needs care. A great defender in the Netherlands isn't automatically a great defender in England, because the standard is lower. So I discounted the Dutch and Belgian players' numbers using Opta's league power rankings: roughly, a 90th-percentile Eredivisie defender counts as a 79th-percentile Premier League one.</p>
+<p>Each defender then got a <strong>fit score</strong> for how well he covers United's specific gaps, with those gap areas counting double.</p>
+<figure><img src="../../assets/img/mufc-defence/fit_vs_value.png" alt="Each defender&#x27;s fit for United&#x27;s gaps against his market value." width="1600" height="573" loading="lazy"><figcaption>Each defender&#x27;s fit for United&#x27;s gaps against his market value.</figcaption></figure>
+<p>The chart above shows each defender's fit for United against his market value. The best signings sit top left: a high fit at a low price.</p>
+<p><strong>The value sits outside the Premier League.</strong> Jordan Bos at Feyenoord and Ryan Flamingo at PSV, both valued at around €14m, match or beat Premier League options costing €35m to €45m on United's gaps. That's not because Dutch defenders are secretly better. It's because Premier League clubs pay a big premium for players who have already proved themselves in England, and clubs in selling leagues like the Eredivisie price their players to sell.</p>
+<h2>The realistic shortlist</h2>
+<p>A shortlist is only useful if the club can actually sign the players on it. So I added three practical rules: a value of <strong>up to €40m</strong>, <strong>no players at direct rivals</strong> (Arsenal, Chelsea, Liverpool, Manchester City and Tottenham), and <strong>no players on loan</strong>.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Position</th>
+<th>Player</th>
+<th>Club</th>
+<th>Age in Aug 2027</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Left-back</td>
+<td>Lewis Hall</td>
+<td>Newcastle</td>
+<td>22</td>
+<td>€40m</td>
+</tr>
+<tr>
+<td>Left-back</td>
+<td>Jordan Bos</td>
+<td>Feyenoord</td>
+<td>24</td>
+<td>€14m</td>
+</tr>
+<tr>
+<td>Left-back</td>
+<td>Neco Williams</td>
+<td>Nottingham Forest</td>
+<td>26</td>
+<td>€28m</td>
+</tr>
+<tr>
+<td>Left-back</td>
+<td>Mauro Júnior</td>
+<td>PSV</td>
+<td>28</td>
+<td>€7m</td>
+</tr>
+<tr>
+<td>Centre-back</td>
+<td>Ryan Flamingo</td>
+<td>PSV</td>
+<td>24</td>
+<td>€14m</td>
+</tr>
+<tr>
+<td>Centre-back</td>
+<td>Sven Botman</td>
+<td>Newcastle</td>
+<td>27</td>
+<td>€35m</td>
+</tr>
+<tr>
+<td>Centre-back</td>
+<td>Matte Smets</td>
+<td>Genk</td>
+<td>23</td>
+<td>€10m</td>
+</tr>
+<tr>
+<td>Right-back</td>
+<td>Bart van Rooij</td>
+<td>Twente</td>
+<td>26</td>
+<td>€9m</td>
+</tr>
+<tr>
+<td>Right-back</td>
+<td>Sergiño Dest</td>
+<td>PSV</td>
+<td>26</td>
+<td>€22m</td>
+</tr>
+</tbody>
+</table></div>
+<p>Without the price and rival rules, a few bigger names appear, such as Pedro Porro at Tottenham and Malick Thiaw at Newcastle. They fit well, but they'd cost more or come from clubs unlikely to sell to United.</p>
+<p>One more finding stood out: <strong>right-back is the thinnest market</strong>. Only four right-backs in the three leagues who were young enough cleared the minimum bar on United's gaps. The attacking right-back United need is genuinely scarce, which is worth knowing before a window starts.</p>
+<h2>Step four: try to break it</h2>
+<p>Any shortlist depends on the choices behind it. How far below average does a number have to be to count as a gap? How much more should the gaps count than everything else? How hard should the Dutch and Belgian numbers be discounted? Change those choices and the list might change.</p>
+<p>So I tried to break it. I rebuilt the shortlist <strong>135 times</strong>, using every combination of different settings for those questions, and counted how often each player made the list.</p>
+<figure><img src="../../assets/img/mufc-defence/robustness.png" alt="How often each player made the shortlist across 135 different versions of the analysis." width="1600" height="847" loading="lazy"><figcaption>How often each player made the shortlist across 135 different versions of the analysis.</figcaption></figure>
+<p><strong>Lewis Hall, Jordan Bos, Neco Williams and Ryan Flamingo made the shortlist in all 135 versions</strong>, and Sven Botman in 87%. Whatever reasonable choices you make, they come out as good fits. Those are the safest recommendations.</p>
+<p>Others, like Mauro Júnior and Bart van Rooij, made it in only about half the versions. They're worth watching, but the case for them depends more on how you set the analysis up.</p>
+<p>The test also showed which choices matter most. Setting a stricter minimum on every gap, or discounting the smaller leagues more harshly, changed the list the most. How much extra weight the gaps get mattered less.</p>
+<h2>What it means</h2>
+<p>United don't need the most famous defenders available. They need <strong>full-backs who create</strong> and <strong>centre-backs who build play and win headers</strong>, and they need them at left-back and centre-back most urgently.</p>
+<p>The best value for that is in the Netherlands. A combination like Jordan Bos and Ryan Flamingo would cost about €28m together and cover United's biggest gaps as well as Premier League options costing well over twice as much. If United want a Premier League-proven option, Lewis Hall is the strongest fit of all, though at the top of the budget.</p>
+<p>None of that replaces scouting. A data shortlist can't tell you how a player handles a hostile away ground, whether he wants to move, or how he'd fit in the dressing room. What it can do is make sure the scouts are watching the right players, for the right reasons.</p>
+<h2>Limits</h2>
+<ul>
+<li><strong>Three leagues only.</strong> La Liga, Serie A, the Bundesliga and Ligue 1 aren't included, because no free source had them with the stats United's gaps need.</li>
+<li><strong>Different data providers.</strong> The Premier League and the other two leagues come from different sources, so only stats both count the same way are used.</li>
+<li><strong>League discounts are an assumption.</strong> They're based on Opta's league power rankings, and the 135-version test shows how much they matter.</li>
+<li><strong>One season.</strong> Even after adjustment, numbers partly reflect each player's team and system.</li>
+<li><strong>Values and contracts change.</strong> They come from Transfermarkt and public reports as of autumn 2026. Market values are estimates, not transfer fees.</li>
+</ul>
+</article>
+<nav class="next" aria-label="Next project"><div class="wrap"><span>Next project</span><a href="../mufc-striker-recruitment/index.html">Who should Man United buy up front?</a></div></nav>
+</main>
+<footer><div class="wrap">
+<span>Rafiz Rayhan · football analytics</span>
+<span><a href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a> &nbsp; <a href="https://github.com/rafizrayhan">GitHub</a> &nbsp; <a href="https://medium.com/@rafiz.hridoy">Medium</a> &nbsp; <a href="mailto:rafiz.hridoy@gmail.com">Email</a></span>
+</div></footer>
+<script src="../../assets/js/zoom.js" defer></script>
+</body>
+</html>

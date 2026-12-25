@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1E17">
+<title>Who created the most in 2015/16? | Rafiz Rayhan</title>
+<meta name="claude:search" content="A football analytics portfolio: projects grouped by section, each written up as a short illustrated story with charts. Bottle green and red design with condensed headlines. Personal portfolio website.">
+<meta name="description" content="Mesut Özil, Neymar, Marek Hamšík and Ángel Di María led their leagues for chances created, each in a different way. Per minute played, Di María created more than anyone in Europe&#x27;s big four leagues.">
+<meta property="og:title" content="Who created the most in 2015/16? | Rafiz Rayhan">
+<meta property="og:description" content="Mesut Özil, Neymar, Marek Hamšík and Ángel Di María led their leagues for chances created, each in a different way. Per minute played, Di María created more than anyone in Europe&#x27;s big four leagues.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafizrayhan.github.io/projects/creators-2015-16/">
+<meta property="og:image" content="https://rafizrayhan.github.io/assets/img/creators/maps.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006A4E'/%3E%3Ccircle cx='15' cy='16' r='9' fill='%23E23B46'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><i aria-hidden="true"></i>Rafiz Rayhan</a>
+<nav aria-label="Main"><a href="../../projects/index.html" aria-current="page">Projects</a><a href="../../writing/index.html">Writing</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main id="main">
+<header class="art-head"><div class="wrap">
+<p class="crumb"><a href="../index.html#stories">Football stories</a></p>
+<h1>Who created the most in 2015/16?</h1>
+<p class="standfirst">Mesut Özil, Neymar, Marek Hamšík and Ángel Di María led their leagues for chances created, each in a different way. Per minute played, Di María created more than anyone in Europe&#x27;s big four leagues.</p>
+<dl class="facts"><dt>Data</dt><dd>StatsBomb open data: every league match of 2015/16 in the Premier League, La Liga, Serie A and Ligue 1</dd><dt>Built with</dt><dd>Python</dd></dl>
+<div class="actions"><a class="btn" href="https://github.com/rafizrayhan/statsbomb-creators-2015-16">Code on GitHub</a></div>
+</div></header>
+<article class="body">
+<p>Goals get the headlines, but someone has to make the chances. Every great striker has a creator behind him: the player who finds the pass through a crowded defence, whips in the cross, or slides the ball into the one patch of space that matters.</p>
+<p>Creators are also harder to judge than strikers. A striker's job ends with a number: goals. A creator's job ends with someone else's shot, and whether that shot goes in has as much to do with the finisher as with the pass. A brilliant pass to a poor finisher earns nothing. A simple square ball to a great one earns an assist.</p>
+<p>So I wanted to look at creators properly. I took the player who created the best chances in each of Europe's top four leagues in 2015/16 and asked: <strong>how did each of them create, who created the most per minute, and how much did their teammates' finishing shape their assist totals?</strong></p>
+<h2>Measuring creation fairly</h2>
+<p>The key measure is <strong>expected assists (xA)</strong>. Every shot has an expected goals (xG) value: the chance that a shot like it, from that spot and in that situation, goes in. Expected assists gives that same value to the player whose pass set the shot up. A pass that sets up a tap-in from two yards earns close to 1 xA. A pass that leads to a speculative shot from 30 yards earns close to 0.</p>
+<p>The beauty of xA is that it doesn't care what the shooter did. It measures the quality of the chance the passer created, whether the shot went in or flew into the stand.</p>
+<p>Using StatsBomb's free event data for all four leagues, the top creator in each was:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>League</th>
+<th>Creator</th>
+<th>Assists</th>
+<th>Chances created</th>
+<th>xA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Premier League</td>
+<td>Mesut Özil (Arsenal)</td>
+<td>19</td>
+<td>142</td>
+<td>13.8</td>
+</tr>
+<tr>
+<td>La Liga</td>
+<td>Neymar (Barcelona)</td>
+<td>12</td>
+<td>94</td>
+<td>13.7</td>
+</tr>
+<tr>
+<td>Serie A</td>
+<td>Marek Hamšík (Napoli)</td>
+<td>11</td>
+<td>92</td>
+<td>8.8</td>
+</tr>
+<tr>
+<td>Ligue 1</td>
+<td>Ángel Di María (PSG)</td>
+<td>17</td>
+<td>90</td>
+<td>12.0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Serie A was close: Hamšík just edged his Napoli teammate Lorenzo Insigne.</p>
+<p>This was the season <strong>Özil came within one assist of Thierry Henry's Premier League record of 20</strong>. Neymar was part of Barcelona's front three with Messi and Suárez. Hamšík was the heartbeat of the Napoli side that fed Higuaín's record-breaking season. And Di María was in his first season in Paris after a difficult year at Manchester United.</p>
+<h2>Four different ways to create</h2>
+<figure class="narrow portrait"><img src="../../assets/img/creators/maps.png" alt="Where each creator&#x27;s chances came from. Each line is a pass that led to a shot." width="1000" height="1409" loading="lazy"><figcaption>Where each creator&#x27;s chances came from. Each line is a pass that led to a shot.</figcaption></figure>
+<p>Mapping every pass that led to a shot shows four very different creators.</p>
+<p><strong>Özil created the most chances: 142</strong>, far more than anyone else. About <strong>a third of his expected assists came from set pieces</strong>, mostly corners and free kicks. In open play, he drifted across the whole width of the pitch, finding pockets of space between the lines and playing passes into the box from almost anywhere.</p>
+<p><strong>Neymar's chances came from close range</strong>, in and around the penalty area. He did his creating in the most dangerous parts of the pitch, often after beating a defender, so the chances he set up were very high quality. That gave him the <strong>highest open-play expected assists of anyone in the four leagues (12.8)</strong>.</p>
+<p><strong>Hamšík created from deeper</strong>, mostly from the left half-space, the channel between the left winger and the centre. He was a midfielder who played forward passes into the attack, rather than a forward who set up teammates near goal.</p>
+<p><strong>Di María played many diagonal passes from the right into the box</strong>: the classic winger's ball, curled in towards the far post with his left foot.</p>
+<h2>Di María created the most per minute</h2>
+<p>Season totals hide one thing. Di María played fewer minutes than the other three: 2,081, about two-thirds of a full season. So a fairer comparison is per 90 minutes.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Per 90 minutes</th>
+<th>xA</th>
+<th>Assists</th>
+<th>xA rank</th>
+<th>Assists rank</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Di María</td>
+<td>0.52</td>
+<td>0.74</td>
+<td>1st</td>
+<td>1st</td>
+</tr>
+<tr>
+<td>Özil</td>
+<td>0.40</td>
+<td>0.55</td>
+<td>4th</td>
+<td>4th</td>
+</tr>
+<tr>
+<td>Neymar</td>
+<td>0.39</td>
+<td>0.34</td>
+<td>5th</td>
+<td>28th</td>
+</tr>
+<tr>
+<td>Messi (for context)</td>
+<td>0.37</td>
+<td>0.48</td>
+<td>7th</td>
+<td>7th</td>
+</tr>
+<tr>
+<td>Hamšík</td>
+<td>0.24</td>
+<td>0.30</td>
+<td>46th</td>
+<td>40th</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Ranks among 1,286 players in the four leagues with 900+ minutes and at least one chance created.</em></p>
+<p><strong>Di María ranked 1st for both expected assists per 90 minutes and assists per 90.</strong> When he was on the pitch, nobody in Europe's top four leagues created more. Özil was 4th, Neymar 5th, and Messi, for context, 7th.</p>
+<p>Hamšík's numbers per 90 were much lower. That reflects his role: he was a midfielder who did a lot more than create chances.</p>
+<h2>Assists depend on the finisher</h2>
+<figure><img src="../../assets/img/creators/baseline.png" alt="Assists against expected assists for every player with 900+ minutes." width="1600" height="1440" loading="lazy"><figcaption>Assists against expected assists for every player with 900+ minutes.</figcaption></figure>
+<p>This is where the difference between assists and expected assists really matters. A pass can be perfect and still not become an assist if the shot is missed.</p>
+<ul>
+<li><strong>Özil had 5.2 more assists than his chances were worth.</strong></li>
+<li><strong>Di María had 5.0 more.</strong></li>
+<li><strong>Neymar had 1.7 fewer.</strong> He ranked 5th for expected assists per 90, but only <strong>28th for actual assists</strong>.</li>
+</ul>
+<p>Does that mean Özil and Di María were better creators than Neymar? Not really. It mostly means their teammates finished their chances better. Özil was feeding Olivier Giroud and Alexis Sánchez; Di María was feeding Zlatan Ibrahimović in one of the great finishing seasons. Neymar's chances, high quality as they were, happened to be missed more often.</p>
+<p><strong>Expected assists measure the passer. Assists also measure the finisher.</strong> Over one season, the gap between the two mostly reflects the people on the end of the passes, plus a bit of luck. It isn't a stable measure of the creator himself.</p>
+<h2>What it means</h2>
+<p>When you judge a creator, look at the chances he makes, not just the assists. Neymar was one of the best creators in Europe that season, even though his assist count didn't show it. Di María, on a per-minute basis, was the best of all.</p>
+<p>And the four of them show that there's no single way to create. You can do it from set pieces and pockets of space like Özil, by dribbling into the box like Neymar, from deep like Hamšík, or with crosses from the wing like Di María. What they share is the end result: putting teammates in positions to score.</p>
+<h2>Limits</h2>
+<ul>
+<li><strong>StatsBomb's definitions.</strong> An assist here is a pass directly followed by a goal, which can differ from official counts.</li>
+<li><strong>One season.</strong></li>
+<li><strong>xA only counts passes that led to shots.</strong> A great pass that nobody reached, or that a teammate failed to shoot from, doesn't count.</li>
+<li><strong>Missing matches.</strong> The Ligue 1 data is missing three matches, so Di María's totals are slightly lower than his full-season figures.</li>
+</ul>
+</article>
+<nav class="next" aria-label="Next project"><div class="wrap"><span>Next project</span><a href="../age-profile/index.html">Does age matter in football?</a></div></nav>
+</main>
+<footer><div class="wrap">
+<span>Rafiz Rayhan · football analytics</span>
+<span><a href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a> &nbsp; <a href="https://github.com/rafizrayhan">GitHub</a> &nbsp; <a href="https://medium.com/@rafiz.hridoy">Medium</a> &nbsp; <a href="mailto:rafiz.hridoy@gmail.com">Email</a></span>
+</div></footer>
+<script src="../../assets/js/zoom.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1E17">
+<title>Is Bangladesh football really getting worse? | Rafiz Rayhan</title>
+<meta name="claude:search" content="A football analytics portfolio: projects grouped by section, each written up as a short illustrated story with charts. Bottle green and red design with condensed headlines. Personal portfolio website.">
+<meta name="description" content="Not in a straight line. Bangladesh rose to become South Asia&#x27;s second-best team for 15 years, fell sharply in the late 2010s, and have since won back much of the lost ground.">
+<meta property="og:title" content="Is Bangladesh football really getting worse? | Rafiz Rayhan">
+<meta property="og:description" content="Not in a straight line. Bangladesh rose to become South Asia&#x27;s second-best team for 15 years, fell sharply in the late 2010s, and have since won back much of the lost ground.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafizrayhan.github.io/projects/bangladesh-football/">
+<meta property="og:image" content="https://rafizrayhan.github.io/assets/img/thumbs/bangladesh-football.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006A4E'/%3E%3Ccircle cx='15' cy='16' r='9' fill='%23E23B46'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><i aria-hidden="true"></i>Rafiz Rayhan</a>
+<nav aria-label="Main"><a href="../../projects/index.html" aria-current="page">Projects</a><a href="../../writing/index.html">Writing</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main id="main">
+<header class="art-head"><div class="wrap">
+<p class="crumb"><a href="../index.html#bangladesh">Bangladesh football</a></p>
+<h1>Is Bangladesh football really getting worse?</h1>
+<p class="standfirst">Not in a straight line. Bangladesh rose to become South Asia&#x27;s second-best team for 15 years, fell sharply in the late 2010s, and have since won back much of the lost ground.</p>
+<dl class="facts"><dt>Data</dt><dd>Every full international since 1973 (international results dataset, checked against RSSSF, 11v11 and news reports)</dd><dt>Built with</dt><dd>Python, own Elo ratings, HTML, CSS, JavaScript</dd></dl>
+<div class="actions"><a class="btn" href="https://rafizrayhan.github.io/bangladesh-football/">Open the dashboard</a><a class="btn ghost" href="https://github.com/rafizrayhan/bangladesh-football">Code on GitHub</a></div>
+</div></header>
+<article class="body">
+<p>Ask Bangladesh fans about the national team and many will tell you it used to be better. They'll talk about the packed stadiums of the 1980s and 1990s, the Dhaka derbies between Abahani and Mohammedan that stopped the city, and the night in January 2003 when Bangladesh beat the Maldives on penalties to win the SAFF Cup in front of their own fans. Then they'll point to the present, and shake their heads.</p>
+<p>After the 0-1 defeat to Pakistan in the semi-final of the 2026 SAFF Championship, at home in Dhaka, that feeling is stronger than ever. But is it true? Has Bangladesh football really been in decline, or does it just feel that way?</p>
+<p>Results alone can't answer that. A 1-1 draw with India means something very different from a 1-1 draw with Bhutan. A defeat to Australia isn't the same as a defeat to Nepal. To judge five decades fairly, you need to know how strong every opponent was. So I rated every match Bangladesh have played since their first, a 2-2 draw with Thailand in Kuala Lumpur in July 1973: <strong>322 matches, 87 wins, 66 draws and 169 defeats</strong>.</p>
+<h2>A fairer way to rate a team</h2>
+<p>The ratings use the <strong>Elo method</strong>, the same idea used to rank chess players. Every team has a rating. Before each match, the gap between the two ratings gives each side an expected result. Do better than expected and your rating goes up. Do worse and it goes down. Beating a strong team earns more than beating a weak one, and losing to a weak team costs more than losing to a strong one. Big wins count a little more than narrow ones, home teams get a head start, and World Cup matches count more than friendlies.</p>
+<p>The beauty of Elo is that it only needs results, which is all the data that exists for most of Bangladesh's history. There are no public records of shots, passes or chances for these matches.</p>
+<p>To get fair starting points for everyone, I rated <strong>every international played since 1872</strong>, not just Bangladesh's. Then I checked the ratings against the published World Football Elo Ratings for South Asia's eight teams from 1973 to 2023. They agree closely, with a correlation of 0.97, and both put Bangladesh third in South Asia at the end of 2023.</p>
+<p>I also checked the match list itself. The open dataset I started from was missing some games, so I compared it year by year with two other football archives and added a match only when two independent sources agreed on the date, the opponent and the score. That added nine Bangladesh matches, including the three games at the 2026 SAFF Championship.</p>
+<h2>Rise, fall and recovery</h2>
+<figure><img src="../../assets/img/bangladesh/elo_history.png" alt="Bangladesh&#x27;s Elo rating after every match since 1973." width="1690" height="728" loading="lazy"><figcaption>Bangladesh&#x27;s Elo rating after every match since 1973.</figcaption></figure>
+<p>The rating tells a clear story in three parts.</p>
+<p><strong>1. The rise.</strong> Bangladesh started low, as most new football nations do, and jumped up in the mid-1980s. They reached their <strong>highest rating, 1,070, in October 1989</strong>. They stayed close to that level for much of the 1990s and early 2000s. This was the era of the South Asian Games gold in 1999 and the SAFF Cup title in 2003, plus finals in 1999 and 2005.</p>
+<p><strong>2. The fall.</strong> After 2006 the rating slipped, slowly at first. In the mid-2010s it dropped sharply, to its <strong>lowest point, 811, in September 2018</strong>. That same year, Bangladesh fell to 197th in the FIFA ranking, their lowest ever.</p>
+<p><strong>3. The recovery.</strong> Since then it has climbed back steadily, to <strong>942 after the 2026 SAFF Championship</strong>. That's well above the low of 2018, though still well below the peak.</p>
+<p>So "getting worse" was true for one period, roughly 2006 to 2018. It isn't the story of the last eight years.</p>
+<h2>Decade by decade</h2>
+<p>Another way to see this is to compare the points Bangladesh actually won in each decade with the points the ratings expected them to win, counting a win as 1 point and a draw as half.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Decade</th>
+<th>Matches</th>
+<th>Points won</th>
+<th>Points expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1970s</td>
+<td>23</td>
+<td>5.0</td>
+<td>3.6</td>
+</tr>
+<tr>
+<td>1980s</td>
+<td>57</td>
+<td>19.5</td>
+<td>16.8</td>
+</tr>
+<tr>
+<td>1990s</td>
+<td>50</td>
+<td>20.5</td>
+<td>20.2</td>
+</tr>
+<tr>
+<td>2000s</td>
+<td>60</td>
+<td>24.0</td>
+<td>26.9</td>
+</tr>
+<tr>
+<td>2010s</td>
+<td>65</td>
+<td>25.5</td>
+<td>27.1</td>
+</tr>
+<tr>
+<td>2020s</td>
+<td>67</td>
+<td>25.5</td>
+<td>23.7</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 1980s and the 2020s are the decades where Bangladesh did better than expected. The 2000s and 2010s are where they fell short. Across all 322 matches, Bangladesh won <strong>120 points against 118.4 expected</strong>: almost exactly what their strength predicted, over more than 50 years.</p>
+<h2>Where Bangladesh stand in South Asia</h2>
+<figure><img src="../../assets/img/bangladesh/south_asia_rank.png" alt="Where Bangladesh ranked among South Asia&#x27;s eight teams at the end of each year." width="1690" height="598" loading="lazy"><figcaption>Where Bangladesh ranked among South Asia&#x27;s eight teams at the end of each year.</figcaption></figure>
+<p>For Bangladesh fans, the comparison that matters most is with the neighbours. Comparing ratings shows how Bangladesh did against South Asia over time, not just in head-to-head games.</p>
+<ul>
+<li>Through the 1980s they were <strong>third</strong>, behind India and Pakistan.</li>
+<li>Then, <strong>for 15 years from 1992 to 2006, they were the second-best team in South Asia</strong>, behind only India.</li>
+<li>From 2007 they slipped, and for most years from 2016 to 2022 they were <strong>sixth of eight</strong>, below the Maldives, Nepal and Afghanistan as well.</li>
+<li>Since 2023 they've been back in <strong>third or fourth</strong>.</li>
+</ul>
+<p>That fall to sixth is probably where the feeling of decline comes from. For a generation of fans who grew up with Bangladesh as South Asia's second force, watching the team lose to sides it used to beat was a shock.</p>
+<h2>Against weaker, similar and stronger teams</h2>
+<p>Splitting matches by the opponent's strength shows where Bangladesh's results come from.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Opponent</th>
+<th>Matches</th>
+<th>Won</th>
+<th>Drawn</th>
+<th>Lost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weaker</td>
+<td>79</td>
+<td>48</td>
+<td>19</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Similar</td>
+<td>52</td>
+<td>17</td>
+<td>12</td>
+<td>23</td>
+</tr>
+<tr>
+<td>Stronger</td>
+<td>191</td>
+<td>22</td>
+<td>35</td>
+<td>134</td>
+</tr>
+</tbody>
+</table></div>
+<p>Most of Bangladesh's matches, 191 of 322, have been against stronger teams, and most of those have been lost. That's the reality of being a lower-ranked side in Asia: World Cup and Asian Cup qualifiers mean playing teams like Australia, Lebanon and Palestine. Against teams of similar strength, Bangladesh have lost a few more than they've won.</p>
+<h2>The best nights and the worst</h2>
+<p>The ratings also pick out the biggest surprises, the results the pre-match chances said were least likely.</p>
+<p>The <strong>biggest upset wins</strong> include:</p>
+<ul>
+<li><strong>Singapore 0-1 Bangladesh</strong> (August 1973, away), a 5% chance before kick-off, in only their seventh international.</li>
+<li><strong>Bangladesh 2-1 Malaysia</strong> at the 1982 Asian Games in New Delhi.</li>
+<li><strong>Pakistan 1-3 Bangladesh</strong> in Peshawar in 1985.</li>
+<li><strong>Bangladesh 2-1 Tajikistan</strong> at the 2010 AFC Challenge Cup.</li>
+<li><strong>Myanmar 1-2 Bangladesh</strong> in Yangon in 1995, the final of the Burma Tournament and the first trophy Bangladesh won abroad.</li>
+</ul>
+<p>More recently, <strong>Bangladesh 1-0 India</strong> in an Asian Cup qualifier in November 2025 was a win the ratings gave only about a 25% chance.</p>
+<p>The <strong>biggest shock defeats</strong> include a 0-1 home loss to Nepal at the 1993 South Asian Games, when Bangladesh had an 80% chance of winning, and a 0-1 home defeat to Sri Lanka in a 2018 friendly, at the very bottom of the slump.</p>
+<h2>Unlucky, or just weaker?</h2>
+<p>After a night like the Pakistan semi-final, it's easy to feel Bangladesh are simply unlucky. Before that match, the ratings saw the two teams as almost exactly even: Bangladesh had about a 49% chance of winning in normal time at home. A single goal decided it.</p>
+<p>The fairest place to test the "unlucky" feeling is close matches. Games decided by one goal are where luck matters most: a deflection, a missed chance, a late goal.</p>
+<p>Bangladesh have won 48 one-goal matches and lost 59, so they've won 45% of them. Going by each match's pre-match chances, a team of their strength would have won about 41%. <strong>In close games, they've done slightly better than their strength predicted, not worse.</strong></p>
+<p>Home advantage tells a similar story. At home, Bangladesh have won 47.5 points against 46.5 expected. Away, they've won 24.5 against 21.5. There's no hidden curse. The problem has been strength, not luck.</p>
+<h2>What it means</h2>
+<p>Bangladesh football isn't in endless decline. It had a real golden period, when the team was second only to India in South Asia for 15 years. It had a real collapse, which bottomed out in 2018. And it has had a real recovery since.</p>
+<p>The 2026 SAFF Championship showed both sides of that. Bangladesh beat Bhutan 1-0 and Sri Lanka 4-0, then lost a semi-final to a team of almost exactly their own level. That's what a team in third or fourth place in South Asia looks like.</p>
+<p>The question now is whether the recovery can go further, back towards the level of the 1990s. For that, Bangladesh need to start winning more of the matches against similar teams, the 50-50 games that decide where a team finishes in the region.</p>
+<h2>Explore it yourself</h2>
+<p>The full dashboard has six pages: the overall record with records and streaks, the rating history, the record against every opponent, the South Asia rankings, every competition and every head coach's spell measured against what was expected, and the full list of all 322 matches with the pre-match chances for each.</p>
+<h2>Limits</h2>
+<ul>
+<li><strong>Results only.</strong> There's no public event data for Bangladesh matches (shots, chances, passing), so this measures strength, not tactics.</li>
+<li><strong>My own ratings.</strong> They follow the World Football Elo method but are my own calculation, so they differ slightly from published Elo sites. They are not the FIFA ranking.</li>
+<li><strong>Few named scorers.</strong> The open data names the scorer for only 43 of 290 goals, so player analysis is limited to the all-time record holders.</li>
+<li><strong>Some gaps remain.</strong> Seven years still differ from the main Elo archive by a match or two, with no second source to settle them.</li>
+</ul>
+<p><em>Independent analysis, not affiliated with or endorsed by the Bangladesh Football Federation.</em></p>
+</article>
+<nav class="next" aria-label="Next project"><div class="wrap"><span>Next project</span><a href="../wc2022-match-centre/index.html">Who really played well at the 2022 World Cup?</a></div></nav>
+</main>
+<footer><div class="wrap">
+<span>Rafiz Rayhan · football analytics</span>
+<span><a href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a> &nbsp; <a href="https://github.com/rafizrayhan">GitHub</a> &nbsp; <a href="https://medium.com/@rafiz.hridoy">Medium</a> &nbsp; <a href="mailto:rafiz.hridoy@gmail.com">Email</a></span>
+</div></footer>
+<script src="../../assets/js/zoom.js" defer></script>
+</body>
+</html>

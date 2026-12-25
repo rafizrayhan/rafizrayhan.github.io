@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1E17">
+<title>Does football have a hot hand? | Rafiz Rayhan</title>
+<meta name="claude:search" content="A football analytics portfolio: projects grouped by section, each written up as a short illustrated story with charts. Bottle green and red design with condensed headlines. Personal portfolio website.">
+<meta name="description" content="In basketball, people believe a player who has just scored is more likely to score again. I tested whether the same is true for Premier League forwards over 11 seasons. It isn&#x27;t.">
+<meta property="og:title" content="Does football have a hot hand? | Rafiz Rayhan">
+<meta property="og:description" content="In basketball, people believe a player who has just scored is more likely to score again. I tested whether the same is true for Premier League forwards over 11 seasons. It isn&#x27;t.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafizrayhan.github.io/projects/happy-feet/">
+<meta property="og:image" content="https://rafizrayhan.github.io/assets/img/happy-feet/results.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006A4E'/%3E%3Ccircle cx='15' cy='16' r='9' fill='%23E23B46'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><i aria-hidden="true"></i>Rafiz Rayhan</a>
+<nav aria-label="Main"><a href="../../projects/index.html" aria-current="page">Projects</a><a href="../../writing/index.html">Writing</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main id="main">
+<header class="art-head"><div class="wrap">
+<p class="crumb"><a href="../index.html#archive">Early projects</a></p>
+<h1>Does football have a hot hand?</h1>
+<p class="standfirst">In basketball, people believe a player who has just scored is more likely to score again. I tested whether the same is true for Premier League forwards over 11 seasons. It isn&#x27;t.</p>
+<dl class="facts"><dt>Data</dt><dd>Understat shot data for the Premier League, 2014 to 2024: 32 high-volume forwards, 11,320 shots</dd><dt>Built with</dt><dd>Python, regression</dd></dl>
+<div class="actions"><a class="btn" href="https://github.com/rafizrayhan/EPL-Happy-Feet-Analysis">Code on GitHub</a></div>
+</div></header>
+<article class="body">
+<p>Every football fan knows the feeling. A striker scores early, and suddenly everything he touches looks dangerous. Commentators say he's "on fire" or "full of confidence". Fans expect a second goal, then a third. A striker who has just missed a sitter, on the other hand, is said to have "lost his touch".</p>
+<p>Basketball has a name for this: <strong>the hot hand</strong>, the belief that a player who has just scored is more likely to score with his next shot. It's one of the most famous questions in sports science. In 1985, a group of psychologists studied basketball shooting and concluded that the hot hand was an illusion: players' shots were no more likely to go in after a make than after a miss. For decades that was the accepted answer. Then, in the 2010s, other researchers found a subtle flaw in how streaks had been measured, and argued that a small hot hand does exist after all. The debate still isn't fully settled.</p>
+<p>Football has barely been part of that debate. So I asked the football version of the question, and gave it a name: <strong>"happy feet"</strong>. <strong>Does scoring make a player more likely to score with his next shot?</strong></p>
+<h2>My guess before looking</h2>
+<p>Before collecting any data, I wrote down what I expected to find: <strong>a weak effect, or none at all</strong>.</p>
+<p>The reason is that goals are rare. In basketball, about 45% to 50% of shots go in. In football, about 15% do. So a footballer has far fewer "makes" in a row to build a streak from, and far less signal for any streak effect to show up in. Even if happy feet existed, it would be harder to detect than the hot hand.</p>
+<h2>The data</h2>
+<p>I used shot-by-shot data from Understat for <strong>11 Premier League seasons, 2014/15 to 2024/25</strong>. To make sure each player had enough shots to study, I kept forwards who took at least 30 shots in at least six seasons. That gave <strong>32 high-volume forwards</strong>, from Harry Kane, Mohamed Salah and Sergio Agüero to Jamie Vardy, Chris Wood and Danny Welbeck.</p>
+<p>Together they took <strong>18,987 shots</strong>. Harry Kane alone took more than 1,500.</p>
+<p>Across all 32 players, <strong>16% of shots were scored</strong>. The best finishers by this simple measure were Jamie Vardy (21%), Chris Wood (21%) and Callum Wilson (21%), all strikers who take most of their shots from close range.</p>
+<h2>How I tested it</h2>
+<p>I borrowed the method directly from basketball hot hand research. It works in four steps.</p>
+<p><strong>1. Work out each player's normal scoring rate.</strong> For Vardy, about 21% of shots. For Wilfried Zaha, about 13%.</p>
+<p><strong>2. Measure how far each shot's result was from that normal rate.</strong> A goal by Vardy is well above his normal rate (he scored when he'd usually score only about one in five). A miss is a little below it.</p>
+<p><strong>3. Look at the previous shot in the same match.</strong> Was it above or below his normal rate?</p>
+<p><strong>4. Check whether the two are linked.</strong> If happy feet exists, a shot that went better than usual should be followed by another that goes better than usual.</p>
+<p>Only shots in the same match count, because a streak only makes sense within a game. That meant dropping each player's first shot of every match, since there's no previous shot to compare it with. That left <strong>11,320 shots</strong> in the final test.</p>
+<p>I also added controls for the type of shot: open play, penalty, corner or free kick, and whether it was struck with the foot or the head. That matters, because a striker who has just scored a penalty isn't necessarily "hot", and a header from a corner is very different from a shot in open play.</p>
+<figure><img src="../../assets/img/happy-feet/results.png" alt="The overall effect, and each player&#x27;s result." width="1600" height="766" loading="lazy"><figcaption>The overall effect, and each player&#x27;s result.</figcaption></figure>
+<h2>No happy feet</h2>
+<p><strong>Across all 32 players, there was no effect.</strong> Whether a player's previous shot went in told you nothing about whether his next one would.</p>
+<p>The controls made the model better at explaining shots in general: knowing whether a shot was a penalty, a header or a free kick explained about 6% of the variation in results, which is a lot for something as random as a single shot. But even with the controls in place, the streak effect was still nowhere to be found. That's an important check. It shows the test was sensitive enough to find real patterns; there just wasn't one for streaks.</p>
+<h2>What about individual players?</h2>
+<p>Maybe happy feet is real for some players but not others. So I ran the same test separately for each of the 32 forwards.</p>
+<p><strong>Two of them showed an effect: Son Heung-min and Roberto Firmino.</strong></p>
+<p>But that's almost exactly what you'd expect by chance. When you run 32 separate tests, each with a 1-in-20 chance of a false alarm, you'd expect about 1.6 of them to look significant purely by luck. Two is barely more than that.</p>
+<p>To account for that, statisticians use a stricter threshold when running many tests at once, known as a <strong>Bonferroni correction</strong>. With 32 tests, the bar becomes 32 times higher. After the correction, <strong>only Firmino's result survived</strong>.</p>
+<p>So there may be something about Firmino's shooting patterns. He was a forward who often dropped deep and took shots in very different situations, and one player's result can also reflect quirks in his particular shots. But one player out of 32 is not evidence of a general effect.</p>
+<h2>What it means</h2>
+<p>Strikers don't get "hot" in a way that shows up in the numbers. A player who has just scored isn't more likely to score with his next shot, and a player who has just missed isn't less likely.</p>
+<p>My first guess, that football's low scoring would make any streak hard to find, held up. And the result fits the wider research on the hot hand: where streak effects exist at all, they're small, rare and don't carry across players.</p>
+<p>That has a practical side. A manager who takes off a striker because "it's not his day" after a couple of misses, or a fan who expects a goal because a player "is on fire", is reacting to patterns that the data says aren't there.</p>
+<h2>A lesson in checking</h2>
+<p>Halfway through this project, I found a bug. The match minute for each shot was stored as text rather than a number. That meant the shots were sorted in the wrong order: "10" came before "2", because text is sorted character by character. With the shots in the wrong order, the "previous shot" for many shots was actually a later one, and the whole test was broken.</p>
+<p>I only caught it because I looked at individual players' match logs, shot by shot, before trusting the results. Once fixed, the order was right and the analysis could be trusted.</p>
+<p>That's a lesson I've carried into every project since: <strong>check the steps in between, not just the final answer</strong>. A model can produce a clean-looking result from broken data, and nothing in the output will warn you.</p>
+<h2>Limits</h2>
+<ul>
+<li><strong>Within-match only.</strong> The test looks at shots in the same match, not streaks across several games, which is what fans often mean by form.</li>
+<li><strong>Forwards with lots of shots only.</strong> Players who shoot less often might behave differently.</li>
+<li><strong>Goals only.</strong> The test treats every shot as a simple goal or no goal. A version using the quality of each chance (expected goals) would be a natural next step.</li>
+</ul>
+</article>
+<nav class="next" aria-label="Next project"><div class="wrap"><span>Next project</span><a href="../united-midfield/index.html">Where are the gaps in Man United&#x27;s new midfield?</a></div></nav>
+</main>
+<footer><div class="wrap">
+<span>Rafiz Rayhan · football analytics</span>
+<span><a href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a> &nbsp; <a href="https://github.com/rafizrayhan">GitHub</a> &nbsp; <a href="https://medium.com/@rafiz.hridoy">Medium</a> &nbsp; <a href="mailto:rafiz.hridoy@gmail.com">Email</a></span>
+</div></footer>
+<script src="../../assets/js/zoom.js" defer></script>
+</body>
+</html>

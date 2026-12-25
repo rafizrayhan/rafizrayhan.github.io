@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1E17">
+<title>Who did Spain&#x27;s passing really run through? | Rafiz Rayhan</title>
+<meta name="claude:search" content="A football analytics portfolio: projects grouped by section, each written up as a short illustrated story with charts. Bottle green and red design with condensed headlines. Personal portfolio website.">
+<meta name="description" content="Not the famous midfielders. At four tournaments from 2018 to 2024, the player most involved in Spain&#x27;s passing was always a centre-back. Sergio Busquets was never the hub, and the width moved from the full-backs to the wingers.">
+<meta property="og:title" content="Who did Spain&#x27;s passing really run through? | Rafiz Rayhan">
+<meta property="og:description" content="Not the famous midfielders. At four tournaments from 2018 to 2024, the player most involved in Spain&#x27;s passing was always a centre-back. Sergio Busquets was never the hub, and the width moved from the full-backs to the wingers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafizrayhan.github.io/projects/spain-passing-networks/">
+<meta property="og:image" content="https://rafizrayhan.github.io/assets/img/spain-passing/part1.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006A4E'/%3E%3Ccircle cx='15' cy='16' r='9' fill='%23E23B46'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><i aria-hidden="true"></i>Rafiz Rayhan</a>
+<nav aria-label="Main"><a href="../../projects/index.html" aria-current="page">Projects</a><a href="../../writing/index.html">Writing</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main id="main">
+<header class="art-head"><div class="wrap">
+<p class="crumb"><a href="../index.html#analysis">Opposition and performance analysis</a></p>
+<h1>Who did Spain&#x27;s passing really run through?</h1>
+<p class="standfirst">Not the famous midfielders. At four tournaments from 2018 to 2024, the player most involved in Spain&#x27;s passing was always a centre-back. Sergio Busquets was never the hub, and the width moved from the full-backs to the wingers.</p>
+<dl class="facts"><dt>Data</dt><dd>StatsBomb open data: Spain&#x27;s 21 matches at World Cup 2018, Euro 2020, World Cup 2022 and Euro 2024, plus all 112 team-tournaments for comparison</dd><dt>Built with</dt><dd>Python, network analysis</dd></dl>
+<div class="actions"><a class="btn" href="https://medium.com/@rafiz.hridoy/the-passing-machine-that-learned-to-run-f37407ce1ad7">Read it on Medium</a><a class="btn ghost" href="https://github.com/rafizrayhan/statsbomb-spain-passing-networks">Code on GitHub</a></div>
+</div></header>
+<article class="body">
+<p>When people talk about Spain's passing game, they usually talk about midfielders. Xavi and Iniesta in the golden era. Then Sergio Busquets, the calm pivot at the base of midfield. Then Rodri and Pedri. The assumption is that Spain's football flows through the middle of the pitch, and that the team is only as good as its central midfielders.</p>
+<p>But is that what the data shows? Spain played 21 matches across their last four tournaments in StatsBomb's free event data: the 2018 World Cup, Euro 2020, the 2022 World Cup and Euro 2024, which they won. That's enough to build a picture of how the team actually passed the ball, and to ask: <strong>who was Spain's passing really built around?</strong></p>
+<h2>What a passing network shows</h2>
+<p>A passing network is a simple picture of how a team plays. Each player becomes a dot, placed at his average position when he passed or received the ball. The bigger the dot, the more involved he was in the passing. The thicker the line between two players, the more often they passed to each other.</p>
+<p>At a glance, you can see a team's shape, who links up with whom, and where the ball tends to go. I built one for each of Spain's four tournaments, using every minute of the first 90 in every match and only open-play passes, so corners, free kicks and throw-ins don't distort the picture.</p>
+<figure><img src="../../assets/img/spain-passing/part1.png" alt="Spain&#x27;s passing networks at four tournaments. Bigger dots are players more involved in the passing; thicker lines mean more passes between two players." width="1600" height="1152" loading="lazy"><figcaption>Spain&#x27;s passing networks at four tournaments. Bigger dots are players more involved in the passing; thicker lines mean more passes between two players.</figcaption></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Tournament</th>
+<th>Matches</th>
+<th>Result</th>
+<th>Usual shape</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>World Cup 2018</td>
+<td>4</td>
+<td>Round of 16, lost on penalties to Russia</td>
+<td>4-3-3</td>
+</tr>
+<tr>
+<td>Euro 2020</td>
+<td>6</td>
+<td>Semi-final, lost on penalties to Italy</td>
+<td>4-3-3</td>
+</tr>
+<tr>
+<td>World Cup 2022</td>
+<td>4</td>
+<td>Round of 16, lost on penalties to Morocco</td>
+<td>4-3-3</td>
+</tr>
+<tr>
+<td>Euro 2024</td>
+<td>7</td>
+<td>Champions, 7 wins from 7</td>
+<td>4-2-3-1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three tournaments ending in penalty shootouts, then a trophy. What, if anything, changed underneath?</p>
+<h2>The hub was always a centre-back</h2>
+<figure><img src="../../assets/img/spain-passing/part2.png" alt="Each player&#x27;s share of Spain&#x27;s passing at each tournament." width="1600" height="811" loading="lazy"><figcaption>Each player&#x27;s share of Spain&#x27;s passing at each tournament.</figcaption></figure>
+<p>To find the "hub", I measured each player's share of all the passes Spain made while he was on the pitch, counting both the passes he made and the passes he received. That makes it fair to compare players who played different numbers of minutes.</p>
+<p>The answer was the same every time. The player most involved in Spain's passing was:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Tournament</th>
+<th>Top three by share of passes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2018</td>
+<td>Sergio Ramos 14.5%, Isco 14.3%, Koke 13.2%</td>
+</tr>
+<tr>
+<td>Euro 2020</td>
+<td>Aymeric Laporte 13.4%, Pau Torres 12.3%, Koke 11.5%</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>Rodri 17.3%, Laporte 15.6%, Jordi Alba 13.4%</td>
+</tr>
+<tr>
+<td>Euro 2024</td>
+<td>Laporte 14.0%, Rodri 13.5%, Fabián Ruiz 13.0%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A centre-back, at all four tournaments.</strong> In 2022 that was Rodri, a midfielder by trade, who was playing in central defence.</p>
+<p>This makes sense once you think about how Spain play. When a team keeps the ball for long spells, the opponent often sits back and lets the centre-backs have it. The centre-backs then become the players who start almost every move, recycling the ball and waiting for a gap.</p>
+<h2>Is that unusual?</h2>
+<p>Partly. To check, I ran the same calculation for every team at all four tournaments, 112 team-tournaments in total. <strong>The hub was a centre-back for 42% of teams</strong>, and for 47% of the best passing sides. So it's common, but Spain had one every single time.</p>
+<p>Germany, the other great passing team of the period, were different. They mostly ran through a midfielder: <strong>Toni Kroos was their hub at three of the four tournaments</strong>.</p>
+<p>Spain also had more of the passing than anyone else. They had the largest share of the passing in their matches of any team at three of these four tournaments, and the third largest at Euro 2024, when their possession dropped.</p>
+<h2>Busquets was never the hub</h2>
+<p>This was the finding that surprised me most. Sergio Busquets is often described as the brain of Spain's team, the player everything went through. But among the ten outfield players in each of his three tournaments, <strong>he ranked 7th, 5th and 6th for share of passes</strong>. He also made the fewest forward passes of the midfield three in 2018 and at Euro 2020.</p>
+<p>That doesn't mean he wasn't important. What did stand out was his security. <strong>He had the best pass completion under pressure in his team at all three tournaments</strong>: 93% in 2018, 86% at Euro 2020 and 88% in 2022. When an opponent closed him down, he almost never gave the ball away. The margins over his teammates are small, though, and the samples are small too, so I'd treat this as a hint rather than proof.</p>
+<p>His value, in other words, wasn't in how many passes he made. It was in how rarely the ball was lost when it reached him.</p>
+<h2>2022 ran through one man</h2>
+<p>At the 2022 World Cup, Spain's passing was more concentrated in one player than at any other tournament. Rodri, playing at centre-back, had <strong>17.3% of all the passing</strong>, the highest share of any player at any of the four tournaments. He made <strong>36 forward passes per 90 minutes</strong>; the next best in the squad that year was Pedri with 22. And he was involved in possessions that produced <strong>89% of Spain's expected goals</strong>.</p>
+<p>That might sound like a strength. But it also made Spain predictable. If one player is starting almost every move, the opponent knows exactly where to press.</p>
+<h2>The width moved to the wingers</h2>
+<figure><img src="../../assets/img/spain-passing/part3.png" alt="Spain&#x27;s shape at each tournament: how high and wide the team played." width="1600" height="960" loading="lazy"><figcaption>Spain&#x27;s shape at each tournament: how high and wide the team played.</figcaption></figure>
+<p>The second big change was in the team's shape, and especially who provided the width.</p>
+<p>In 2018, the wide forwards, Isco and David Silva, were really playmakers. They drifted inside to get on the ball, and the full-backs pushed high up to give the team its width. From Euro 2020, the wide forwards stayed wide instead. Euro 2024 added height.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>2018</th>
+<th>Euro 2020</th>
+<th>2022</th>
+<th>Euro 2024</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wide forwards: yards from the centre line</td>
+<td>15</td>
+<td>21</td>
+<td>24</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Wide forwards: yards from their own goal</td>
+<td>77</td>
+<td>80</td>
+<td>82</td>
+<td>85</td>
+</tr>
+<tr>
+<td>Full-backs: yards from their own goal</td>
+<td>72</td>
+<td>65</td>
+<td>64</td>
+<td>69</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Lamine Yamal and Nico Williams were the highest wide pair of all four tournaments</strong>, 85 yards from their own goal on average, against 77 in 2018. They stayed close to the touchline and close to the opponent's back line, stretching the defence in both directions. That opened up space in the middle for everyone else.</p>
+<h2>2022 was the slow one</h2>
+<figure><img src="../../assets/img/spain-passing/part4.png" alt="How quickly Spain reached their shots, and who fed the box." width="1600" height="811" loading="lazy"><figcaption>How quickly Spain reached their shots, and who fed the box.</figcaption></figure>
+<p>The last question was about the route to goal: how quickly did Spain get from winning the ball to taking a shot?</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>2018</th>
+<th>Euro 2020</th>
+<th>2022</th>
+<th>Euro 2024</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Moves ending in a shot, per 90</td>
+<td>13.3</td>
+<td>11.6</td>
+<td>9.1</td>
+<td>14.9</td>
+</tr>
+<tr>
+<td>Passes before the shot (typical)</td>
+<td>5.5</td>
+<td>6</td>
+<td>14</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Seconds to the shot (typical)</td>
+<td>15</td>
+<td>17</td>
+<td>45</td>
+<td>22</td>
+</tr>
+<tr>
+<td>Expected goals per 90 (no penalties)</td>
+<td>1.73</td>
+<td>1.63</td>
+<td>0.85</td>
+<td>1.34</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The 2022 World Cup stands out.</strong> Spain needed a typical 14 passes and 45 seconds to reach a shot, more than twice as long as at any other tournament. They also created the fewest shots and the lowest-quality chances. That held in three of their four matches, so it wasn't one strange game. It was the most extreme version of Spain's possession football, and it produced the least.</p>
+<p>At Euro 2024, it took 6 passes and 22 seconds, much closer to 2018 and Euro 2020. And Spain created more shots than at any of the four tournaments.</p>
+<p>The other change was who fed the box. At earlier tournaments, the passes into the penalty area mostly came from players in the middle: Isco in 2018, Jordi Alba and Pedri at Euro 2020, Pedri and Dani Olmo in 2022. At Euro 2024, <strong>Nico Williams (14) and Lamine Yamal (12) made the most completed passes into the box</strong>. The wingers weren't just stretching the play; they were creating the chances.</p>
+<h2>What it means</h2>
+<p>Spain's possession game always started at the back. Their centre-backs were the most-used passers at every tournament, which freed the midfielders to receive the ball further forward, in more dangerous positions.</p>
+<p>What changed over the four tournaments was everything built on top of that. In 2022, the team became too concentrated on one player and too slow to reach goal. By 2024, it had added two wingers who stayed wide and high, a much quicker route to goal, and a new source of chances from the flanks.</p>
+<p>The foundation stayed the same. The house built on it was very different.</p>
+<h2>Limits</h2>
+<ul>
+<li><strong>Average positions are on the ball.</strong> A dot shows where a player passed and received, not where he stood without the ball or how much he moved around.</li>
+<li><strong>Players who switched wings</strong> are mirrored to their main side, which fixes the averages but hides that they switched.</li>
+<li><strong>Small samples.</strong> Four to seven matches per tournament, and passing links into the box counted in single figures.</li>
+<li><strong>No opponent adjustment.</strong> Each tournament had different opponents, and part of any change may come from who Spain played.</li>
+</ul>
+</article>
+<nav class="next" aria-label="Next project"><div class="wrap"><span>Next project</span><a href="../man-utd-2026-27/index.html">Why was Man United&#x27;s season going wrong?</a></div></nav>
+</main>
+<footer><div class="wrap">
+<span>Rafiz Rayhan · football analytics</span>
+<span><a href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a> &nbsp; <a href="https://github.com/rafizrayhan">GitHub</a> &nbsp; <a href="https://medium.com/@rafiz.hridoy">Medium</a> &nbsp; <a href="mailto:rafiz.hridoy@gmail.com">Email</a></span>
+</div></footer>
+<script src="../../assets/js/zoom.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1E17">
+<title>Does money predict the Premier League table? | Rafiz Rayhan</title>
+<meta name="claude:search" content="A football analytics portfolio: projects grouped by section, each written up as a short illustrated story with charts. Bottle green and red design with condensed headlines. Personal portfolio website.">
+<meta name="description" content="A model that predicts the 2025/26 table from pre-season squad values and last season&#x27;s form. It gets the broad shape right, but last season&#x27;s form matters more than money, and promoted Sunderland broke it completely.">
+<meta property="og:title" content="Does money predict the Premier League table? | Rafiz Rayhan">
+<meta property="og:description" content="A model that predicts the 2025/26 table from pre-season squad values and last season&#x27;s form. It gets the broad shape right, but last season&#x27;s form matters more than money, and promoted Sunderland broke it completely.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafizrayhan.github.io/projects/squad-value/">
+<meta property="og:image" content="https://rafizrayhan.github.io/assets/img/squad-value/pred_actual.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006A4E'/%3E%3Ccircle cx='15' cy='16' r='9' fill='%23E23B46'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><i aria-hidden="true"></i>Rafiz Rayhan</a>
+<nav aria-label="Main"><a href="../../projects/index.html" aria-current="page">Projects</a><a href="../../writing/index.html">Writing</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main id="main">
+<header class="art-head"><div class="wrap">
+<p class="crumb"><a href="../index.html#models">Models and predictions</a></p>
+<h1>Does money predict the Premier League table?</h1>
+<p class="standfirst">A model that predicts the 2025/26 table from pre-season squad values and last season&#x27;s form. It gets the broad shape right, but last season&#x27;s form matters more than money, and promoted Sunderland broke it completely.</p>
+<dl class="facts"><dt>Data</dt><dd>Premier League results 2019/20 to 2025/26, Transfermarkt squad values on 1 September each season</dd><dt>Built with</dt><dd>Python, ordered logistic regression</dd></dl>
+<div class="actions"><a class="btn" href="https://github.com/rafizrayhan/EPL-2526-Squad-Value-Season-Predictor">Code on GitHub</a></div>
+</div></header>
+<article class="body">
+<p>Football fans often say money buys success. And in the Premier League, the evidence is everywhere: the clubs with the biggest budgets win most of the titles, and promoted clubs with the smallest squads usually go straight back down. But "usually" is doing a lot of work in that sentence. Leicester won the league in 2016 with a squad that cost a fraction of their rivals'. Chelsea have spent more than a billion euros on players in recent years and spent much of that time outside the top four.</p>
+<p>So I wanted to put a number on it. <strong>How much of the Premier League table can you predict from squad values alone, before a ball is kicked?</strong> And which teams do the money and the table disagree about?</p>
+<h2>Two simple ingredients</h2>
+<p>The model is deliberately simple. For every match, it uses just two things:</p>
+<p><strong>1. The difference in squad value</strong> between the two teams. I added up the Transfermarkt valuations of every player at each Premier League club on <strong>1 September</strong>, the day after the summer transfer window closes. That captures the squad each team actually takes into the season.</p>
+<p><strong>2. The difference in last season's points per game.</strong> Money tells you about a squad's quality on paper. Last season's results tell you how well that kind of squad, and that club, actually performed.</p>
+<p>Promoted teams need special handling, because they have no Premier League results from last season, and Championship results aren't comparable. So they get the average points per game of promoted teams in their first season back, which over the training seasons was <strong>0.83 points per game</strong>, about 32 points over a season.</p>
+<h2>A fair test</h2>
+<p>I trained the model on <strong>six seasons, 2019/20 to 2024/25</strong> (2,250 matches), then tested it on <strong>2025/26</strong>, a season it had never seen. For every match, the model gives a chance of a home win, a draw and an away win. Turn those into expected points (3 for a win, 1 for a draw) and add them up over 38 games, and you get a predicted final table, built entirely from information available before the season started.</p>
+<h2>Form matters more than money</h2>
+<p>Both ingredients mattered, and both were statistically solid. But one stood out: <strong>last season's form carried more weight in the model than squad value did</strong>.</p>
+<p>That's interesting. It suggests that what a club did last season captures things money doesn't: the manager, the system, how well the squad fits together, how good the club is at turning spending into points. Two clubs with the same squad value can be very different teams.</p>
+<p>Money still matters a lot. On its own, a team's squad value lined up with its final points with a correlation of 0.66. The two most valuable squads, Manchester City and Arsenal, finished first and second. But the next two, Chelsea and Liverpool, finished 10th and 5th, while Manchester United and Aston Villa reached the top four with squads worth around two-thirds as much. So the link is real, but far from perfect.</p>
+<h2>Predicted against actual</h2>
+<figure class="narrow square"><img src="../../assets/img/squad-value/pred_actual.png" alt="Each team&#x27;s predicted finishing position against where it actually finished in 2025/26." width="1000" height="1004" loading="lazy"><figcaption>Each team&#x27;s predicted finishing position against where it actually finished in 2025/26.</figcaption></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Team</th>
+<th>Predicted</th>
+<th>Actual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arsenal</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Manchester City</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Manchester United</td>
+<td>11</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Aston Villa</td>
+<td>6</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Liverpool</td>
+<td>1</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Bournemouth</td>
+<td>9</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Sunderland</td>
+<td>20</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Brighton</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Brentford</td>
+<td>12</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Chelsea</td>
+<td>4</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Tottenham</td>
+<td>10</td>
+<td>17</td>
+</tr>
+<tr>
+<td>Wolves</td>
+<td>15</td>
+<td>20</td>
+</tr>
+</tbody>
+</table></div>
+<p>The predicted table matched the real one reasonably well, with a <strong>rank correlation of 0.53</strong>, which is statistically significant. It got the broad structure right: Arsenal and Manchester City near the top, as predicted. But it missed plenty of individual teams, some by a long way.</p>
+<h2>The biggest misses</h2>
+<figure><img src="../../assets/img/squad-value/value_points.png" alt="Squad value against points won in 2025/26." width="1600" height="1159" loading="lazy"><figcaption>Squad value against points won in 2025/26.</figcaption></figure>
+<p><strong>Sunderland</strong> were predicted 20th and finished 7th. Their squad value was around <strong>€90m, the smallest in the league</strong>. Everything the model knows said they'd go straight back down. Instead, they had one of the great promoted seasons. A newly promoted team with good recruitment, a clear way of playing and real momentum is invisible to a model built on money.</p>
+<p><strong>Manchester United</strong> were predicted 11th, based on a poor previous season, and finished 3rd. That's the flip side of form mattering so much: when a club turns things around quickly, a model built on last season is slow to notice.</p>
+<p><strong>Liverpool</strong> were predicted 1st, as defending champions with a hugely valuable squad, and finished 5th.</p>
+<p><strong>Chelsea</strong> were predicted 4th and finished 10th, with a squad valued at around <strong>€1bn</strong>. If there's one team that shows money isn't enough on its own, it's Chelsea.</p>
+<p><strong>Tottenham</strong> were predicted 10th and finished 17th, uncomfortably close to relegation.</p>
+<h2>How good is it match by match?</h2>
+<p>At the level of individual matches, the model is modest. It picked the right result <strong>44.5% of the time</strong> in the test season, against <strong>43.6%</strong> for simply always picking a home win. Like every football model I've built, and like <a href="../betting-odds/index.html">the bookmakers' odds</a>, it couldn't predict draws at all.</p>
+<p>That's a reminder that predicting a whole table is easier than predicting individual matches. Over 38 games, a lot of the randomness in single matches averages out.</p>
+<h2>What it means</h2>
+<p>Money and form set the broad shape of the table. The best-funded teams usually finish near the top, and the weakest near the bottom. If you had to bet on the final table in August with only these two numbers, you'd get a lot right.</p>
+<p>But the most interesting stories of a season are exactly the ones a money model can't see: Sunderland's rise, Chelsea's struggles, United's recovery. Those are made by managers, recruitment, team spirit and luck. That's what makes football worth watching, and it's also why squad value alone will never tell you the whole story.</p>
+<h2>Limits</h2>
+<ul>
+<li><strong>Promoted teams are always underrated</strong> by a model like this. It can't tell a strong promoted side from a weak one.</li>
+<li><strong>Squad values are estimates</strong> from Transfermarkt, added up from individual player valuations, not real wages or fees.</li>
+<li><strong>No managers, injuries or tactics.</strong> The model only knows money and last season.</li>
+<li><strong>One test season.</strong> Any single season contains a lot of variation that no model can explain.</li>
+</ul>
+</article>
+<nav class="next" aria-label="Next project"><div class="wrap"><span>Next project</span><a href="../opener-predictor/index.html">Can you predict the opening weekend?</a></div></nav>
+</main>
+<footer><div class="wrap">
+<span>Rafiz Rayhan · football analytics</span>
+<span><a href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a> &nbsp; <a href="https://github.com/rafizrayhan">GitHub</a> &nbsp; <a href="https://medium.com/@rafiz.hridoy">Medium</a> &nbsp; <a href="mailto:rafiz.hridoy@gmail.com">Email</a></span>
+</div></footer>
+<script src="../../assets/js/zoom.js" defer></script>
+</body>
+</html>

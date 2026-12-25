@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1E17">
+<title>Which teams beat their expected goals? | Rafiz Rayhan</title>
+<meta name="claude:search" content="A football analytics portfolio: projects grouped by section, each written up as a short illustrated story with charts. Bottle green and red design with condensed headlines. Personal portfolio website.">
+<meta name="description" content="Premier League teams compared on goals against expected goals, goals conceded against expected, and points against expected points. Aston Villa won 13.9 more points than their chances suggested; Wolves won 15.4 fewer.">
+<meta property="og:title" content="Which teams beat their expected goals? | Rafiz Rayhan">
+<meta property="og:description" content="Premier League teams compared on goals against expected goals, goals conceded against expected, and points against expected points. Aston Villa won 13.9 more points than their chances suggested; Wolves won 15.4 fewer.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafizrayhan.github.io/projects/teams-xg/">
+<meta property="og:image" content="https://rafizrayhan.github.io/assets/img/teams-xg/points.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006A4E'/%3E%3Ccircle cx='15' cy='16' r='9' fill='%23E23B46'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><i aria-hidden="true"></i>Rafiz Rayhan</a>
+<nav aria-label="Main"><a href="../../projects/index.html" aria-current="page">Projects</a><a href="../../writing/index.html">Writing</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main id="main">
+<header class="art-head"><div class="wrap">
+<p class="crumb"><a href="../index.html#archive">Early projects</a></p>
+<h1>Which teams beat their expected goals?</h1>
+<p class="standfirst">Premier League teams compared on goals against expected goals, goals conceded against expected, and points against expected points. Aston Villa won 13.9 more points than their chances suggested; Wolves won 15.4 fewer.</p>
+<dl class="facts"><dt>Data</dt><dd>Understat Premier League team statistics for the full 2025/26 season (via Kaggle)</dd><dt>Built with</dt><dd>Python, pandas, Matplotlib</dd></dl>
+<div class="actions"><a class="btn" href="https://github.com/rafizrayhan/EPL-Performance-xG-Analysis">Code on GitHub</a></div>
+</div></header>
+<article class="body">
+<p>The league table only shows results. But every football fan knows that results don't always reflect how a team played. Sometimes a side dominates and loses. Sometimes it's outplayed and wins. Over a season, some teams get more than they deserve and others less.</p>
+<p><strong>Expected goals (xG)</strong> is the most common way to measure that gap. Every shot is given a value between 0 and 1 for how likely it was to go in, based on thousands of similar shots: where it was taken from, the angle, the type of chance. Add up a team's shots and you get the number of goals an average team would have scored from those chances. Do the same for the shots it faced and you get <strong>expected goals against (xGA)</strong>. And from both, you can work out <strong>expected points (xPTS)</strong>: the points a team's chances would have earned on average.</p>
+<p>I compared all 20 Premier League teams in the <strong>2025/26 season</strong> on all three. <strong>Which teams did better, or worse, than their chances deserved?</strong></p>
+<h2>The final table, and the table on chances</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Team</th>
+<th>Points</th>
+<th>Expected points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arsenal</td>
+<td>85</td>
+<td>79.9</td>
+</tr>
+<tr>
+<td>Manchester City</td>
+<td>78</td>
+<td>74.0</td>
+</tr>
+<tr>
+<td>Manchester United</td>
+<td>71</td>
+<td>64.4</td>
+</tr>
+<tr>
+<td>Aston Villa</td>
+<td>65</td>
+<td>51.1</td>
+</tr>
+<tr>
+<td>Liverpool</td>
+<td>60</td>
+<td>61.5</td>
+</tr>
+<tr>
+<td>Bournemouth</td>
+<td>57</td>
+<td>60.3</td>
+</tr>
+<tr>
+<td>Sunderland</td>
+<td>54</td>
+<td>42.0</td>
+</tr>
+<tr>
+<td>Chelsea</td>
+<td>52</td>
+<td>58.8</td>
+</tr>
+<tr>
+<td>Crystal Palace</td>
+<td>45</td>
+<td>53.9</td>
+</tr>
+<tr>
+<td>Tottenham</td>
+<td>41</td>
+<td>49.2</td>
+</tr>
+<tr>
+<td>Wolves</td>
+<td>20</td>
+<td>35.4</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Selected teams. Full results are in the charts below.</em></p>
+<p>At the top, the table and the chances agree. <strong>Arsenal won the title and had the most expected points</strong>, with Manchester City second on both. Arsenal deserved their championship.</p>
+<h2>Attack: goals against expected goals</h2>
+<figure><img src="../../assets/img/teams-xg/attack.jpg" alt="Goals scored minus expected goals, by team." width="1600" height="927" loading="lazy"><figcaption>Goals scored minus expected goals, by team.</figcaption></figure>
+<p>The first chart compares each team's goals with its xG. A bar to the right means scoring more than the chances deserved; to the left, fewer.</p>
+<p>The striking thing is that <strong>almost every team scored fewer goals than their xG</strong>. Only Tottenham (48 goals from 46.8 xG) and Burnley (38 from 36.9) scored slightly more.</p>
+<p><strong>Crystal Palace were furthest below, 21.5 goals short</strong>: 41 goals from chances worth 62.5. <strong>Chelsea</strong> were also far below, scoring 58 from 72.2. Both teams created plenty but couldn't finish.</p>
+<h2>Defence: goals conceded against expected</h2>
+<figure><img src="../../assets/img/teams-xg/defence.jpg" alt="Expected goals against minus goals conceded, by team. Positive means conceding fewer than expected." width="1600" height="928" loading="lazy"><figcaption>Expected goals against minus goals conceded, by team. Positive means conceding fewer than expected.</figcaption></figure>
+<p>The defence chart is the mirror image. A bar to the right means conceding fewer goals than the chances against deserved.</p>
+<p>Again, <strong>almost every team conceded fewer than expected</strong>. <strong>Nottingham Forest conceded 13.7 fewer goals than their xGA</strong>: 51 goals from chances worth 64.7. Only Tottenham conceded more than expected, 57 from 55.6.</p>
+<h2>Why is almost everyone below their xG?</h2>
+<p>When nearly every team scores fewer goals than its xG, and nearly every team concedes fewer than its xGA, the most likely explanation isn't that 18 teams all had bad finishers and good goalkeepers. It's that <strong>the xG values themselves ran high that season</strong>. Across the whole league, teams scored 1,045 goals from chances worth about 1,162: roughly 10% fewer than the model expected.</p>
+<p>That happens. Every xG model is built from past data, and if the game changes a little, or a season simply has more misses than usual, the model can drift. So the fairest way to read these charts is to <strong>compare teams with each other, not with zero</strong>. A team that was 5 goals under its xG was actually doing about average for this season.</p>
+<h2>Points: who got more than they deserved?</h2>
+<figure><img src="../../assets/img/teams-xg/points.jpg" alt="Actual points minus expected points, by team." width="1600" height="928" loading="lazy"><figcaption>Actual points minus expected points, by team.</figcaption></figure>
+<p>Expected points turn all of that into the thing that matters: points.</p>
+<p><strong>The biggest overachievers:</strong></p>
+<ul>
+<li><strong>Aston Villa won 13.9 more points than their chances suggested.</strong> They finished 4th with 65 points; on their chances, they'd have had about 51, which would have put them around mid-table.</li>
+<li><strong>Sunderland won 12.0 more.</strong> They finished a remarkable 7th as a promoted team with 54 points, but their chances were worth about 42, closer to a relegation battle.</li>
+<li><strong>Manchester United</strong> won 6.6 more than expected, finishing 3rd.</li>
+</ul>
+<p><strong>The biggest underachievers:</strong></p>
+<ul>
+<li><strong>Wolves won 15.4 fewer points than their chances deserved.</strong> They finished bottom with 20 points and only 3 wins; on their chances, they'd have had about 35. That's still the second-worst in the league, but not a 20-point team.</li>
+<li><strong>Crystal Palace (8.9 fewer) and Tottenham (8.2 fewer)</strong> both finished lower than their performances deserved.</li>
+<li><strong>Chelsea</strong> won 6.8 fewer, finishing 10th with chances worth a place in the top six.</li>
+</ul>
+<h2>What it means</h2>
+<p>Expected goals and points are a useful reality check on the league table, especially for predicting the next season. Teams that win far more points than their chances deserve, like Villa and Sunderland, often find it hard to keep it up: the narrow wins and fortunate results don't usually repeat. Teams that win far fewer, like Wolves, Palace and Chelsea, have reason to expect better.</p>
+<p>It doesn't mean Villa and Sunderland didn't earn their success. Good defending, clinical finishing and a goalkeeper in form are all real. It just means some of it was built on results the chances didn't fully support.</p>
+<h2>Limits</h2>
+<ul>
+<li><strong>One xG model</strong>, Understat's, which seems to have run high this season. Comparing teams with each other is fairer than comparing them with zero.</li>
+<li><strong>Season totals only.</strong> There's no shot-by-shot or match-by-match detail.</li>
+<li><strong>Expected points ignore the score.</strong> Teams that are winning often sit back and allow chances, which this method doesn't account for.</li>
+</ul>
+</article>
+<nav class="next" aria-label="Next project"><div class="wrap"><span>Next project</span><a href="../player-performance-2023-24/index.html">Which Premier League players beat their numbers in 2023/24?</a></div></nav>
+</main>
+<footer><div class="wrap">
+<span>Rafiz Rayhan · football analytics</span>
+<span><a href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a> &nbsp; <a href="https://github.com/rafizrayhan">GitHub</a> &nbsp; <a href="https://medium.com/@rafiz.hridoy">Medium</a> &nbsp; <a href="mailto:rafiz.hridoy@gmail.com">Email</a></span>
+</div></footer>
+<script src="../../assets/js/zoom.js" defer></script>
+</body>
+</html>

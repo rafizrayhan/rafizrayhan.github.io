@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1E17">
+<title>Which Premier League attackers will be a goal threat next season? | Rafiz Rayhan</title>
+<meta name="claude:search" content="A football analytics portfolio: projects grouped by section, each written up as a short illustrated story with charts. Bottle green and red design with condensed headlines. Personal portfolio website.">
+<meta name="description" content="A model that sorts Premier League attackers into four goal threat tiers for 2025/26, from their numbers in 2024/25, with the summer&#x27;s transfers applied. It sorted last season&#x27;s attackers correctly 88% of the time.">
+<meta property="og:title" content="Which Premier League attackers will be a goal threat next season? | Rafiz Rayhan">
+<meta property="og:description" content="A model that sorts Premier League attackers into four goal threat tiers for 2025/26, from their numbers in 2024/25, with the summer&#x27;s transfers applied. It sorted last season&#x27;s attackers correctly 88% of the time.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafizrayhan.github.io/projects/attacker-goal-threat/">
+<meta property="og:image" content="https://rafizrayhan.github.io/assets/img/goal-threat/chart.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006A4E'/%3E%3Ccircle cx='15' cy='16' r='9' fill='%23E23B46'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><i aria-hidden="true"></i>Rafiz Rayhan</a>
+<nav aria-label="Main"><a href="../../projects/index.html" aria-current="page">Projects</a><a href="../../writing/index.html">Writing</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main id="main">
+<header class="art-head"><div class="wrap">
+<p class="crumb"><a href="../index.html#models">Models and predictions</a></p>
+<h1>Which Premier League attackers will be a goal threat next season?</h1>
+<p class="standfirst">A model that sorts Premier League attackers into four goal threat tiers for 2025/26, from their numbers in 2024/25, with the summer&#x27;s transfers applied. It sorted last season&#x27;s attackers correctly 88% of the time.</p>
+<dl class="facts"><dt>Data</dt><dd>FBref Premier League player data for 2023/24 and 2024/25 (via Kaggle): attackers with 900+ minutes</dd><dt>Built with</dt><dd>Python, ordered logistic regression</dd></dl>
+<div class="actions"><a class="btn" href="https://github.com/rafizrayhan/EPL-2025-26-Attacker-Goal-Threat">Code on GitHub</a></div>
+</div></header>
+<article class="body">
+<p>Before every season starts, fans, pundits and fantasy football managers all ask the same question: who will be the dangerous forwards this year? Who's going to get the chances?</p>
+<p>Last season's goals are the obvious guide, but they're a noisy one. A forward can score 15 goals one season from a handful of lucky finishes and 7 the next from better chances. What tends to last longer is <strong>goal threat</strong>: how often a player gets into good scoring positions in the first place.</p>
+<p>So I asked: <strong>can last season's numbers tell you which attackers will get the best chances next season?</strong></p>
+<h2>Measuring goal threat</h2>
+<p>I measured goal threat with <strong>non-penalty expected goals per 90 minutes (npxG/90)</strong>. Expected goals gives every shot a value between 0 and 1 for how likely it was to be scored, based on where and how it was taken. Add up a player's shots, leave out penalties, and divide by the minutes he played, and you get a measure of how many good chances he gets per game, regardless of whether he scored them.</p>
+<h2>Four tiers of goal threat</h2>
+<p>Rather than predict an exact number, which would be falsely precise, I sorted attackers into four tiers each season, by where they ranked among the Premier League's forwards with 900+ minutes:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Share of attackers</th>
+<th>Expected goals per 90</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Elite</strong></td>
+<td>Top 20%</td>
+<td>0.41 or more</td>
+</tr>
+<tr>
+<td><strong>Strong</strong></td>
+<td>Next 25%</td>
+<td>0.30 to 0.41</td>
+</tr>
+<tr>
+<td><strong>Moderate</strong></td>
+<td>Next 30%</td>
+<td>0.16 to 0.30</td>
+</tr>
+<tr>
+<td><strong>Low</strong></td>
+<td>Bottom 25%</td>
+<td>Under 0.16</td>
+</tr>
+</tbody>
+</table></div>
+<p>Because the tiers are set by ranking within each season, they stay fair even if the whole league scores more or less from one year to the next.</p>
+<h2>The model</h2>
+<p>The model predicts a player's tier next season from his numbers this season. I chose measures that carry real information without simply repeating the thing being predicted:</p>
+<ul>
+<li><strong>Goals and assists per 90</strong>: what he actually produced.</li>
+<li><strong>Expected assists per 90</strong>: the quality of the chances he created for others.</li>
+<li><strong>Progressive carries and receptions</strong>: how often he drives the ball forward and gets on the ball in dangerous areas.</li>
+<li><strong>Finishing</strong>: goals compared with expected goals.</li>
+<li><strong>Age</strong>: goal threat tends to rise into a player's mid-twenties and fall after.</li>
+<li><strong>Minutes per appearance</strong>: a sign of how much his manager trusts him and how fit he is.</li>
+</ul>
+<p>Because the four tiers have a natural order, from Low up to Elite, I used a type of model designed for ordered outcomes.</p>
+<h2>Did it work?</h2>
+<p>To test it fairly, I trained the model on 2023/24 and tested it on 2024/25, so it was always predicting a season it hadn't seen.</p>
+<p>It put <strong>88% of attackers in the right tier</strong>. Always guessing the most common tier would get 30%.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>Predicted Low</th>
+<th>Predicted Moderate</th>
+<th>Predicted Strong</th>
+<th>Predicted Elite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Actually Low</strong></td>
+<td>26</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Actually Moderate</strong></td>
+<td>8</td>
+<td>23</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Actually Strong</strong></td>
+<td>0</td>
+<td>4</td>
+<td>22</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Actually Elite</strong></td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>20</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Every player it called Elite or Strong really was.</strong> Most of its mistakes were at the bottom, between Moderate and Low, where small differences in a few shots can move a player across the line. And it never got a player wrong by more than one tier.</p>
+<p>That's a strong result, and it says something about football as much as about the model: <strong>goal threat is a lasting quality</strong>. Players who get lots of good chances one season mostly get lots the next.</p>
+<h2>Before predicting: the transfer window</h2>
+<p>A prediction for 2025/26 is only useful if players are at the right clubs. So before predicting, I applied every confirmed summer 2025 transfer:</p>
+<ul>
+<li><strong>Players who left the league were removed</strong>, including Luis Díaz, Darwin Núñez, Son Heung-min, Kevin De Bruyne and Christopher Nkunku.</li>
+<li><strong>Players who moved between Premier League clubs were moved</strong>, such as Bryan Mbeumo and Matheus Cunha to Manchester United, Alexander Isak to Liverpool, João Pedro and Liam Delap to Chelsea, and Eberechi Eze and Noni Madueke to Arsenal.</li>
+<li><strong>The three relegated clubs</strong> (Southampton, Leicester and Ipswich) were left out.</li>
+</ul>
+<h2>The 2025/26 predictions</h2>
+<figure><img src="../../assets/img/goal-threat/chart.png" alt="Each attacker&#x27;s predicted goal threat tier for 2025/26." width="1600" height="1257" loading="lazy"><figcaption>Each attacker&#x27;s predicted goal threat tier for 2025/26.</figcaption></figure>
+<p>The chart shows every attacker by club, placed by his goal threat in 2024/25 and coloured by his predicted tier for 2025/26.</p>
+<p>A few things stand out:</p>
+<ul>
+<li><strong>Erling Haaland</strong> had the highest goal threat in the league by a distance, and is a clear Elite prediction.</li>
+<li><strong>Liverpool's front line</strong> looked fearsome: Alexander Isak and Mohamed Salah were both predicted Elite.</li>
+<li><strong>Some less famous names make the Elite tier</strong>, such as Yoane Wissa, Rodrigo Muniz, Eddie Nketiah, Evanilson and Beto. They may not have the reputations of the biggest stars, but they got into good scoring positions very often.</li>
+<li><strong>Some big names don't.</strong> Bryan Mbeumo, who scored plenty of goals in 2024/25, is predicted Moderate, because many of his goals came from chances worth less than they looked. Phil Foden and Bukayo Saka also sit outside the Elite tier.</li>
+</ul>
+<h2>What it means</h2>
+<p>Goal threat carries over from one season to the next much better than goals do, because it's built from many chances, not a few finishes. A tier is a useful way to say it: not a precise number, but a sensible expectation. For a fantasy manager or a scout, an Elite-tier player with a disappointing goal tally is often a better bet than a Moderate-tier player who's just had a lucky season.</p>
+<h2>Limits</h2>
+<ul>
+<li><strong>It favours strikers.</strong> Expected goals measure shots, so wide forwards and creative players, such as Jeremy Doku and Jadon Sancho, are underrated. A fairer version would judge wingers on chance creation and carrying instead.</li>
+<li><strong>New arrivals are invisible.</strong> Players joining from abroad, like Viktor Gyökeres, Florian Wirtz, Hugo Ekitike and Benjamin Šeško, have no Premier League numbers, so they don't appear. Clubs that rebuilt with signings from abroad are underrated.</li>
+<li><strong>Promoted clubs and Wolves are left out</strong>, because they had no representative attacker data from 2024/25.</li>
+<li><strong>Small data.</strong> With only 212 player-seasons, the model's individual weights are unreliable, even though the test result is real. More seasons would make it sturdier.</li>
+</ul>
+</article>
+<nav class="next" aria-label="Next project"><div class="wrap"><span>Next project</span><a href="../leicester-xt/index.html">How did Leicester create so much with so little of the ball?</a></div></nav>
+</main>
+<footer><div class="wrap">
+<span>Rafiz Rayhan · football analytics</span>
+<span><a href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a> &nbsp; <a href="https://github.com/rafizrayhan">GitHub</a> &nbsp; <a href="https://medium.com/@rafiz.hridoy">Medium</a> &nbsp; <a href="mailto:rafiz.hridoy@gmail.com">Email</a></span>
+</div></footer>
+<script src="../../assets/js/zoom.js" defer></script>
+</body>
+</html>

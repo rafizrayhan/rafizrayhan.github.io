@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1E17">
+<title>Do betting odds get it right? | Rafiz Rayhan</title>
+<meta name="claude:search" content="A football analytics portfolio: projects grouped by section, each written up as a short illustrated story with charts. Bottle green and red design with condensed headlines. Personal portfolio website.">
+<meta name="description" content="I checked how well bookmakers&#x27; odds predicted every Premier League match of 2025/26. They&#x27;re good at telling you who will win. On draws, they&#x27;re no better than guessing the same 25.5% chance for every game.">
+<meta property="og:title" content="Do betting odds get it right? | Rafiz Rayhan">
+<meta property="og:description" content="I checked how well bookmakers&#x27; odds predicted every Premier League match of 2025/26. They&#x27;re good at telling you who will win. On draws, they&#x27;re no better than guessing the same 25.5% chance for every game.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafizrayhan.github.io/projects/betting-odds/">
+<meta property="og:image" content="https://rafizrayhan.github.io/assets/img/odds/brier.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006A4E'/%3E%3Ccircle cx='15' cy='16' r='9' fill='%23E23B46'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><i aria-hidden="true"></i>Rafiz Rayhan</a>
+<nav aria-label="Main"><a href="../../projects/index.html" aria-current="page">Projects</a><a href="../../writing/index.html">Writing</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main id="main">
+<header class="art-head"><div class="wrap">
+<p class="crumb"><a href="../index.html#models">Models and predictions</a></p>
+<h1>Do betting odds get it right?</h1>
+<p class="standfirst">I checked how well bookmakers&#x27; odds predicted every Premier League match of 2025/26. They&#x27;re good at telling you who will win. On draws, they&#x27;re no better than guessing the same 25.5% chance for every game.</p>
+<dl class="facts"><dt>Data</dt><dd>Bet365 pre-match odds and results for all 380 Premier League matches of 2025/26</dd><dt>Built with</dt><dd>Python, regression, Brier scores</dd></dl>
+<div class="actions"><a class="btn" href="https://github.com/rafizrayhan/EPL-2526-Betting-Odds-Brier-Scores">Code on GitHub</a></div>
+</div></header>
+<article class="body">
+<p>Bookmakers set odds for a living, and their money depends on getting them right. If their odds are too generous, sharp gamblers take advantage. If they're too stingy, customers go elsewhere. Behind every line on a betting site sits a mix of statistical models, team news, expert traders and millions of pounds of other people's bets, all pushing the price towards the truth.</p>
+<p>That makes betting odds a natural benchmark for any football prediction. If you want to know whether a model is any good, the first question is usually: does it beat the bookmakers? (For <a href="../epl-predictor/index.html">my own Premier League predictor</a>, the honest answer was no, though it came close.)</p>
+<p>But that raises an earlier question. <strong>How good are the bookmakers' odds, really?</strong> Which outcomes do they predict well, and which do they struggle with? I tested Bet365's odds for all 380 matches of the 2025/26 Premier League season.</p>
+<h2>Turning odds into chances</h2>
+<p>Betting odds are really just probabilities written in a different way. Decimal odds of 2.0 mean the bookmaker thinks something has about a 50% chance of happening: you double your money if it does. Odds of 4.0 mean about 25%. Odds of 1.25 mean about 80%.</p>
+<p>There's a catch. Bookmakers build in a profit margin, so if you turn the odds for a home win, a draw and an away win into chances and add them up, you get more than 100%. In 2025/26, Bet365's odds added up to about <strong>105.5% on average</strong>. That extra 5.5% is, roughly, the bookmaker's cut.</p>
+<p>To get fair chances, I removed that margin from every match, scaling the three chances so they add up to exactly 100%.</p>
+<h2>Two ways to judge the odds</h2>
+<p>I judged the odds in two ways: over a whole season, team by team, and one match at a time.</p>
+<h2>Team by team</h2>
+<p>For each team, I averaged its chance of winning, drawing and losing across all 38 matches, then compared those averages with what actually happened. If the market is good, a team given a 60% chance of winning on average should win about 60% of its games.</p>
+<figure><img src="../../assets/img/odds/outcomes.png" alt="Each team&#x27;s average chance from the odds against what actually happened, for wins, draws and losses." width="1600" height="583" loading="lazy"><figcaption>Each team&#x27;s average chance from the odds against what actually happened, for wins, draws and losses.</figcaption></figure>
+<p>The results split sharply into two:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>How much of the difference between teams the odds explain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wins</td>
+<td>75%</td>
+</tr>
+<tr>
+<td>Losses</td>
+<td>60%</td>
+</tr>
+<tr>
+<td>Draws</td>
+<td>7%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>For wins and losses, the market was very good.</strong> Teams the market rated highly did win more, and teams it rated poorly lost more, very close to the rates the odds implied. There was no sign of the market being consistently too optimistic or too pessimistic.</p>
+<p><strong>For draws, the dots are scattered almost at random.</strong> Almost every team drew roughly a quarter of its games, regardless of what the odds said. The market's draw chances told you almost nothing about which teams would actually draw more.</p>
+<h2>The surprises</h2>
+<p>Even a good market gets some teams wrong over a season.</p>
+<p><strong>Teams that won more than the market expected:</strong></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Team</th>
+<th>Win chance from the odds</th>
+<th>Actual win rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sunderland</td>
+<td>25%</td>
+<td>37%</td>
+</tr>
+<tr>
+<td>Aston Villa</td>
+<td>40%</td>
+<td>50%</td>
+</tr>
+<tr>
+<td>Manchester United</td>
+<td>46%</td>
+<td>53%</td>
+</tr>
+<tr>
+<td>Fulham</td>
+<td>33%</td>
+<td>40%</td>
+</tr>
+<tr>
+<td>Arsenal</td>
+<td>62%</td>
+<td>68%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Teams that won less than the market expected:</strong></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Team</th>
+<th>Win chance from the odds</th>
+<th>Actual win rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wolves</td>
+<td>22%</td>
+<td>8%</td>
+</tr>
+<tr>
+<td>Chelsea</td>
+<td>49%</td>
+<td>37%</td>
+</tr>
+<tr>
+<td>Tottenham</td>
+<td>36%</td>
+<td>26%</td>
+</tr>
+<tr>
+<td>Liverpool</td>
+<td>54%</td>
+<td>45%</td>
+</tr>
+<tr>
+<td>Burnley</td>
+<td>18%</td>
+<td>11%</td>
+</tr>
+</tbody>
+</table></div>
+<p>And the strangest season of all belonged to <strong>Bournemouth, who drew 47% of their games</strong>, almost double the 25% the market expected.</p>
+<p>With only 38 matches per team, some of this is normal luck. Sunderland's surprise, for example, may partly reflect a run of tight games that happened to go their way. But the size of the gaps for teams like Wolves and Chelsea suggests the market was slow to catch up with how good, or bad, some teams really were.</p>
+<h2>Match by match</h2>
+<p>The team-level test is useful, but it only uses 20 data points. To judge every individual match, I used a <strong>Brier score</strong>. For each match and each outcome, it measures the gap between the chance the odds gave and what actually happened (1 if it happened, 0 if it didn't), squares it, and averages across all matches. Lower is better, and 0 would be perfect.</p>
+<p>On its own, a Brier score is hard to interpret. So I compared the odds with the simplest possible guess: give every match the season's average chance of each result, ignoring who was playing. If the odds can't beat that, they aren't adding anything.</p>
+<figure><img src="../../assets/img/odds/brier.png" alt="How the odds scored against the simple guess for home wins, draws and away wins." width="1600" height="639" loading="lazy"><figcaption>How the odds scored against the simple guess for home wins, draws and away wins.</figcaption></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Improvement on the simple guess</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Home win</td>
+<td>11.4% better</td>
+</tr>
+<tr>
+<td>Away win</td>
+<td>7.2% better</td>
+</tr>
+<tr>
+<td>Draw</td>
+<td>0.6% worse</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Wins and losses are well predicted.</strong> The market clearly knows which teams are more likely to win a given match.</p>
+<p><strong>Draws are essentially unpredictable.</strong> On draws, the bookmaker would have done just as well, in fact slightly better, by ignoring every detail of every match and saying "25.5% chance of a draw" each time.</p>
+<p>Overall, the odds were <strong>6.4% better than the simple guess</strong>. That's useful, but it's a modest improvement for an industry built on prediction.</p>
+<h2>Why are draws so hard?</h2>
+<p>There are a few reasons draws are so hard to predict.</p>
+<p>First, they're the middle outcome. A home win becomes more likely as the home team gets stronger; an away win as the away team does. But a draw is most likely when the teams are evenly matched, and even then, it rarely gets much above 30%.</p>
+<p>Second, draws depend heavily on small moments. Most draws are 0-0 or 1-1, and a single goal, from a deflection, a penalty or a late corner, turns a draw into a win.</p>
+<p>Third, football's low scoring means randomness has a big say. Two evenly matched teams can play the same match ten times and get a different result each time.</p>
+<h2>What it means</h2>
+<p>Football is hard to predict even for people paid to do it. The betting market is very good at telling strong teams from weak ones, and at pricing who is more likely to win a given match.</p>
+<p>But draws are the hardest part: they're common, but almost impossible to see coming. <strong>Any model, tipster or pundit that claims to predict draws well should be treated with suspicion.</strong></p>
+<h2>Limits</h2>
+<ul>
+<li><strong>One bookmaker, one season.</strong> Other bookmakers and other seasons may differ a little.</li>
+<li><strong>Opening odds.</strong> The data uses Bet365's odds when first published. Odds just before kick-off include more information, such as team news, so they're usually a little more accurate.</li>
+<li><strong>The team-level test uses 20 teams</strong>, so its numbers are less certain than the match-level ones.</li>
+<li><strong>Looking back, not forward.</strong> This shows how well the market did, not how to beat it.</li>
+</ul>
+</article>
+<nav class="next" aria-label="Next project"><div class="wrap"><span>Next project</span><a href="../squad-value/index.html">Does money predict the Premier League table?</a></div></nav>
+</main>
+<footer><div class="wrap">
+<span>Rafiz Rayhan · football analytics</span>
+<span><a href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a> &nbsp; <a href="https://github.com/rafizrayhan">GitHub</a> &nbsp; <a href="https://medium.com/@rafiz.hridoy">Medium</a> &nbsp; <a href="mailto:rafiz.hridoy@gmail.com">Email</a></span>
+</div></footer>
+<script src="../../assets/js/zoom.js" defer></script>
+</body>
+</html>

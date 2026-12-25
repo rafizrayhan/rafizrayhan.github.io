@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1E17">
+<title>Who really played well at the 2022 World Cup? | Rafiz Rayhan</title>
+<meta name="claude:search" content="A football analytics portfolio: projects grouped by section, each written up as a short illustrated story with charts. Bottle green and red design with condensed headlines. Personal portfolio website.">
+<meta name="description" content="An interactive Tableau dashboard of all 64 matches. Pick any game to see its shots, chances and passing, or step back to see which of the 32 teams created and stopped chances best. Champions Argentina come out on top on both.">
+<meta property="og:title" content="Who really played well at the 2022 World Cup? | Rafiz Rayhan">
+<meta property="og:description" content="An interactive Tableau dashboard of all 64 matches. Pick any game to see its shots, chances and passing, or step back to see which of the 32 teams created and stopped chances best. Champions Argentina come out on top on both.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafizrayhan.github.io/projects/wc2022-match-centre/">
+<meta property="og:image" content="https://rafizrayhan.github.io/assets/img/wc2022/tournament.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006A4E'/%3E%3Ccircle cx='15' cy='16' r='9' fill='%23E23B46'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><i aria-hidden="true"></i>Rafiz Rayhan</a>
+<nav aria-label="Main"><a href="../../projects/index.html" aria-current="page">Projects</a><a href="../../writing/index.html">Writing</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main id="main">
+<header class="art-head"><div class="wrap">
+<p class="crumb"><a href="../index.html#analysis">Opposition and performance analysis</a></p>
+<h1>Who really played well at the 2022 World Cup?</h1>
+<p class="standfirst">An interactive Tableau dashboard of all 64 matches. Pick any game to see its shots, chances and passing, or step back to see which of the 32 teams created and stopped chances best. Champions Argentina come out on top on both.</p>
+<dl class="facts"><dt>Data</dt><dd>StatsBomb open data: all 64 matches of the 2022 World Cup</dd><dt>Built with</dt><dd>Python, Tableau</dd></dl>
+<div class="actions"><a class="btn" href="https://public.tableau.com/app/profile/rafiz.rayhan/viz/WorldCup2022MatchCentre/MatchReport">Open the dashboard</a><a class="btn ghost" href="https://github.com/rafizrayhan/wc2022-match-centre">Code on GitHub</a></div>
+</div></header>
+<article class="body">
+<p>A World Cup is short. Seven games can make a team champions, and one bad afternoon can send a good side home. Germany found that out in Qatar, going out in the group stage for the second tournament running. Morocco found the opposite, becoming the first African team ever to reach a World Cup semi-final.</p>
+<p>So results only tell part of the story. Did Morocco ride their luck, or were they genuinely better than people expected? Were Germany unlucky, or just poor? I wanted to build a place where anyone could look past the scoreline and answer questions like these: <strong>who made the better chances, who gave fewer away, and how was each match really played?</strong></p>
+<p>This dashboard covers all 64 matches of the 2022 World Cup, built from StatsBomb's free event data, which records every pass, shot, tackle and touch with its location on the pitch. It has two views: one for any single match, and one for the whole tournament.</p>
+<h2>A quick word on expected goals</h2>
+<p>Most of the dashboard is built on <strong>expected goals (xG)</strong>. Every shot gets a value between 0 and 1 for how likely it was to be scored, based on thousands of similar shots: where it was taken from, the angle, whether it was a header, and so on. A penalty is worth 0.78. A tap-in from a yard out is worth close to 1. A shot from 30 yards is worth close to 0.</p>
+<p>Add up a team's xG and you get a measure of how many good chances they created, which tells you more about how well they played than the score alone. A team that wins 1-0 with 0.3 xG against 2.5 was probably lucky. A team that loses 1-0 with 2.5 xG against 0.3 was probably unlucky.</p>
+<h2>Every match, one click away</h2>
+<figure><img src="../../assets/img/wc2022/match_report.png" alt="The Match Report view. Pick a match and every chart updates." width="1432" height="1035" loading="lazy"><figcaption>The Match Report view. Pick a match and every chart updates.</figcaption></figure>
+<p>Pick any match from a drop-down list and every chart updates:</p>
+<ul>
+<li><strong>A shot map</strong>, showing where each team shot from. Bigger circles are better chances, and filled circles are goals.</li>
+<li><strong>An xG race</strong>, a line that climbs every time a team takes a shot, by the value of that chance. It shows who was on top at each point of the match and when the goals came.</li>
+<li><strong>Both passing networks</strong>, showing how each starting XI linked up. Each player sits at his average position, and the thicker the line between two players, the more often they passed to each other. A slider hides the weaker links so the main patterns stand out.</li>
+<li><strong>Match stats</strong>: shots, shots on target, possession, pass accuracy, how much of the play was in the opponent's half, and how hard each team pressed.</li>
+<li><strong>The top performers</strong>, ranked by the chances they took and created. Click a player to see only his shots on the map.</li>
+</ul>
+<h2>The final, replayed</h2>
+<p>The final is the best example of what the match view shows. Argentina and France drew 3-3 after extra time, and Argentina won 4-2 on penalties. Many people call it the greatest World Cup final ever played.</p>
+<figure><img src="../../assets/img/wc2022/final.png" alt="The final in the Python previews I drew before building it in Tableau: every shot, and how the chances added up." width="1600" height="617" loading="lazy"><figcaption>The final in the Python previews I drew before building it in Tableau: every shot, and how the chances added up.</figcaption></figure>
+<p>The xG race tells the story in one line. For 80 minutes, Argentina were well on top: Messi's penalty and Di María's goal from a flowing counter-attack put them 2-0 up, and France barely had a shot. Then Mbappé scored twice in two minutes, a penalty and a volley, and the line for France shot up. In extra time, Messi scored again and Mbappé completed his hat-trick from another penalty.</p>
+<p>Over the whole match, Argentina's chances added up to <strong>2.76 xG and France's to 2.27</strong>. Argentina were the better team on the day, but not by as much as the first 80 minutes suggested. A final that close deserved to go to penalties.</p>
+<h2>The whole tournament on one page</h2>
+<figure><img src="../../assets/img/wc2022/tournament.png" alt="The Tournament Overview: every team&#x27;s chances for and against, the top 10 players, and a table of all 32 teams." width="1427" height="1020" loading="lazy"><figcaption>The Tournament Overview: every team&#x27;s chances for and against, the top 10 players, and a table of all 32 teams.</figcaption></figure>
+<p>The second view puts all 32 teams on one chart: chances created per match against chances allowed. The best teams sit where they create a lot and allow little. A table underneath lists every team's record, goals and xG, and clicking a team or a stage highlights it on the chart.</p>
+<p>It shows several things that the results alone don't.</p>
+<p><strong>Argentina were the best team on chances, not just the winners.</strong> They created 13.9 xG and allowed only 4.2, a difference of <strong>+9.7, the best at the tournament</strong>. Their World Cup is remembered for drama, including a shock defeat to Saudi Arabia in their first game. But over seven matches, they were the most dominant team there.</p>
+<p><strong>Brazil were almost as good, and went home in the quarter-finals.</strong> Their difference was +8.7, and they allowed only 1.8 xG in five matches, the fewest of any team that got out of the group stage. They lost to Croatia on penalties.</p>
+<p><strong>Germany had the third-best numbers and went out in the group stage.</strong> Their xG difference of +5.3 was better than England's, Portugal's or France's. A shock defeat to Japan in their first match, despite creating far more, cost them.</p>
+<p><strong>France reached the final with a much smaller edge</strong> (+2.4). They allowed 9.4 xG, more than any other quarter-finalist. They had Mbappé, who scored 8 goals from chances worth just 4.2 xG, and that made the difference.</p>
+<p><strong>Morocco and Croatia reached the semi-finals while being out-chanced.</strong> Both allowed more xG than they created over the tournament. Morocco had only 39% of the ball on average and still beat Belgium, Spain and Portugal. Defending well, frustrating better teams and making their few chances count took them further than the numbers alone would suggest.</p>
+<p><strong>Possession isn't everything.</strong> Spain had the ball 75% of the time on average, by far the most at the tournament, and went out in the round of 16 to Morocco. Japan had only 36% and beat both Germany and Spain.</p>
+<h2>The players</h2>
+<p>The top-10 chart ranks players by the chances they took and created, added together.</p>
+<ul>
+<li><strong>Lionel Messi led the tournament</strong>, with 8.48 xG plus expected assists. He scored 7 and set up 3, and he was involved in almost everything Argentina did in attack.</li>
+<li><strong>Kylian Mbappé</strong> was second, with 5.07. He was the top scorer, with 8 goals, almost double what his chances were worth.</li>
+<li><strong>Antoine Griezmann</strong> didn't score, but created chances worth 2.54 expected assists from midfield, more than anyone except Messi. It was a reminder that France's run was built on him as much as on their forwards.</li>
+<li><strong>Harry Kane, Robert Lewandowski and Olivier Giroud</strong> completed the top five.</li>
+</ul>
+<h2>How it was built</h2>
+<p>I turned StatsBomb's raw event files, about 190 MB of data, into clean tables in Python. Before building anything in Tableau, I drew every chart in Python first to check that the numbers were right and that every team was attacking the right way.</p>
+<p>The checks were strict. Goals counted from the events had to equal the final score in all 64 matches. Each xG race had to end at the team's total. Every team had to have exactly 11 starters, and every pass network at least 10 players. All of them pass.</p>
+<h2>Limits</h2>
+<ul>
+<li><strong>Small samples.</strong> Group-stage teams played only three games, so their numbers move a lot with one result.</li>
+<li><strong>Penalty shootouts are left out</strong>, and knockout games decided on penalties count as draws.</li>
+<li><strong>xG includes penalties</strong> on the overview, so teams awarded several look a little stronger in attack.</li>
+<li><strong>Possession is estimated</strong> from each team's share of passes, a common stand-in for time on the ball.</li>
+</ul>
+</article>
+<nav class="next" aria-label="Next project"><div class="wrap"><span>Next project</span><a href="../spain-euro-2024/index.html">Did Spain change how they play to win Euro 2024?</a></div></nav>
+</main>
+<footer><div class="wrap">
+<span>Rafiz Rayhan · football analytics</span>
+<span><a href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a> &nbsp; <a href="https://github.com/rafizrayhan">GitHub</a> &nbsp; <a href="https://medium.com/@rafiz.hridoy">Medium</a> &nbsp; <a href="mailto:rafiz.hridoy@gmail.com">Email</a></span>
+</div></footer>
+<script src="../../assets/js/zoom.js" defer></script>
+</body>
+</html>

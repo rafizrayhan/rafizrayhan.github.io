@@ -1,0 +1,275 @@
+{
+ "sections": [
+  {
+   "id": "analysis",
+   "name": "Opposition and performance analysis",
+   "blurb": "How teams attack, defend and win, written up the way a coaching staff would use it."
+  },
+  {
+   "id": "recruitment",
+   "name": "Recruitment and scouting",
+   "blurb": "Finding players who fit a role, a budget and a style of play."
+  },
+  {
+   "id": "models",
+   "name": "Models and predictions",
+   "blurb": "Expected points, finishing, forecasts and what the numbers can and can't predict."
+  },
+  {
+   "id": "stories",
+   "name": "Football stories",
+   "blurb": "Famous teams and players, looked at again with event data."
+  },
+  {
+   "id": "research",
+   "name": "Research",
+   "blurb": "Longer studies written as research papers."
+  },
+  {
+   "id": "bangladesh",
+   "name": "Bangladesh football",
+   "blurb": "The national team, rated fairly across five decades."
+  },
+  {
+   "id": "archive",
+   "name": "Early projects",
+   "blurb": "Shorter projects from when I started building this portfolio in 2026."
+  }
+ ],
+ "projects": [
+  {
+   "slug": "euro-2024-opposition-reports",
+   "featured": 1,
+   "section": "analysis",
+   "title": "Euro 2024 opposition reports",
+   "year": 2026
+  },
+  {
+   "slug": "big5-scouting-tool",
+   "featured": 2,
+   "section": "recruitment",
+   "title": "Big 5 scouting tool",
+   "year": 2026
+  },
+  {
+   "slug": "two-invincibles",
+   "featured": 3,
+   "section": "stories",
+   "title": "Two Invincibles, 20 years apart",
+   "year": 2026
+  },
+  {
+   "slug": "messi",
+   "featured": 4,
+   "section": "stories",
+   "title": "How Messi kept reinventing himself",
+   "year": 2026
+  },
+  {
+   "slug": "metric-reliability",
+   "featured": 5,
+   "section": "research",
+   "title": "When can a player's stats be trusted?",
+   "year": 2026
+  },
+  {
+   "slug": "bangladesh-football",
+   "featured": 6,
+   "section": "bangladesh",
+   "title": "Bangladesh men's football, 1973 to 2026",
+   "year": 2026
+  },
+  {
+   "section": "analysis",
+   "title": "World Cup 2022 Match Centre",
+   "slug": "wc2022-match-centre"
+  },
+  {
+   "section": "analysis",
+   "title": "Did Spain change how they play to win Euro 2024?",
+   "slug": "spain-euro-2024"
+  },
+  {
+   "section": "analysis",
+   "title": "Who did Spain run through?",
+   "slug": "spain-passing-networks"
+  },
+  {
+   "section": "analysis",
+   "title": "Why is Man United's season going wrong?",
+   "slug": "man-utd-2026-27"
+  },
+  {
+   "section": "recruitment",
+   "title": "Man United defensive recruitment 2027/28",
+   "slug": "mufc-defensive-recruitment"
+  },
+  {
+   "section": "recruitment",
+   "title": "Who should Man United buy up front?",
+   "slug": "mufc-striker-recruitment"
+  },
+  {
+   "section": "recruitment",
+   "title": "Which strikers is the market mispricing?",
+   "slug": "moneyball"
+  },
+  {
+   "section": "models",
+   "title": "Premier League predictor",
+   "slug": "epl-predictor"
+  },
+  {
+   "section": "models",
+   "title": "Goals or xG: which one predicts next season?",
+   "slug": "next-season-goals"
+  },
+  {
+   "section": "models",
+   "title": "Premier League 2024/25: who beat their expected points?",
+   "slug": "xpts-2024-25"
+  },
+  {
+   "section": "models",
+   "title": "Premier League 2026/27: who is beating their expected points?",
+   "slug": "xpts-2026-27"
+  },
+  {
+   "section": "models",
+   "title": "Bad shooting, or great goalkeeping?",
+   "slug": "epl-finishing-2026-27"
+  },
+  {
+   "section": "models",
+   "title": "How strict will the referee be?",
+   "slug": "card-strictness"
+  },
+  {
+   "section": "models",
+   "title": "Do betting odds get it right?",
+   "slug": "betting-odds"
+  },
+  {
+   "section": "models",
+   "title": "Does money predict the table?",
+   "slug": "squad-value"
+  },
+  {
+   "section": "models",
+   "title": "Predicting the opening weekend",
+   "slug": "opener-predictor"
+  },
+  {
+   "section": "models",
+   "title": "Which attackers will be a goal threat?",
+   "slug": "attacker-goal-threat"
+  },
+  {
+   "section": "stories",
+   "title": "How Leicester moved the ball in 2015/16",
+   "slug": "leicester-xt"
+  },
+  {
+   "section": "stories",
+   "title": "How did the 2015/16 champions win their leagues?",
+   "slug": "champions-2015-16"
+  },
+  {
+   "section": "stories",
+   "title": "Same Golden Boot, different routes?",
+   "slug": "top-scorers-2015-16"
+  },
+  {
+   "section": "stories",
+   "title": "Who created the most in 2015/16?",
+   "slug": "creators-2015-16"
+  },
+  {
+   "section": "stories",
+   "title": "Does age matter in football?",
+   "slug": "age-profile"
+  },
+  {
+   "section": "research",
+   "title": "Does expected goals work across confederations?",
+   "slug": "xg-confederations"
+  },
+  {
+   "section": "archive",
+   "title": "Brighton's attacking performance, 2024/25",
+   "slug": "brighton-attacking"
+  },
+  {
+   "section": "archive",
+   "title": "Does football have a hot hand?",
+   "slug": "happy-feet"
+  },
+  {
+   "section": "archive",
+   "title": "Man United's midfield rebuild",
+   "slug": "united-midfield"
+  },
+  {
+   "section": "archive",
+   "title": "Santos and Tielemans: complements or overlap?",
+   "slug": "santos-tielemans"
+  },
+  {
+   "section": "archive",
+   "title": "Andrey Santos scouting radar",
+   "slug": "santos-radar"
+  },
+  {
+   "section": "archive",
+   "title": "Tchouaméni's Euro 2024 heatmap",
+   "slug": "tchouameni-heatmap"
+  },
+  {
+   "section": "archive",
+   "title": "The 2024/25 title race",
+   "slug": "title-race-2024-25"
+  },
+  {
+   "section": "archive",
+   "title": "Clinical or wasteful? Premier League forwards",
+   "slug": "forwards-xg-2024-25"
+  },
+  {
+   "section": "archive",
+   "title": "What predicts a team's points?",
+   "slug": "points-regression"
+  },
+  {
+   "section": "archive",
+   "title": "Teams against their xG",
+   "slug": "teams-xg"
+  },
+  {
+   "section": "archive",
+   "title": "Players against their numbers, by position",
+   "slug": "player-performance-2023-24"
+  }
+ ],
+ "writing": [
+  {
+   "title": "Winger, False Nine, Playmaker: How Did Messi Keep Reinventing Himself?",
+   "where": "Medium",
+   "url": "https://medium.com/@rafiz.hridoy/winger-false-nine-playmaker-how-did-messi-keep-reinventing-himself-35e5466da4bf"
+  },
+  {
+   "title": "How Did 5,000-1 Leicester Actually Win the League?",
+   "where": "Medium",
+   "url": "https://medium.com/@rafiz.hridoy/how-did-5-000-1-leicester-actually-win-the-league-becc84101ecd"
+  },
+  {
+   "title": "The Passing Machine That Learned to Run",
+   "where": "Medium",
+   "url": "https://medium.com/@rafiz.hridoy/the-passing-machine-that-learned-to-run-f37407ce1ad7"
+  },
+  {
+   "title": "Two Invincibles, 20 Years Apart",
+   "where": "Medium",
+   "url": "https://medium.com/@rafiz.hridoy/two-invincibles-20-years-apart-ed41e27e7e0e"
+  }
+ ]
+}

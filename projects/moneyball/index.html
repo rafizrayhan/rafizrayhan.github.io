@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1E17">
+<title>Which strikers is the transfer market mispricing? | Rafiz Rayhan</title>
+<meta name="claude:search" content="A football analytics portfolio: projects grouped by section, each written up as a short illustrated story with charts. Bottle green and red design with condensed headlines. Personal portfolio website.">
+<meta name="description" content="A Moneyball-style model that predicts a striker&#x27;s market value from last season&#x27;s numbers. Its biggest call was Gonçalo Ramos at PSG, valued at €35m but predicted at €127m. AC Milan later signed him for a reported €74m.">
+<meta property="og:title" content="Which strikers is the transfer market mispricing? | Rafiz Rayhan">
+<meta property="og:description" content="A Moneyball-style model that predicts a striker&#x27;s market value from last season&#x27;s numbers. Its biggest call was Gonçalo Ramos at PSG, valued at €35m but predicted at €127m. AC Milan later signed him for a reported €74m.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafizrayhan.github.io/projects/moneyball/">
+<meta property="og:image" content="https://rafizrayhan.github.io/assets/img/moneyball/chart.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006A4E'/%3E%3Ccircle cx='15' cy='16' r='9' fill='%23E23B46'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><i aria-hidden="true"></i>Rafiz Rayhan</a>
+<nav aria-label="Main"><a href="../../projects/index.html" aria-current="page">Projects</a><a href="../../writing/index.html">Writing</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main id="main">
+<header class="art-head"><div class="wrap">
+<p class="crumb"><a href="../index.html#recruitment">Recruitment and scouting</a></p>
+<h1>Which strikers is the transfer market mispricing?</h1>
+<p class="standfirst">A Moneyball-style model that predicts a striker&#x27;s market value from last season&#x27;s numbers. Its biggest call was Gonçalo Ramos at PSG, valued at €35m but predicted at €127m. AC Milan later signed him for a reported €74m.</p>
+<dl class="facts"><dt>Data</dt><dd>FBref 2024/25 Big 5 player statistics and Transfermarkt 2025/26 values (via Kaggle): 167 forwards aged 21+ with 900+ minutes</dd><dt>Built with</dt><dd>Python, regression</dd></dl>
+<div class="actions"><a class="btn" href="https://github.com/rafizrayhan/Football-Moneyball-Valuation-Model">Code on GitHub</a></div>
+</div></header>
+<article class="body">
+<p>In 2002, the Oakland Athletics, one of the poorest teams in Major League Baseball, won 103 games and reached the play-offs with a payroll a third the size of the New York Yankees'. Their general manager, Billy Beane, had worked out that baseball's market was pricing players on the wrong things: how they looked, how they swung, what scouts thought of them. The statistics that actually won games, like how often a batter got on base, were cheap. The book about it, and later the film, was called <em>Moneyball</em>.</p>
+<p>Football has tried to copy that idea ever since. Clubs like Brentford and Brighton have built their success on finding players the market underrates, then selling them for far more. But football is a harder sport to measure than baseball, and transfer fees are driven by many things that have nothing to do with performance.</p>
+<p>So I wanted to test the idea directly. <strong>Does football's striker market make the same kind of mistakes? Which forwards are priced far above, or far below, what their numbers justify?</strong></p>
+<h2>How the model works</h2>
+<p>I took every forward in Europe's Big 5 leagues aged 21 or over with 900+ minutes in 2024/25: <strong>167 players</strong>. I left out younger players on purpose, because a 19-year-old's price is mostly about potential, which no stats model can measure.</p>
+<p>Then I built a model that predicts each player's market value from his numbers. It uses:</p>
+<ul>
+<li><strong>Age</strong>, because values rise towards a player's mid-twenties and then fall.</li>
+<li><strong>Club strength</strong>, measured by points per match and whether he plays for one of Europe's top 20 clubs.</li>
+<li><strong>Scoring</strong>: goals, expected goals (the quality of his chances) and finishing (goals compared with expected goals).</li>
+<li><strong>Creating</strong>: assists, expected assists and the number of actions that lead to shots.</li>
+<li><strong>Carrying the ball forward</strong>, shooting accuracy, the quality of his average shot, and how often he wins headers.</li>
+</ul>
+<p>I added each measure only if it actually improved the model. One I tested and rejected was touches in the penalty area: it made the predictions slightly worse.</p>
+<p>There's one important detail. The model uses <strong>2024/25 numbers to predict 2025/26 values</strong>, not the same season. That's how the real market works: clubs see what a player did last season and price him for the next one.</p>
+<h2>How good is it?</h2>
+<p>The model explains about <strong>69% of the differences in market value</strong> between players. That's a strong result for something built only from on-pitch numbers, and it shows that the market does mostly price strikers on performance.</p>
+<p>The other 31% is the interesting part. That's everything numbers can't see: fame, shirt sales, potential, the league a player plays in, and how badly a particular club needs a striker that summer.</p>
+<figure><img src="../../assets/img/moneyball/chart.png" alt="Actual market value against the value predicted from last season&#x27;s numbers. Players above the line cost more than their numbers suggest; players below cost less." width="1600" height="1121" loading="lazy"><figcaption>Actual market value against the value predicted from last season&#x27;s numbers. Players above the line cost more than their numbers suggest; players below cost less.</figcaption></figure>
+<p>The chart above shows every player. Those on the diagonal line are priced about where their numbers say they should be. Those above the line cost more than their numbers suggest. Those below cost less.</p>
+<h2>Who looks overpriced?</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Player</th>
+<th>Club</th>
+<th>Market value</th>
+<th>Predicted from his numbers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Antoine Semenyo</td>
+<td>Bournemouth</td>
+<td>€65m</td>
+<td>€14m</td>
+</tr>
+<tr>
+<td>Mohammed Kudus</td>
+<td>West Ham</td>
+<td>€55m</td>
+<td>€13m</td>
+</tr>
+<tr>
+<td>Jarrod Bowen</td>
+<td>West Ham</td>
+<td>€35m</td>
+<td>€9m</td>
+</tr>
+<tr>
+<td>Jean-Philippe Mateta</td>
+<td>Crystal Palace</td>
+<td>€40m</td>
+<td>€11m</td>
+</tr>
+<tr>
+<td>Lautaro Martínez</td>
+<td>Inter</td>
+<td>€85m</td>
+<td>€25m</td>
+</tr>
+<tr>
+<td>Erling Haaland</td>
+<td>Manchester City</td>
+<td>€200m</td>
+<td>€58m</td>
+</tr>
+</tbody>
+</table></div>
+<p>This list needs careful reading, because each name is "overpriced" for a different reason.</p>
+<p><strong>Haaland</strong> is the clearest case of something the model simply can't see. His value includes his fame, his commercial pull and the fact that there's only one of him. No stats model can price that.</p>
+<p><strong>Lautaro Martínez</strong> is a case of reputation running ahead of current form. His market value still reflected his best seasons, while his 2024/25 numbers were below that level. The model prices what he did last season; the market prices his whole career.</p>
+<p><strong>Semenyo, Kudus, Bowen and Mateta</strong> all play in the Premier League, and that's probably the real story. The Premier League's TV money is so much bigger than other leagues' that every player in it costs more. These players might not be overpriced at all. They might be correctly priced for a market where everyone has more money.</p>
+<h2>Who looks underpriced?</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Player</th>
+<th>Club</th>
+<th>Market value</th>
+<th>Predicted from his numbers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gonçalo Ramos</td>
+<td>PSG</td>
+<td>€35m</td>
+<td>€127m</td>
+</tr>
+<tr>
+<td>Abdallah Sima</td>
+<td>Brest</td>
+<td>€4m</td>
+<td>€20m</td>
+</tr>
+<tr>
+<td>Dani Raba</td>
+<td>Leganés</td>
+<td>€2.4m</td>
+<td>€11m</td>
+</tr>
+<tr>
+<td>Josué Casimir</td>
+<td>Le Havre</td>
+<td>€3.5m</td>
+<td>€14m</td>
+</tr>
+<tr>
+<td>Randy Nteka</td>
+<td>Rayo Vallecano</td>
+<td>€1.2m</td>
+<td>€7m</td>
+</tr>
+</tbody>
+</table></div>
+<p>The biggest gap in the whole model was <strong>Gonçalo Ramos at PSG: valued at €35m, but predicted at €127m</strong>. His numbers per 90 minutes were excellent, but he wasn't a regular starter at PSG. Players who rotate at elite clubs get fewer minutes and less attention, which pushes their market value down even when they perform well when they play.</p>
+<p>The rest of the list is mostly players at smaller clubs, which comes with its own warning: they faced weaker defences on average, and the model doesn't adjust for the quality of the opposition.</p>
+<h2>The Ramos test</h2>
+<p>The real test of a model like this is whether the market moves the way it suggests. In summer 2026, <strong>AC Milan signed Ramos for a reported €74m</strong>, more than double his market value a year earlier.</p>
+<p>The model wasn't right about the number: €74m is a long way from €127m. But it pointed the right way. It said the market had undervalued him, and the market then corrected. For a first-version model built on one season of free data, that's an encouraging sign.</p>
+<h2>What it means</h2>
+<p>The Moneyball idea does carry over to football, but with an important twist. In baseball, the market was undervaluing a particular skill. In football, the biggest pricing gaps come from things that aren't skills at all: which league a player is in, how famous he is, and whether his club plays him every week.</p>
+<p>That's useful for a club looking for value. It suggests the cheapest good strikers are likely to be <strong>regular starters outside the Premier League, or rotation players at elite clubs</strong>, whose numbers are better than their reputation. A model like this can't price a player on its own. What it can do is act as a first filter: here are the players worth a closer look.</p>
+<h2>Limits</h2>
+<ul>
+<li><strong>One season of numbers.</strong> A single good or bad season can move a prediction a lot.</li>
+<li><strong>Superstar and league effects.</strong> The model underrates famous players and Premier League players for reasons outside the stats.</li>
+<li><strong>No adjustment for opponents.</strong> Scoring against weaker defences counts the same as scoring against strong ones.</li>
+<li><strong>A simple model.</strong> It's a straightforward statistical model. A more advanced machine-learning version, with more seasons and every position, is planned.</li>
+<li><strong>Transfermarkt values are estimates</strong>, not real fees.</li>
+</ul>
+</article>
+<nav class="next" aria-label="Next project"><div class="wrap"><span>Next project</span><a href="../epl-predictor/index.html">Can a simple model predict Premier League results?</a></div></nav>
+</main>
+<footer><div class="wrap">
+<span>Rafiz Rayhan · football analytics</span>
+<span><a href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a> &nbsp; <a href="https://github.com/rafizrayhan">GitHub</a> &nbsp; <a href="https://medium.com/@rafiz.hridoy">Medium</a> &nbsp; <a href="mailto:rafiz.hridoy@gmail.com">Email</a></span>
+</div></footer>
+<script src="../../assets/js/zoom.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1E17">
+<title>Goals or xG: which one predicts next season? | Rafiz Rayhan</title>
+<meta name="claude:search" content="A football analytics portfolio: projects grouped by section, each written up as a short illustrated story with charts. Bottle green and red design with condensed headlines. Personal portfolio website.">
+<meta name="description" content="If you want to guess how many goals a player will score next season, look at the quality of his chances, not his goals. Tested on 940 players across Europe&#x27;s top five leagues, last season&#x27;s expected goals predicted far better.">
+<meta property="og:title" content="Goals or xG: which one predicts next season? | Rafiz Rayhan">
+<meta property="og:description" content="If you want to guess how many goals a player will score next season, look at the quality of his chances, not his goals. Tested on 940 players across Europe&#x27;s top five leagues, last season&#x27;s expected goals predicted far better.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafizrayhan.github.io/projects/next-season-goals/">
+<meta property="og:image" content="https://rafizrayhan.github.io/assets/img/next-goals/p2.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006A4E'/%3E%3Ccircle cx='15' cy='16' r='9' fill='%23E23B46'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><i aria-hidden="true"></i>Rafiz Rayhan</a>
+<nav aria-label="Main"><a href="../../projects/index.html" aria-current="page">Projects</a><a href="../../writing/index.html">Writing</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main id="main">
+<header class="art-head"><div class="wrap">
+<p class="crumb"><a href="../index.html#models">Models and predictions</a></p>
+<h1>Goals or xG: which one predicts next season?</h1>
+<p class="standfirst">If you want to guess how many goals a player will score next season, look at the quality of his chances, not his goals. Tested on 940 players across Europe&#x27;s top five leagues, last season&#x27;s expected goals predicted far better.</p>
+<dl class="facts"><dt>Data</dt><dd>FBref season data for the Big 5 leagues, 2023/24 to 2025/26 (via Kaggle): outfield players with 900+ minutes in back-to-back seasons</dd><dt>Built with</dt><dd>Python, regression, random forest</dd></dl>
+<div class="actions"><a class="btn" href="https://github.com/rafizrayhan/big5-next-season-goals">Code on GitHub</a></div>
+</div></header>
+<article class="body">
+<p>Every summer, clubs, scouts, journalists and millions of fantasy football players try to guess the same thing: who will score next season?</p>
+<p>The obvious place to look is last season's goals. A striker who scored 20 last year is probably a good bet for plenty this year. But goals are rare events, and they swing a lot with luck. A few deflections, a hot run of finishing in October, a goalkeeper's mistake or two, and a season can look much better than the player really was. The opposite happens too: a striker can get into great positions all season and keep hitting the post.</p>
+<p><strong>Expected goals (xG)</strong> tries to get around this. Instead of counting goals, it measures the quality of the chances a player got. Each shot is given a value between 0 and 1 for how likely it was to go in, based on thousands of similar shots: where it was taken from, the angle, whether it was a header or a volley. A player's xG is the number of goals an average finisher would have scored from his chances.</p>
+<p>Analysts often say xG is a better guide to the future than goals. But that's a claim, and claims should be tested. <strong>So which one actually tells you more about next season?</strong></p>
+<h2>A fair test</h2>
+<p>The key to a fair test is to predict players the model has never seen. It's easy for a model to look clever on the data it learned from.</p>
+<p>So I split the data in two:</p>
+<ul>
+<li><strong>Learning:</strong> players who played 900+ minutes in both 2023/24 and 2024/25. The models learned how this season's numbers relate to next season's goals.</li>
+<li><strong>Testing:</strong> players who played 900+ minutes in both 2024/25 and 2025/26. The models used 2024/25 numbers to predict 2025/26 goals for <strong>940 players across Europe's top five leagues</strong>, without ever having seen how those players did.</li>
+</ul>
+<p>Everything is about non-penalty goals, because penalties depend on who takes them rather than on how well a player plays. And every prediction is a scoring rate, multiplied by the minutes the player actually played the next season. That way, the test measures how well a player scores, not how many games he gets.</p>
+<h2>xG beats goals</h2>
+<p>I started with three simple guesses for each player's goals:</p>
+<ol>
+<li><strong>Assume he's average</strong> for his league and position.</li>
+<li><strong>Use his goals per 90 minutes</strong> from last season.</li>
+<li><strong>Use his xG per 90 minutes</strong> from last season.</li>
+</ol>
+<figure class="narrow portrait"><img src="../../assets/img/next-goals/p2.jpg" alt="Three simple guesses at 940 players&#x27; 2025/26 goals. Smaller misses are better." width="1000" height="1250" loading="lazy"><figcaption>Three simple guesses at 940 players&#x27; 2025/26 goals. Smaller misses are better.</figcaption></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Average miss per player</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assume every player is average</td>
+<td>1.71 goals</td>
+</tr>
+<tr>
+<td>Last season's goals</td>
+<td>1.65 goals</td>
+</tr>
+<tr>
+<td>Last season's xG</td>
+<td><strong>1.38 goals</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Using xG, the average miss was <strong>16% smaller</strong> than using goals. More strikingly, last season's goals were <strong>barely better than assuming every player is average</strong>. Knowing that a player scored 12 last season told you almost nothing more than knowing he was a forward in Serie A.</p>
+<p>For forwards, where the stakes are highest, the gap was bigger: an average miss of 2.64 goals using last season's goals, and 2.23 using xG.</p>
+<h2>Hot finishers cool down</h2>
+<p>Why are goals such a poor guide? Because the part of a player's goals that comes from beating his xG mostly doesn't last.</p>
+<figure class="narrow portrait"><img src="../../assets/img/next-goals/p3.jpg" alt="Players split into four groups by how far their goals were above or below their xG in 2024/25, and what happened next." width="1000" height="1250" loading="lazy"><figcaption>Players split into four groups by how far their goals were above or below their xG in 2024/25, and what happened next.</figcaption></figure>
+<p>I split the 940 players into four groups by how much they outscored or underscored their xG in 2024/25.</p>
+<ul>
+<li>The <strong>hottest finishers</strong>, the quarter who most outscored their chances, scored 0.48 non-penalty goals per 90 minutes from chances worth only 0.33. <strong>The next season, they scored 0.30</strong>, almost exactly their xG. Their hot streak vanished.</li>
+<li>The <strong>unluckiest</strong> quarter went the other way. They scored only 0.23 per 90 in 2024/25, and improved to 0.27 the next season.</li>
+</ul>
+<p>This pattern has a name in statistics: <strong>regression to the mean</strong>. Extreme results are often partly luck, and luck doesn't repeat. The chances a player gets are a much more stable sign of his ability than how many of them happen to go in.</p>
+<h2>How much to trust each number</h2>
+<p>So should we ignore goals completely? Not quite.</p>
+<figure class="narrow portrait"><img src="../../assets/img/next-goals/p4.jpg" alt="The best combination of xG and goals, and how every model did." width="1000" height="1250" loading="lazy"><figcaption>The best combination of xG and goals, and how every model did.</figcaption></figure>
+<p>When I let a model choose how much weight to give each, it put <strong>79% of the weight on xG and 21% on goals</strong>. In plain terms: trust xG about four times as much as goals. Goals still add a little, because some finishing skill does carry over from one season to the next. Just much less than people think.</p>
+<p>I also tried more complicated models. I added each player's age, position and league. I tried a model designed for counting rare events like goals. I tried a random forest, a machine-learning method that can find complicated patterns. <strong>None of them did meaningfully better</strong> than the simple blend: the biggest improvement was 0.03 goals per player. Age, in particular, made no difference once xG was known.</p>
+<p>That's a useful finding in itself. When the signal is mostly in one number, adding complexity doesn't help.</p>
+<h2>Watch out for small samples</h2>
+<p>There's one more trap. A player with 1,000 minutes and a great xG rate may simply have had a lucky few months. A player with 3,000 minutes and the same rate is much more convincing.</p>
+<figure class="narrow portrait"><img src="../../assets/img/next-goals/p6.jpg" alt="How much to pull low-minute players towards the average." width="1000" height="1250" loading="lazy"><figcaption>How much to pull low-minute players towards the average.</figcaption></figure>
+<p>A simple fix works well. Before working out each player's xG rate, <strong>add 600 minutes of an average player for his position</strong> to his numbers. For a player with 3,000 minutes, that barely changes anything. For a player with 900 minutes, it pulls his rate a long way back towards normal.</p>
+<p>I chose the 600 minutes using only the learning data, then tested it on the 940 unseen players. It cut the average miss to <strong>1.35 goals</strong>, as good as any model I tried.</p>
+<h2>How close did it get?</h2>
+<p>With the best simple approach, <strong>78% of the 940 players were predicted within 2 goals</strong> of what they actually scored in 2025/26. Forwards are harder to predict, because they score more: 53% were within 2 goals.</p>
+<p>The biggest misses were the ones no model could see coming. <strong>Harry Kane scored 26 non-penalty goals in 2025/26 when the model expected 12.</strong> Moise Kean scored 6 when it expected 13. Changes of role, team or fitness move numbers in ways that last season's statistics can't predict.</p>
+<h2>What it means</h2>
+<p>For scouts, fantasy managers and anyone arguing about a striker's form, the lessons are simple:</p>
+<ol>
+<li><strong>Look at xG, not goals.</strong> It's a much better guide to next season.</li>
+<li><strong>Expect hot finishers to cool.</strong> A player who scored far more than his chances deserved will probably score fewer next year.</li>
+<li><strong>Expect unlucky finishers to improve.</strong> The reverse is also true.</li>
+<li><strong>Don't trust small samples.</strong> Pull short runs of form back towards the average before judging them.</li>
+<li><strong>Keep it simple.</strong> A blend of xG and goals, adjusted for small samples, did as well as anything more complicated.</li>
+</ol>
+<h2>Limits</h2>
+<ul>
+<li><strong>One test season.</strong> The results come from predicting one season, 2025/26. They're tendencies, not certainties.</li>
+<li><strong>Things no model sees.</strong> Transfers, injuries and new roles change players' numbers.</li>
+<li><strong>Season totals only.</strong> The data has no shot-by-shot or match-by-match detail.</li>
+<li><strong>One xG model.</strong> The xG comes from Opta, through FBref. Other providers' xG would give slightly different numbers.</li>
+</ul>
+</article>
+<nav class="next" aria-label="Next project"><div class="wrap"><span>Next project</span><a href="../xpts-2024-25/index.html">Premier League 2024/25: who beat their expected points?</a></div></nav>
+</main>
+<footer><div class="wrap">
+<span>Rafiz Rayhan · football analytics</span>
+<span><a href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a> &nbsp; <a href="https://github.com/rafizrayhan">GitHub</a> &nbsp; <a href="https://medium.com/@rafiz.hridoy">Medium</a> &nbsp; <a href="mailto:rafiz.hridoy@gmail.com">Email</a></span>
+</div></footer>
+<script src="../../assets/js/zoom.js" defer></script>
+</body>
+</html>
