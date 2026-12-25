@@ -76,7 +76,7 @@ def page(title, desc, body, prefix, image=None, path="", current=None):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-<a class="brand" href="{prefix}index.html"><i aria-hidden="true"></i>{NAME}</a>
+<a class="brand" href="{prefix}index.html"><i aria-hidden="true"></i>Home</a>
 <nav aria-label="Main">{nav}</nav>
 </div></header>
 <main id="main">
