@@ -51,7 +51,8 @@ def to_html(md, prefix="../../"):
 
 
 def page(title, desc, body, prefix, image=None, path="", current=None):
-    og = f'<meta property="og:image" content="{SITE_URL}/assets/img/{image}">' if image else ""
+    image = image or "cover.jpg"
+    og = f'<meta property="og:image" content="{SITE_URL}/assets/img/{image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">' if image == "cover.jpg" else f'<meta property="og:image" content="{SITE_URL}/assets/img/{image}">'
     nav = "".join(f'<a href="{prefix}{k}/index.html"{' aria-current="page"' if current == k else ""}>{v}</a>'
                   for k, v in [("projects", "Projects"), ("writing", "Writing"), ("about", "About")])
     return f"""<!doctype html>
@@ -177,7 +178,7 @@ def build():
 <div class="feat">{''.join(feat)}</div>
 <p class="all-link"><a class="btn" href="projects/index.html">Browse every project</a></p>
 </div></section>"""
-    (ROOT / "index.html").write_text(page(f"{NAME} | Football analytics", "Football analytics projects by Rafiz Rayhan: opposition reports, scouting tools, models and stories, written for anyone to follow.", body, "", stories[featured[0]["slug"]].get("thumb") or stories[featured[0]["slug"]]["image"], "", None), encoding="utf-8")
+    (ROOT / "index.html").write_text(page(f"{NAME} | Football analytics", "Football analytics projects by Rafiz Rayhan: opposition reports, scouting tools, models and stories, written for anyone to follow.", body, "", None, "", None), encoding="utf-8")
 
     # projects page
     body = head("Projects", f"All {n_all} projects, grouped by the kind of question they answer. Every one is written up as a short story.") + f"""
