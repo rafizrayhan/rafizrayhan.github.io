@@ -148,7 +148,7 @@ def build():
                            + "".join(f'<a href="{esc(u)}">{esc(l)}</a>' for l, u in p["links"]) + "</span></li>")
         ul = f'<ul class="rows">{"".join(lis)}</ul>'
         if s["id"] == "archive":
-            ul = f'<details class="archive"><summary>Show all {len(items)} early projects</summary>{ul}</details>'
+            ul = f'<details class="archive"><summary>Show the early projects</summary>{ul}</details>'
         blocks.append(f"""<section class="sec-block" id="{s['id']}" data-sec="{s['id']}">
 <div><h3>{esc(s['name'])}</h3><p class="about">{esc(s['blurb'])}</p></div>
 {ul}
@@ -169,7 +169,7 @@ def build():
     body = f"""<section class="hero"><div class="hero-disc" aria-hidden="true"></div><div class="wrap">
 <h1>I ask questions about football and answer them with data.</h1>
 <p>I'm Rafiz Rayhan, a football analyst studying for an MSc in Data Analytics in Football. Every project here starts with a question a coach, scout or fan might ask, and ends with an answer anyone can follow.</p>
-<div class="contact"><a class="btn" href="projects/index.html">See all {n_all} projects</a><a class="btn ghost" href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a><a class="btn ghost" href="https://github.com/rafizrayhan">GitHub</a><a class="btn ghost" href="mailto:rafiz.hridoy@gmail.com">Email</a></div>
+<div class="contact"><a class="btn" href="projects/index.html">See all projects</a><a class="btn ghost" href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a><a class="btn ghost" href="https://github.com/rafizrayhan">GitHub</a><a class="btn ghost" href="mailto:rafiz.hridoy@gmail.com">Email</a></div>
 </div></section>
 
 <section class="block" id="start"><div class="wrap">
@@ -181,10 +181,10 @@ def build():
     (ROOT / "index.html").write_text(page(f"{NAME} | Football analytics", "Football analytics projects by Rafiz Rayhan: opposition reports, scouting tools, models and stories, written for anyone to follow.", body, "", None, "", None), encoding="utf-8")
 
     # projects page
-    body = head("Projects", f"All {n_all} projects, grouped by the kind of question they answer. Every one is written up as a short story.") + f"""
+    body = head("Projects", "Grouped by the kind of question they answer. Every one is written up as a short story.") + f"""
 <section class="block"><div class="wrap">
 <div class="chips" role="group" aria-label="Show projects by section">{chips}</div>
-<p class="count" aria-live="polite" id="count">Showing all {n_all} projects</p>
+<p class="count" aria-live="polite" id="count"></p>
 {''.join(blocks)}
 </div></section>
 <script>
@@ -196,7 +196,7 @@ def build():
     var n=0, first=true;
     secs.forEach(function(s){{var show=f==='all'||s.dataset.sec===f; s.hidden=!show; s.classList.toggle('first',show&&first); if(show){{first=false; n+=s.querySelectorAll('.rows li').length;}}}});
     if(f==='archive'){{var d=document.querySelector('details.archive'); if(d) d.open=true;}}
-    count.textContent = f==='all' ? 'Showing all '+n+' projects' : 'Showing '+n+' project'+(n===1?'':'s')+' in '+btns.filter(function(b){{return b.dataset.f===f}})[0].textContent;
+    count.textContent = f==='all' ? '' : 'Showing '+n+' project'+(n===1?'':'s')+' in '+btns.filter(function(b){{return b.dataset.f===f}})[0].textContent;
     if(push){{ try{{history.replaceState(null,'',f==='all'?location.pathname:'#'+f)}}catch(e){{}} }}
   }}
   btns.forEach(function(b){{b.addEventListener('click',function(){{apply(b.dataset.f,true)}})}});
@@ -205,7 +205,7 @@ def build():
 }})();
 </script>"""
     out = ROOT / "projects" / "index.html"
-    out.write_text(page(f"Projects | {NAME}", f"All {n_all} football analytics projects by Rafiz Rayhan, grouped by section.", body, "../", None, "projects/", "projects"), encoding="utf-8")
+    out.write_text(page(f"Projects | {NAME}", "Football analytics projects by Rafiz Rayhan, grouped by section.", body, "../", None, "projects/", "projects"), encoding="utf-8")
 
     # writing page
     body = head("Writing", "Longer pieces for general readers.") + f"""

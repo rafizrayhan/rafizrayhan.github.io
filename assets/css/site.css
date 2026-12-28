@@ -212,3 +212,4 @@ footer a{color:var(--ink)}
 .zoom-close:hover{background:var(--raised)}
 html.zoom-lock{overflow:hidden}
 @media (max-width:560px){.zoom-view[open]{padding:64px 8px 12px}.zoom-stage img{padding:4px}.zoom-cap{font-size:14px}}
+.count:empty{display:none}
