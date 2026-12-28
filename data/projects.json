@@ -171,6 +171,12 @@
       "slug": "attacker-goal-threat"
     },
     {
+      "slug": "halfway-survival",
+      "section": "models",
+      "title": "How many points do you need at halfway to stay up?",
+      "year": 2026
+    },
+    {
       "section": "stories",
       "title": "How Leicester moved the ball in 2015/16",
       "slug": "leicester-xt"
