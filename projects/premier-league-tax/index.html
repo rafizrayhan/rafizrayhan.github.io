@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1E17">
+<title>The Premier League tax | Rafiz Rayhan</title>
+<meta name="claude:search" content="A football analytics portfolio: projects grouped by section, each written up as a short illustrated story with charts. Bottle green and red design with condensed headlines. Personal portfolio website.">
+<meta name="description" content="How much more do English clubs pay for the same player? Across 4,888 transfers since 2013, a Premier League buyer pays about 1.8 times what a club in Serie A, La Liga, the Bundesliga or Ligue 1 pays for the same profile.">
+<meta property="og:title" content="The Premier League tax | Rafiz Rayhan">
+<meta property="og:description" content="How much more do English clubs pay for the same player? Across 4,888 transfers since 2013, a Premier League buyer pays about 1.8 times what a club in Serie A, La Liga, the Bundesliga or Ligue 1 pays for the same profile.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafizrayhan.github.io/projects/premier-league-tax/">
+<meta property="og:image" content="https://rafizrayhan.github.io/assets/img/pl-tax/same_player.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006A4E'/%3E%3Ccircle cx='15' cy='16' r='9' fill='%23E23B46'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><i aria-hidden="true"></i>Home</a>
+<nav aria-label="Main"><a href="../../projects/index.html" aria-current="page">Projects</a><a href="../../writing/index.html">Writing</a><a href="../../about/index.html">About</a></nav>
+</div></header>
+<main id="main">
+<header class="art-head"><div class="wrap">
+<p class="crumb"><a href="../index.html#recruitment">Recruitment and scouting</a></p>
+<h1>The Premier League tax</h1>
+<p class="standfirst">How much more do English clubs pay for the same player? Across 4,888 transfers since 2013, a Premier League buyer pays about 1.8 times what a club in Serie A, La Liga, the Bundesliga or Ligue 1 pays for the same profile.</p>
+<dl class="facts"><dt>Data</dt><dd>4,888 paid transfers from 2013/14 to 2025/26, with each player&#x27;s league record in the 12 months before the move (Transfermarkt data)</dd><dt>Built with</dt><dd>Python, regression with season effects, clustered standard errors</dd></dl>
+<div class="actions"><a class="btn" href="https://github.com/rafizrayhan/premier-league-transfer-tax">Code on GitHub</a></div>
+</div></header>
+<article class="body">
+<p>Every summer, someone in football says it: the moment a Premier League club calls, the price goes up. Selling clubs know English teams have the biggest television deals in the world, so they ask for more. Fans call it the Premier League tax.</p>
+<p>It sounds right. But it is also hard to prove, because Premier League clubs tend to buy better players. If they pay more, is it because they are charged more, or because they are buying more?</p>
+<p>To separate the two, I compared Premier League buyers with clubs in Serie A, La Liga, the Bundesliga and Ligue 1 buying players with the same profile.</p>
+<h2>The data</h2>
+<p>The data comes from a free dataset built from Transfermarkt. It covers transfer fees, player details and 1.9 million individual match appearances.</p>
+<p>I kept every paid transfer of at least €500,000 from summer 2013 onwards where the player's last 12 months are known. That means the selling club had to play in one of the 14 European leagues with match data, such as England, Spain, Germany, Italy, France, Portugal and the Netherlands. The buying club could be anywhere.</p>
+<p>I also removed anything that would give a misleading picture of a player's recent form. That included moves where the data for the selling club's season is badly incomplete, players who had arrived from an untracked league less than a year before, and players with no league minutes at all, which almost always meant they were on loan somewhere the data does not cover.</p>
+<p>That left <strong>4,888 transfers</strong>, of which <strong>822 were made by Premier League clubs</strong>.</p>
+<p>For each transfer, I recorded what a scout would look at first:
+- the player's age and position
+- league minutes, goals and assists in the 12 months before the move
+- minutes in the Champions League and Europa League
+- the league he actually played in, which differs from the selling club for players coming back from loan
+- the season, because fees have risen over time</p>
+<p>Then a regression model compared fees between buying leagues, holding all of those things equal.</p>
+<h2>The answer: about 1.8 times as much</h2>
+<figure><img src="../../assets/img/pl-tax/same_player.png" alt="The same player, priced for five different buyers. A Premier League club is expected to pay €17.6m; clubs in the other four big leagues between €9.1m and €10.3m." width="1500" height="780" loading="lazy"><figcaption>The same player, priced for five different buyers. A Premier League club is expected to pay €17.6m; clubs in the other four big leagues between €9.1m and €10.3m.</figcaption></figure>
+<p>For the same player, a Premier League club pays <strong>about 1.8 times</strong> what a club in the other big four leagues pays. The 95% range is 1.5 to 2.1 times, so the premium is clearly real.</p>
+<p>Against each league separately, the Premier League pays 1.7 times what Serie A clubs pay, 1.7 times Ligue 1, 1.9 times La Liga and 1.9 times the Bundesliga.</p>
+<p>To make that concrete, take a 23-year-old forward from Ligue 1 who played 2,500 league minutes last season, scoring 8 goals and setting up 4. In summer 2025, the model expects a Serie A club to pay about <strong>€10.3m</strong> for him, a Ligue 1 club €10.1m, a La Liga club €9.5m and a Bundesliga club €9.1m. A Premier League club is expected to pay <strong>€17.6m</strong>.</p>
+<h2>Is it just better players?</h2>
+<p>The obvious objection is that numbers don't capture everything. Premier League clubs have the biggest scouting departments in the world. Maybe they spot players who are better than their goals and minutes suggest, and pay for that.</p>
+<p>To test this, I added Transfermarkt's own valuation of each player at the time of the move. Those valuations are set by Transfermarkt's community of contributors who follow the players closely, and they capture things the numbers miss, such as reputation, potential and contract situation.</p>
+<figure><img src="../../assets/img/pl-tax/fee_vs_value.png" alt="The typical Premier League fee is 125% of the player&#x27;s Transfermarkt value. Serie A and Ligue 1 pay about 100%, the Bundesliga 94% and La Liga 90%." width="1500" height="900" loading="lazy"><figcaption>The typical Premier League fee is 125% of the player&#x27;s Transfermarkt value. Serie A and Ligue 1 pay about 100%, the Bundesliga 94% and La Liga 90%.</figcaption></figure>
+<p>The simple version first. Across these transfers, the typical Premier League fee is <strong>125% of the player's market value</strong>. Serie A and Ligue 1 clubs typically pay almost exactly the market value. Bundesliga clubs pay 94% and La Liga clubs 90%.</p>
+<p>In the model, holding both the player's numbers and his market value fixed, the Premier League premium shrinks from 1.8 times to <strong>about 1.4 times</strong>. Some of the gap was English clubs buying better players. But a large part remains. For the same player, with the same valuation, English clubs still pay around 40% more.</p>
+<h2>Shopping abroad costs the most</h2>
+<p>The premium isn't the same everywhere.</p>
+<p>When Premier League clubs buy from each other, they pay about <strong>1.3 times</strong> what clubs in the other big leagues pay for the same player. When they buy from abroad, it rises to about <strong>1.9 times</strong>.</p>
+<p>That fits the story selling clubs tell. A Dutch, Portuguese or German club negotiating with an English buyer knows exactly how much money is on the other side of the table. Between Premier League clubs, everyone knows everyone else's budget, and the premium is smaller.</p>
+<h2>Has it got worse?</h2>
+<figure><img src="../../assets/img/pl-tax/over_time.png" alt="The Premier League premium by period: 1.7x in 2013-16, 1.6x in 2017-19, 2.0x in 2020-22 and 1.9x in 2023-25." width="1500" height="750" loading="lazy"><figcaption>The Premier League premium by period: 1.7x in 2013-16, 1.6x in 2017-19, 2.0x in 2020-22 and 1.9x in 2023-25.</figcaption></figure>
+<p>You might expect the tax to have grown as Premier League television money has. The estimates do edge up, from about 1.6 to 1.7 times before 2020 to 1.9 to 2.0 times since. But the ranges overlap heavily. The fair conclusion is that the premium has been large throughout, somewhere between 1.6 and 2 times, with no clear trend.</p>
+<h2>Where the same numbers come cheapest</h2>
+<p>The same model also shows how differently the market values the same output depending on where it happened.</p>
+<figure><img src="../../assets/img/pl-tax/where_to_shop.png" alt="The cost of the same goals and minutes by league, with the Premier League at 100: Serie A 56, La Liga 53, Bundesliga 45, Ligue 1 44, Portugal 28, Netherlands 21." width="1500" height="900" loading="lazy"><figcaption>The cost of the same goals and minutes by league, with the Premier League at 100: Serie A 56, La Liga 53, Bundesliga 45, Ligue 1 44, Portugal 28, Netherlands 21.</figcaption></figure>
+<p>If a player with a given set of numbers costs 100 when those numbers came in the Premier League, the same numbers cost about 56 from Serie A, 53 from La Liga and around 45 from the Bundesliga or Ligue 1. From Portugal, it is 28. From the Netherlands, it is 21.</p>
+<p>This needs care. A goal in the Eredivisie is not worth a goal in the Premier League, and the market knows it. This chart doesn't say those players are bargains. It shows how much discount each league's numbers carry. For a recruitment department, that is the real question: is the discount bigger than the drop in level? Clubs like Brighton and Brentford are known for answering it well.</p>
+<h2>What this can't tell you</h2>
+<p>The data has real limits, and they matter.</p>
+<ul>
+<li><strong>Contracts.</strong> A player with one year left costs far less than the same player with four. The data only has each player's current contract, not the one at the time of the move.</li>
+<li><strong>Fee structures.</strong> Add-ons, sell-on clauses and loans with an obligation to buy are recorded as a single fee.</li>
+<li><strong>Coverage.</strong> Recent form is only known for the 14 leagues with match data.</li>
+<li><strong>Unseen quality.</strong> Even after adding market values, Premier League clubs may still be buying something the data can't see.</li>
+</ul>
+<p>None of these is likely to explain a premium of 40% or more on its own, but they are why the figures are estimates, not exact prices.</p>
+<h2>What it means</h2>
+<p>The Premier League tax is real. For the same player, English clubs pay roughly 1.8 times what their rivals in Italy, Spain, Germany and France pay, and around 1.4 times even when the player's market value is the same. It is steepest when they shop abroad, and it has stayed large for more than a decade.</p>
+<p>For selling clubs, that is simply good business. For English clubs, it is part of the price of being the richest league in the world. And for everyone else, it is a reminder that a transfer fee says as much about the buyer as about the player.</p>
+</article>
+<nav class="next" aria-label="Next project"><div class="wrap"><span>Next project</span><a href="../epl-predictor/index.html">Can a simple model predict Premier League results?</a></div></nav>
+</main>
+<footer><div class="wrap">
+<span>Rafiz Rayhan · football analytics</span>
+<span><a href="https://www.linkedin.com/in/rafiz-rayhan">LinkedIn</a> &nbsp; <a href="https://github.com/rafizrayhan">GitHub</a> &nbsp; <a href="https://medium.com/@rafiz.hridoy">Medium</a> &nbsp; <a href="mailto:rafiz.hridoy@gmail.com">Email</a></span>
+</div></footer>
+<script src="../../assets/js/zoom.js" defer></script>
+</body>
+</html>
